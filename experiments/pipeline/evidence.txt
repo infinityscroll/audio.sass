@@ -1,0 +1,150 @@
+{
+  "source": "ring_sm120.sass",
+  "pre": 78,
+  "body": 141,
+  "tail": 159,
+  "full_steps": 1929,
+  "opcodes": {
+    "LDC.64": 6,
+    "S2R": 2,
+    "LDG.E": 1,
+    "SHF.R.U32.HI": 3,
+    "LOP3.LUT": 224,
+    "SHF.L.U32": 199,
+    "IMAD": 7,
+    "IMAD.WIDE.U32": 56,
+    "IADD3": 64,
+    "LDG.E.128": 51,
+    "ISETP.GE.AND": 38,
+    "ISETP.EQ.AND": 3,
+    "SEL": 4,
+    "MOV": 102,
+    "STG.E.128": 3,
+    "ISETP.LT.AND": 36,
+    "FMUL": 329,
+    "FFMA": 312,
+    "FADD": 238,
+    "SHFL.BFLY": 122,
+    "FMNMX": 29,
+    "MUFU.EX2": 49,
+    "UIADD3": 12,
+    "BRA": 12,
+    "STS": 10,
+    "BAR.SYNC.DEFER_BLOCKING": 1,
+    "LDS": 10,
+    "MUFU.RCP": 1,
+    "F2FP.BF16.F32.PACK_AB": 4,
+    "EXIT": 1
+  },
+  "line_distances": {
+    "ISETP.LT.AND P2 -> ISETP.GE.AND P2": [
+      176,
+      178,
+      2
+    ],
+    "ISETP.GE.AND P2 -> @P2 LDG.E.128 R36": [
+      178,
+      181,
+      3
+    ],
+    "IMAD.WIDE.U32 R92 -> @P2 LDG.E.128 R36": [
+      179,
+      181,
+      2
+    ],
+    "@P3 LDG.E.128 R76 -> IMAD.WIDE.U32 R92": [
+      111,
+      179,
+      66
+    ],
+    "@P3 LDG.E.128 R76 -> SHF.L.U32 R52, R76": [
+      111,
+      184,
+      71
+    ],
+    "@P2 LDG.E.128 R40 -> [B012345": [
+      182,
+      245,
+      63
+    ]
+  }
+}
+{
+  "source": "probe.sass",
+  "pre": 78,
+  "body": 141,
+  "tail": 159,
+  "full_steps": 1929,
+  "opcodes": {
+    "LDC.64": 6,
+    "S2R": 2,
+    "LDG.E": 1,
+    "SHF.R.U32.HI": 3,
+    "LOP3.LUT": 224,
+    "SHF.L.U32": 199,
+    "IMAD": 7,
+    "IMAD.WIDE.U32": 56,
+    "IADD3": 64,
+    "LDG.E.128": 51,
+    "ISETP.GE.AND": 38,
+    "ISETP.EQ.AND": 3,
+    "SEL": 4,
+    "MOV": 102,
+    "STG.E.128": 3,
+    "ISETP.LT.AND": 36,
+    "FMUL": 329,
+    "FFMA": 312,
+    "FADD": 238,
+    "SHFL.BFLY": 122,
+    "FMNMX": 29,
+    "MUFU.EX2": 49,
+    "UIADD3": 12,
+    "BRA": 12,
+    "STS": 10,
+    "BAR.SYNC.DEFER_BLOCKING": 1,
+    "LDS": 10,
+    "MUFU.RCP": 1,
+    "F2FP.BF16.F32.PACK_AB": 4,
+    "EXIT": 1
+  },
+  "line_distances": {
+    "ISETP.LT.AND P2 -> ISETP.GE.AND P2": [
+      163,
+      168,
+      5
+    ],
+    "ISETP.GE.AND P2 -> @P2 LDG.E.128 R36": [
+      168,
+      178,
+      10
+    ],
+    "IMAD.WIDE.U32 R92 -> @P2 LDG.E.128 R36": [
+      147,
+      178,
+      30
+    ],
+    "@P3 LDG.E.128 R76 -> IMAD.WIDE.U32 R92": [
+      111,
+      147,
+      35
+    ],
+    "@P3 LDG.E.128 R76 -> SHF.L.U32 R52, R76": [
+      111,
+      185,
+      71
+    ],
+    "@P2 LDG.E.128 R40 -> [B012345": [
+      179,
+      246,
+      66
+    ]
+  }
+}
+Per-register operation order and memory/drain/branch order: PASS
+{"status": "PASS", "scope": "Mnemonic, modifier and operand families plus vector/pair alignment. Not grammar, encoding, hazards, assembly, loading or hardware.", "cubit": "7fa5791cd3cb21692bc11bd4760c665c2ec3e371", "table_sha256": "651aadb0d9146b94196400d18cc58043f39e1e66529d0bb8f5f9e506b4fc348a", "source_sha256": "4e0adb4f9323f3081775facae9bf69eb79cff9fca4120f805551f158ad1b63dc", "instruction_count": 378, "mnemonics": {"BAR.SYNC.DEFER_BLOCKING": 1, "BRA": 1, "EXIT": 1, "F2FP.BF16.F32.PACK_AB": 4, "FADD": 62, "FFMA": 26, "FMNMX": 7, "FMUL": 43, "IADD3": 9, "IMAD": 7, "IMAD.WIDE.U32": 12, "ISETP.EQ.AND": 3, "ISETP.GE.AND": 5, "ISETP.LT.AND": 3, "LDC.64": 6, "LDG.E": 1, "LDG.E.128": 7, "LDS": 10, "LOP3.LUT": 26, "MOV": 36, "MUFU.EX2": 5, "MUFU.RCP": 1, "S2R": 2, "SEL": 4, "SHF.L.U32": 23, "SHF.R.U32.HI": 3, "SHFL.BFLY": 56, "STG.E.128": 3, "STS": 10, "UIADD3": 1}}
+{"scope": "CPU functional model of handwritten text only; no assembly, scheduling, or hardware", "source_sha256": "4e0adb4f9323f3081775facae9bf69eb79cff9fca4120f805551f158ad1b63dc", "instructions": 378, "status": "PASS", "cases": [{"seen": 0, "ctas": 4, "last_cta_steps": 378, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 30, "ctas": 4, "last_cta_steps": 378, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 31, "ctas": 4, "last_cta_steps": 378, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 32, "ctas": 4, "last_cta_steps": 378, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 60, "ctas": 4, "last_cta_steps": 378, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 61, "ctas": 4, "last_cta_steps": 519, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 63, "ctas": 4, "last_cta_steps": 519, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 64, "ctas": 4, "last_cta_steps": 519, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 156, "ctas": 4, "last_cta_steps": 660, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 745, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 746, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 748, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 749, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 750, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 1022, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 1024, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 45000, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 524284, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}]}
+steps by CTA [378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 519, 378, 519, 519, 519, 519, 519, 519, 519, 660, 660, 660, 660, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929] shared warp accesses Counter({('LDS', 32): 5760, ('STS', 32): 4608, ('STS', 4): 1152}) Global trace SHA256 fb39efa18c24f582c83336cae8914389b6f104d07d76fdffaff6140216f2d8a6 Full K/V packet multiplicities Counter({4: 11952, 3: 32, 2: 32, 1: 32})
+{"status": "PASS", "scope": "Mnemonic, modifier and operand families plus vector/pair alignment. Not grammar, encoding, hazards, assembly, loading or hardware.", "cubit": "7fa5791cd3cb21692bc11bd4760c665c2ec3e371", "table_sha256": "651aadb0d9146b94196400d18cc58043f39e1e66529d0bb8f5f9e506b4fc348a", "source_sha256": "07e3c67bd5c2ef7c81c3160adcc6c9666526dd829625f72c6d2fb586e80ac8bd", "instruction_count": 378, "mnemonics": {"BAR.SYNC.DEFER_BLOCKING": 1, "BRA": 1, "EXIT": 1, "F2FP.BF16.F32.PACK_AB": 4, "FADD": 62, "FFMA": 26, "FMNMX": 7, "FMUL": 43, "IADD3": 9, "IMAD": 7, "IMAD.WIDE.U32": 12, "ISETP.EQ.AND": 3, "ISETP.GE.AND": 5, "ISETP.LT.AND": 3, "LDC.64": 6, "LDG.E": 1, "LDG.E.128": 7, "LDS": 10, "LOP3.LUT": 26, "MOV": 36, "MUFU.EX2": 5, "MUFU.RCP": 1, "S2R": 2, "SEL": 4, "SHF.L.U32": 23, "SHF.R.U32.HI": 3, "SHFL.BFLY": 56, "STG.E.128": 3, "STS": 10, "UIADD3": 1}}
+{"scope": "CPU functional model of handwritten text only; no assembly, scheduling, or hardware", "source_sha256": "07e3c67bd5c2ef7c81c3160adcc6c9666526dd829625f72c6d2fb586e80ac8bd", "instructions": 378, "status": "PASS", "cases": [{"seen": 0, "ctas": 4, "last_cta_steps": 378, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 30, "ctas": 4, "last_cta_steps": 378, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 31, "ctas": 4, "last_cta_steps": 378, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 32, "ctas": 4, "last_cta_steps": 378, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 60, "ctas": 4, "last_cta_steps": 378, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 61, "ctas": 4, "last_cta_steps": 519, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 63, "ctas": 4, "last_cta_steps": 519, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 64, "ctas": 4, "last_cta_steps": 519, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 156, "ctas": 4, "last_cta_steps": 660, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 745, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 746, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 748, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 749, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 750, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 1022, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 1024, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 45000, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}, {"seen": 524284, "ctas": 4, "last_cta_steps": 1929, "max_abs_vs_fp64_to_bf16": 0.0}]}
+steps by CTA [378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 378, 519, 378, 519, 519, 519, 519, 519, 519, 519, 660, 660, 660, 660, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929, 1929] shared warp accesses Counter({('LDS', 32): 5760, ('STS', 32): 4608, ('STS', 4): 1152}) Global trace SHA256 fb39efa18c24f582c83336cae8914389b6f104d07d76fdffaff6140216f2d8a6 Full K/V packet multiplicities Counter({4: 11952, 3: 32, 2: 32, 1: 32})
+PASS

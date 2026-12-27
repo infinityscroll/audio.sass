@@ -46,6 +46,9 @@ class AttentionCache:
                 raise RuntimeError("disable reduced-precision math SDPA before creating the cache")
         elif device.type != "cpu" or backend not in ("exact", "sdpa"):
             raise RuntimeError(f"{backend} requires Linux/NVIDIA; no emulated fallback")
+        else:
+            # CPU allocations always report unindexed cpu, even for cpu:0.
+            device = torch.device("cpu")
         self.device = device
         self.layers = layers
         self._lock = Lock()
@@ -130,7 +133,11 @@ class AttentionCache:
                             n = x.shape[-2]
                         if x.shape != (1, H, n, D) or not 1 <= n <= PAST:
                             raise ValueError("unexpected HF prefix shape")
-                        if self.kv.untyped_storage().data_ptr() == x.untyped_storage().data_ptr():
+                        # A sliced storage may start inside the ring. Check the full
+                        # backing range since HF prefixes need not be contiguous.
+                        storage = x.untyped_storage()
+                        lo, src = self.kv.data_ptr(), storage.data_ptr()
+                        if src < lo + self.kv.nbytes and lo < src + storage.nbytes():
                             raise ValueError("prefix overlaps destination")
             # SDPA and FlashInfer can read masked slots. Erase even records from
             # a previous long utterance. This never reallocates captured storage.

@@ -4,6 +4,8 @@ Four-row PyTorch attention for the **Voxtral Mini 4B Realtime 2602 audio encoder
 
 **No RTX 5090 result or release winner yet.** The local CPU fallback matched a small random Hugging Face encoder for 352 continuations. The physical SDPA experiment did **not**: first strict BF16 failure at decision 150, before the first cyclic permutation. All five comparison paths are opt-in. CUDA, Cubit assembly, actual external libraries, CUDA Graph replay, real speech/WER and endpoint timing require an authorized Linux/NVIDIA run. The 20% median reduction, 2× stretch, 10% p95 callback reduction and one reusable graph are targets, not results.
 
+A separate [fixed-width CPU diagnostic](docs/compact.md) now matches at all 352 continuations for three model seeds through two ring wraps. It gathers into a left-aligned 753-slot workspace. The extra traffic (376.5 MiB per 32-layer tick, counting logical reads and writes) is substantial. It is **not** a pass for the no-gather path, an eligible sixth arm or a CUDA Graph result.
+
 - [Measured, simulated, failed and missing results](RESULTS.md)
 - [Cache API, implementation details and validity limits](docs/operator.md)
 - [Exact Linux build, profile, five-way comparison and paced replay commands](docs/linux.md)
@@ -12,7 +14,7 @@ Four-row PyTorch attention for the **Voxtral Mini 4B Realtime 2602 audio encoder
 
 ## Install and run without a model
 
-The current local wheel is `dist/audio_sass-1.0.0.dev2-py3-none-any.whl`. Install that exact filename with `python -m pip install --no-index --no-deps dist/audio_sass-1.0.0.dev2-py3-none-any.whl` in an environment that already supplies the dependencies. The older dev1 is historical: its validation logic could admit mixed or incomplete evidence. Start a fresh study with dev2; do not reuse an earlier freeze or edit a failed receipt.
+The current local wheel is `dist/audio_sass-1.0.0.dev3-py3-none-any.whl`. Install that exact filename with `python -m pip install --no-index --no-deps dist/audio_sass-1.0.0.dev3-py3-none-any.whl` in an environment that already supplies the dependencies. Both earlier previews are historical. Dev1 could admit mixed evidence; dev2 did not reject a CUPTI teardown tail or overlapping sliced prefix storage. Start a fresh study with dev3; never reuse an earlier freeze or edit a failed receipt.
 
 Use Python 3.11+ with PyTorch and NumPy. The base install imports neither FlashAttention nor FlashInfer and never starts a compiler. From this directory in a fresh environment:
 

@@ -13,6 +13,7 @@ namespace {
 std::string error;
 CUpti_SubscriberHandle subscriber{};
 CUcontext context{};
+bool subscribed = false, enabled = false, started = false;
 std::vector<char> expected;
 std::atomic<unsigned> matched{0};
 uint64_t crc = 0;
@@ -53,12 +54,14 @@ extern "C" const char *watch(const char *data, size_t n) {
     if (cuCtxGetCurrent(&context) != CUDA_SUCCESS || !context) return "no current CUDA context";
     expected.assign(data, data + n);
     CHECK(cuptiSubscribe(&subscriber, on_module, nullptr));
+    subscribed = true;
     CHECK(cuptiEnableCallback(1, subscriber, CUPTI_CB_DOMAIN_RESOURCE, CUPTI_CBID_RESOURCE_MODULE_LOADED));
     return nullptr;
 }
 
 extern "C" const char *seal(uint64_t *out) {
     CHECK(cuptiUnsubscribe(subscriber));
+    subscribed = false;
     if (matched != 1) return "expected exactly one byte-identical loaded cubin in this context";
     CUpti_GetCubinCrcParams hash{};
     hash.size = CUpti_GetCubinCrcParamsSize;
@@ -72,6 +75,7 @@ extern "C" const char *seal(uint64_t *out) {
 extern "C" const char *begin_range() {
     CUpti_PCSamplingEnableParams enable{CUpti_PCSamplingEnableParamsSize, nullptr, context};
     CHECK(cuptiPCSamplingEnable(&enable));
+    enabled = true;
     size_t n = 0;
     CUpti_PCSamplingGetNumStallReasonsParams query{CUpti_PCSamplingGetNumStallReasonsParamsSize,
                                                   nullptr, context, &n};
@@ -92,20 +96,26 @@ extern "C" const char *begin_range() {
     for (const auto &a : attrs) if (a.attributeStatus != CUPTI_SUCCESS) return "PC attribute error";
     CUpti_PCSamplingStartParams begin{CUpti_PCSamplingStartParamsSize, nullptr, context};
     CHECK(cuptiPCSamplingStart(&begin));
+    started = true;
     return nullptr;
 }
 
 extern "C" const char *end_range(const char *symbol, size_t words, uint64_t *samples) {
     CUpti_PCSamplingStopParams stop{CUpti_PCSamplingStopParamsSize, nullptr, context};
     CHECK(cuptiPCSamplingStop(&stop));
+    started = false;
     auto &data = result.data;
     CUpti_PCSamplingGetDataParams get{CUpti_PCSamplingGetDataParamsSize, nullptr, context, &data};
     CHECK(cuptiPCSamplingGetData(&get));
     if (data.droppedSamples || data.remainingNumPcs || data.hardwareBufferFull ||
         !data.totalSamples || data.totalNumPcs > Capacity) return "lost, truncated or absent samples";
+    if (!samples || !data.pPcData) return "missing PC sample storage";
+    const size_t reasons_per_pc = result.reasons.size() / Capacity;
     uint64_t found = 0;
     for (size_t j = 0; j < data.totalNumPcs; ++j) {
         const auto &pc = data.pPcData[j];
+        if (!pc.stallReason || pc.stallReasonCount > reasons_per_pc)
+            return "invalid PC stall reason storage";
         if (!pc.functionName || std::strcmp(pc.functionName, symbol)) continue;
         if (pc.cubinCrc != crc || pc.pcOffset % 16 || pc.pcOffset / 16 >= words)
             return "foreign image or PC outside the verified text";
@@ -117,9 +127,32 @@ extern "C" const char *end_range(const char *symbol, size_t words, uint64_t *sam
     }
     CUpti_PCSamplingDisableParams disable{CUpti_PCSamplingDisableParamsSize, nullptr, context};
     CHECK(cuptiPCSamplingDisable(&disable));
+    enabled = false;
+    // Disable can flush more PCs to the configuration buffer. Fail closed on
+    // any nonempty tail: only the GetData records above were checked and counted.
     if (config_buffer.data.droppedSamples || config_buffer.data.hardwareBufferFull ||
-        config_buffer.data.remainingNumPcs) return "PC teardown lost samples";
+        config_buffer.data.remainingNumPcs || config_buffer.data.totalNumPcs)
+        return "lost or unprocessed teardown PCs";
     // This one-shot diagnostic exits now; CUPTI's shared name strings are
     // deliberately retained until process exit rather than double-freed.
     return found ? nullptr : "target function was not sampled";
+}
+
+// One-shot bridge. Called even when Python replay/synchronization or a CHECK fails.
+extern "C" const char *close_probe() {
+    if (subscribed) {
+        CHECK(cuptiUnsubscribe(subscriber));
+        subscribed = false;
+    }
+    if (enabled) {
+        if (started) {
+            CUpti_PCSamplingStopParams stop{CUpti_PCSamplingStopParamsSize, nullptr, context};
+            (void)cuptiPCSamplingStop(&stop); // Cleanup must still attempt Disable.
+            started = false;
+        }
+        CUpti_PCSamplingDisableParams disable{CUpti_PCSamplingDisableParamsSize, nullptr, context};
+        CHECK(cuptiPCSamplingDisable(&disable));
+        enabled = false;
+    }
+    return nullptr;
 }

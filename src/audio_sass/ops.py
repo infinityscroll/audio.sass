@@ -110,4 +110,8 @@ def attend(
 
 @attend.register_fake
 def _fake(q, k, v, kv, positions, backend="exact", slots=None, bias=None):
+    # A single meta argument can select this kernel even with real CPU KV.
+    for x in (q, k, v, positions, slots, bias):
+        if x is not None and x.device != kv.device:
+            raise ValueError("all attend tensors must be on the same device")
     return q.new_empty((Q, H, D))

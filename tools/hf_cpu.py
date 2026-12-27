@@ -29,7 +29,7 @@ class CPUOps:
         return torch.nn.functional.silu(gate) * up
 
 
-def tiny():
+def tiny(model_seed=817):
     if version("transformers") != "5.27.1":
         raise RuntimeError("use the pinned HF implementation")
     cfg = VoxtralRealtimeConfig(
@@ -56,7 +56,7 @@ def tiny():
     )
     cfg._attn_implementation = {"": "eager", "audio_config": "sdpa", "text_config": "eager"}
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(817)
+        torch.manual_seed(model_seed)
         return VoxtralRealtimeForConditionalGeneration(cfg).bfloat16().eval()
 
 
@@ -100,9 +100,28 @@ def isolate(cache, q, decision):
 
 
 @torch.inference_mode()
-def exercise(ticks, backend):
-    model = tiny()
-    cache = AttentionCache(device="cpu", layers=2, backend=backend)
+def exercise(ticks, backend, model_seed=817):
+    if ticks < 0 or (backend != "compact" and model_seed != 817):
+        raise ValueError("need nonnegative ticks; alternate seeds are compact-only")
+    model = tiny(model_seed)
+    compact = backend == "compact"
+    if compact:
+        if __package__:
+            from .compact import CompactCache
+        else:
+            from compact import CompactCache
+
+        cache = CompactCache(layers=2)
+        # The same model runs HF first and the diagnostic second on every tick.
+        attention = []
+        hooks = [
+            layer.self_attn.o_proj.register_forward_pre_hook(lambda m, args: attention.append(args[0]))
+            for layer in model.model.audio_tower.layers
+        ]
+        checks = {}
+        mismatch_ticks = {}
+    else:
+        cache = AttentionCache(device="cpu", layers=2, backend=backend)
     state = _RingState(model, cache, CPUOps())
     local = []
     gen = torch.Generator().manual_seed(2602)
@@ -112,7 +131,11 @@ def exercise(ticks, backend):
     maxima = {}
 
     def check(name, x, y):
+        if compact:
+            checks[name] = checks.get(name, 0) + 1
         if not same_bits(x, y):
+            if compact:
+                mismatch_ticks[name] = mismatch_ticks.get(name, 0) + 1
             e = errors(x, y)
             first.setdefault(name, dict(decision=i, **e))
             maxima[name] = max(maxima.get(name, 0), e["max_abs"])
@@ -135,6 +158,14 @@ def exercise(ticks, backend):
             state.seen += 4
             if i in (1, 148, 149, 150, 151, 153, 154) and backend == "sdpa":
                 local.append(isolate(cache, state.ops.queries[0], i))
+        if compact:
+            if len(attention) != 2 * cache.layers:
+                raise AssertionError("missing attention output")
+            for layer in range(cache.layers):
+                check(f"attention{layer}", attention[cache.layers + layer], attention[layer])
+            attention.clear()
+            if i:
+                cache._paged.check_coverage(156 + 4 * (i - 1))
         if [t.data_ptr() for t in state.mutable_tensors()] != pointers:
             raise AssertionError("persistent buffers moved")
         if state.seen != 156 + 4 * i or state.positions.tolist() != [
@@ -151,7 +182,7 @@ def exercise(ticks, backend):
             check(f"v{layer}", v, expected.values)
     if any(k in first for k in ("conv1", "conv2", "k0", "v0")):
         raise AssertionError("drift before the first attention output")
-    return dict(
+    report = dict(
         scope="CPU diagnostic: random two-layer HF BF16 encoder, width 32, H32 D64; "
         "random mel features, no checkpoint, graph, decoder, transcript or GPU",
         implementation=f"{backend} vs chronological HF DynamicCache SDPA",
@@ -166,15 +197,29 @@ def exercise(ticks, backend):
         strict_bits="FAIL" if first else "PASS",
         release_qualification=False,
     )
+    if compact:
+        for hook in hooks:
+            hook.remove()
+        report["compact"] = dict(
+            model_seed=model_seed,
+            feature_seed=2602,
+            checks=checks,
+            mismatch_ticks=mismatch_ticks,
+            persistent_addresses_checked=len(pointers),
+            query_windows_checked=4 * ticks,
+            gather_payload_bytes_per_layer_per_continuation=cache._paged.work.nbytes,
+        )
+    return report
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--ticks", type=int, default=352)
     p.add_argument("--strict", action="store_true")
-    p.add_argument("--backend", choices=["sdpa", "exact"], default="sdpa")
+    p.add_argument("--backend", choices=["sdpa", "exact", "compact"], default="sdpa")
+    p.add_argument("--model-seed", type=int, default=817, help="alternate model seed (compact only)")
     args = p.parse_args()
-    report = exercise(args.ticks, args.backend)
+    report = exercise(args.ticks, args.backend, args.model_seed)
     print(json.dumps(report, indent=2))
     if args.strict and report["strict_bits"] != "PASS":
         raise SystemExit(1)

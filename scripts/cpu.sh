@@ -21,6 +21,9 @@ if [[ $# -ne 0 ]]; then
     "$py" -B -c 'from audio_sass.evidence import pinned_vox; pinned_vox()'
     "$py" -B tools/virtual_pcm.py
     "$py" -B tools/hf_cpu.py --backend exact --strict
+    for seed in 817 818 819; do
+        "$py" -B tools/hf_cpu.py --backend compact --model-seed "$seed" --strict
+    done
     # This last command is a diagnostic. Its printed strict_bits must be read,
     # never inferred from the exit status of the rest of the CPU suite.
     "$py" -B tools/hf_cpu.py --backend sdpa

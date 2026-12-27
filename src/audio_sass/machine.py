@@ -51,6 +51,7 @@ def _bridge(out):
         (api.watch, [C.c_char_p, C.c_size_t]),
         (api.seal, [ptr]),
         (api.begin_range, []),
+        (api.close_probe, []),
         (api.end_range, [C.c_char_p, C.c_size_t, ptr]),
     ):
         func.restype = C.c_char_p
@@ -105,20 +106,29 @@ def prove(op, out):
     api = _bridge(out)
     tape = synthetic(torch.device("cuda"), 32, 4)
     torch.cuda.synchronize()
-    _ok(api.watch(image, len(image)))
-    variant = dict(cuda="unroll1", cuda2="unroll2", sass="paired")[op]
-    arm = Arm(tape, kind, variant, "graph")  # first module load in this fresh process
-    crc = C.c_uint64()
-    _ok(api.seal(C.byref(crc)))
-    gate = arm.validate(tape)
-    arm.cache.positions.copy_(torch.arange(1020, 1024, device="cuda")[None])
-    torch.cuda.synchronize()
-    _ok(api.begin_range())
-    for _ in range(64):
-        arm.submit()
-    torch.cuda.synchronize()
-    counts = (C.c_uint64 * (len(code) // 16))()
-    _ok(api.end_range(symbol.encode(), len(counts), counts))
+    try:
+        _ok(api.watch(image, len(image)))
+        variant = dict(cuda="unroll1", cuda2="unroll2", sass="paired")[op]
+        arm = Arm(tape, kind, variant, "graph")  # first module load in this fresh process
+        crc = C.c_uint64()
+        _ok(api.seal(C.byref(crc)))
+        gate = arm.validate(tape)
+        arm.cache.positions.copy_(torch.arange(1020, 1024, device="cuda")[None])
+        torch.cuda.synchronize()
+        _ok(api.begin_range())
+        for _ in range(64):
+            arm.submit()
+        torch.cuda.synchronize()
+        counts = (C.c_uint64 * (len(code) // 16))()
+        _ok(api.end_range(symbol.encode(), len(counts), counts))
+    except BaseException as original:
+        try:
+            _ok(api.close_probe())
+        except BaseException as cleanup:
+            original.add_note(f"PC probe cleanup also failed: {cleanup!r}")
+        raise
+    else:
+        _ok(api.close_probe())
     required(arm.cache.positions.tolist() == [[1276, 1277, 1278, 1279]], "wrong replay clock")
     # Re-disassemble the same byte buffer the resource callback matched.
     local_image = out / "observed.cubin"

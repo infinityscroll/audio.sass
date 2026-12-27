@@ -9,13 +9,17 @@ RESULTS = ROOT / "results"
 
 
 def main():
-    old = load(RESULTS / "install.json")
-    first = RESULTS / "cpu-pilot"
-    historical = verify(first)
-    required(historical["role"] == "cpu-only" and not historical["release_qualified"] and
-             old["code_sha256"] == load(first / "plan.json")["identity"]["code_sha256"],
-             "earlier CPU run drifted")
-    current = RESULTS / "dev2"
+    for previous in (RESULTS, RESULTS / "dev2"):
+        old = load(previous / "install.json")
+        first = previous / "cpu-pilot"
+        historical = verify(first)
+        required(
+            historical["role"] == "cpu-only"
+            and not historical["release_qualified"]
+            and old["code_sha256"] == load(first / "plan.json")["identity"]["code_sha256"],
+            "earlier CPU run drifted",
+        )
+    current = RESULTS / "dev3"
     pilot = current / "cpu-pilot"
     plan = load(pilot / "plan.json")
     summary = verify(pilot)
@@ -54,8 +58,43 @@ def main():
         and local[150]["padded_left_vs_exact"]["bit_mismatches"] == 0,
         "lost layout diagnostic",
     )
+    for seed in (817, 818, 819):
+        record = load(current / f"compact-{seed}.json")
+        control = record["compact"]
+        required(
+            record["strict_bits"] == "PASS"
+            and not record["release_qualification"]
+            and record["continuations"] == 352
+            and record["encoder_rows"] == 1564
+            and not record["first_mismatches"]
+            and not control["mismatch_ticks"]
+            and control["model_seed"] == seed
+            and control["feature_seed"] == 2602
+            and control["checks"]
+            == {
+                name: 353
+                for name in (
+                    "attention0",
+                    "attention1",
+                    "conv1",
+                    "conv2",
+                    "hidden",
+                    "projection",
+                    "k0",
+                    "v0",
+                    "k1",
+                    "v1",
+                )
+            }
+            and control["query_windows_checked"] == 1408
+            and control["persistent_addresses_checked"] == 14
+            and control["gather_payload_bytes_per_layer_per_continuation"] == 6168576,
+            "wrong compact diagnostic",
+        )
     source = file_hash(ROOT / "src/audio_sass/kernels/ring_sm120.sass")
-    forms, sim = (load(current / p) for p in ("sm120-form-check.json", "sm120-source-simulation.json"))
+    forms, sim = (
+        load(current / p) for p in ("sm120-form-check.json", "sm120-source-simulation.json")
+    )
     required(
         source == sim["source_sha256"] == forms["source_sha256"]
         and sim["instructions"] == forms["instruction_count"] == 378

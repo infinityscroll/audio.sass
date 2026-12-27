@@ -1,0 +1,34 @@
+{
+  "scope": "CPU diagnostic: random two-layer HF BF16 encoder, width 32, H32 D64; random mel features, no checkpoint, graph, decoder, transcript or GPU",
+  "implementation": "compact vs chronological HF DynamicCache SDPA",
+  "layer0_attention_same_operands": [],
+  "relative_error": "L2(delta) / L2(reference)",
+  "transformers": "5.27.1",
+  "torch": "2.9.1",
+  "continuations": 352,
+  "encoder_rows": 1564,
+  "first_mismatches": {},
+  "max_abs": {},
+  "strict_bits": "PASS",
+  "release_qualification": false,
+  "compact": {
+    "model_seed": 818,
+    "feature_seed": 2602,
+    "checks": {
+      "attention0": 353,
+      "attention1": 353,
+      "conv1": 353,
+      "conv2": 353,
+      "hidden": 353,
+      "projection": 353,
+      "k0": 353,
+      "v0": 353,
+      "k1": 353,
+      "v1": 353
+    },
+    "mismatch_ticks": {},
+    "persistent_addresses_checked": 14,
+    "query_windows_checked": 1408,
+    "gather_payload_bytes_per_layer_per_continuation": 6168576
+  }
+}
