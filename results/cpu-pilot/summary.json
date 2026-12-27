@@ -1,0 +1,61 @@
+{
+  "all_tick_comparisons": {},
+  "failures": {},
+  "fill_comparisons": {},
+  "full_window_comparisons": {},
+  "missing": [
+    "flash_attn",
+    "flashinfer",
+    "cuda",
+    "sass"
+  ],
+  "phase": "pilot",
+  "plan_sha256": "6499efa913f82f3592f8e4ac9e551ec076a003e0a1c676ee93c0b946f0486e00",
+  "raw_sha256": "2cbd1a98d00676b42ad32a1a7aab2b53bf97daf7d18eeb7c3b10eaa5092c3b38",
+  "release_qualified": false,
+  "role": "cpu-only",
+  "selected": {
+    "sdpa": "sdpa:bias:eager"
+  },
+  "selection_slice": "full",
+  "statistic": "nearest-rank pooled per-tick quantiles; paired resampling unit = whole block",
+  "status": "COMPLETE",
+  "timing_scope": "All layers: metadata, layout conversion, KV append/cache maintenance, attention, contiguous output, one cursor advance. Fixture delivery and RoPE excluded.",
+  "timings_ms": {
+    "sdpa:bias:eager": {
+      "all": {
+        "max": 131.964292,
+        "mean": 121.58856436,
+        "n": 200,
+        "p50": 121.105917,
+        "p95": 124.534958,
+        "p99": 127.9685
+      },
+      "fill": {
+        "max": 127.9685,
+        "mean": 121.18379751677851,
+        "n": 149,
+        "p50": 121.038042,
+        "p95": 122.628417,
+        "p99": 126.672458
+      },
+      "full": {
+        "max": 131.964292,
+        "mean": 122.77111847058825,
+        "n": 51,
+        "p50": 122.339125,
+        "p95": 126.672959,
+        "p99": 131.964292
+      },
+      "wrap": {
+        "max": 120.752125,
+        "mean": 120.752125,
+        "n": 1,
+        "p50": 120.752125,
+        "p95": 120.752125,
+        "p99": 120.752125
+      }
+    }
+  },
+  "warning": "Microbenchmark only. No checkpoint, ASR or release gate is inferred from timing."
+}

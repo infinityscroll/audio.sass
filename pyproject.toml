@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-sass"
+version = "1.0.0.dev1"
+description = "Four-row streaming Voxtral encoder attention: ring SDPA, matched controls and opt-in native kernels"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["torch>=2.6", "numpy>=1.26"]
+
+[project.optional-dependencies]
+flashinfer = ["flashinfer-python==0.7.8"]
+flash-attn = ["flash-attn @ git+https://github.com/Dao-AILab/flash-attention.git@928cdea0aaa96ea99a366109cc64d4207a69b84d"]
+
+[project.scripts]
+audio-sass-demo = "audio_sass.demo:main"
+audio-sass-bench = "audio_sass.benchmark:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["audio_sass*"]
+
+[tool.setuptools.package-data]
+audio_sass = ["kernels/*.cu", "kernels/*.sass", "kernels/*.cpp", "voxtral.lock.json"]

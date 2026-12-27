@@ -1,0 +1,106 @@
+{
+  "scope": "Prior work only. Separate PRO 6000 development runs; no audio_sass, no RTX 5090.",
+  "revision": "d6dbb708a17232048d2476b2d3917b0732c4cb13",
+  "board_a": {
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "sqlite_sha256": "3e7ba38693aaed612f896b1b53c3a0fa28621a5dd1810e9e46d8a80485f8a690",
+    "collection_warnings": [
+      "Installed CUDA driver version (13.5) is not supported by this build of Nsight Systems. CUDA trace will be collected using libraries for driver version 13.2",
+      "Not all NVTX events might have been collected.",
+      "Not all CUDA events might have been collected."
+    ],
+    "attribution": {
+      "attention": "fmha_cutlassF_bf16_aligned_64x64_rf_sm80(",
+      "gather": "_cuda_scatter_gather_internal_kernel<(bool)0,",
+      "append": "index_copy_kernel_impl<at::native::OpaqueType<(int)2>"
+    },
+    "full_window_graph": [
+      {
+        "attention": {
+          "kernel_count": 32,
+          "sum_ns": 1443333
+        },
+        "gather": {
+          "kernel_count": 32,
+          "sum_ns": 351585
+        },
+        "append": {
+          "kernel_count": 64,
+          "sum_ns": 136416
+        },
+        "other": {
+          "kernel_count": 1674,
+          "sum_ns": 4016972
+        }
+      },
+      {
+        "attention": {
+          "kernel_count": 32,
+          "sum_ns": 1442948
+        },
+        "gather": {
+          "kernel_count": 32,
+          "sum_ns": 348801
+        },
+        "append": {
+          "kernel_count": 64,
+          "sum_ns": 136033
+        },
+        "other": {
+          "kernel_count": 1674,
+          "sum_ns": 4014989
+        }
+      }
+    ],
+    "target_groups_mean_ms_per_32_layers": 1.929558,
+    "fraction_of_summed_kernel_durations": 0.32453881174934784,
+    "critical_graph_full_separate_run": {
+      "filling": {
+        "encoder": {
+          "ticks": 149,
+          "mean_ms": {
+            "host": 16.54369697315436,
+            "gpu_union": 5.469577147651006
+          }
+        },
+        "decoder": {
+          "ticks": 149,
+          "mean_ms": {
+            "host": 0.01983031543624161,
+            "gpu_union": 4.885736288590604
+          }
+        }
+      },
+      "full": {
+        "encoder": {
+          "ticks": 51,
+          "mean_ms": {
+            "host": 0.24903692156862745,
+            "gpu_union": 5.882659156862745
+          }
+        },
+        "decoder": {
+          "ticks": 51,
+          "mean_ms": {
+            "host": 0.013731019607843137,
+            "gpu_union": 4.998746941176471
+          }
+        }
+      }
+    }
+  },
+  "board_b": {
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "reference": "fused, exact shapes",
+    "captures": 150,
+    "setup_ms": 3739.628983,
+    "parity_continuations": 352,
+    "kernel_nodes_per_replay": 867,
+    "collection_warnings": [
+      "Installed CUDA driver version (13.5) is not supported by this build of Nsight Systems. CUDA trace will be collected using libraries for driver version 13.2",
+      "Not all NVTX events might have been collected.",
+      "Not all CUDA events might have been collected."
+    ]
+  },
+  "limits": "Sum, not union, wall latency or a speedup. Gather identification by implementation, launch count and pinned source. No timing extrapolation to fused or external controls."
+}

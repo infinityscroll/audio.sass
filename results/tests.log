@@ -1,0 +1,27 @@
+test_bf16_rope_keeps_both_multiply_roundings (test_cache.OperatorTests.test_bf16_rope_keeps_both_multiply_roundings) ... ok
+test_full_32_layer_tick_advances_once_and_rotates_buffers (test_cache.OperatorTests.test_full_32_layer_tick_advances_once_and_rotates_buffers) ... ok
+test_hf_prefix_fill_boundary_wrap_and_overwrite (test_cache.OperatorTests.test_hf_prefix_fill_boundary_wrap_and_overwrite) ... ok
+test_independent_sessions_reset_poison_and_causality (test_cache.OperatorTests.test_independent_sessions_reset_poison_and_causality) ... ok
+test_no_train_mode (test_cache.OperatorTests.test_no_train_mode) ... ok
+test_refuse_illegal_lifecycle_or_inputs (test_cache.OperatorTests.test_refuse_illegal_lifecycle_or_inputs) ... ok
+test_schema_and_standalone_positions (test_cache.OperatorTests.test_schema_and_standalone_positions) ... ok
+test_straddled_writes_and_absolute_position (test_cache.OperatorTests.test_straddled_writes_and_absolute_position) ... ok
+test_real_call_sites_against_cpu_api_doubles (test_controls.ControlTests.test_real_call_sites_against_cpu_api_doubles) ... ok
+test_bad_native_alignment_rejected_before_launch (test_device.DeviceTests.test_bad_native_alignment_rejected_before_launch) ... skipped 'authorized Linux NVIDIA run only'
+test_isolation_replay_reset_and_storage (test_device.DeviceTests.test_isolation_replay_reset_and_storage) ... skipped 'authorized Linux NVIDIA run only'
+test_elf_and_pc_words (test_evidence.MachineTests.test_elf_and_pc_words) ... ok
+test_no_waiving_static_or_sanitizer_errors (test_evidence.MachineTests.test_no_waiving_static_or_sanitizer_errors) ... ok
+test_source_functional_model_only (test_evidence.MachineTests.test_source_functional_model_only) ... ok
+test_block_bootstrap_matches_literal_samples (test_evidence.TimingTests.test_block_bootstrap_matches_literal_samples) ... ok
+test_duplicate_or_truncated_blocks_fail (test_evidence.TimingTests.test_duplicate_or_truncated_blocks_fail) ... ok
+test_fastest_control_reselected_and_pilot_no_interval (test_evidence.TimingTests.test_fastest_control_reselected_and_pilot_no_interval) ... ok
+test_locked_recipe_and_unauthorized_corpus_rejected (test_evidence.TimingTests.test_locked_recipe_and_unauthorized_corpus_rejected) ... ok
+test_replay_count_and_clock_fail_closed (test_evidence.TimingTests.test_replay_count_and_clock_fail_closed) ... ok
+test_every_fill_residue_and_multiple_wraps (test_layout.MaskTests.test_every_fill_residue_and_multiple_wraps) ... ok
+test_fifteen_minute_480ms_clock_is_not_a_performance_test (test_layout.MaskTests.test_fifteen_minute_480ms_clock_is_not_a_performance_test) ... ok
+test_logical_753_not_750 (test_layout.MaskTests.test_logical_753_not_750) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 6.256s
+
+OK (skipped=2)

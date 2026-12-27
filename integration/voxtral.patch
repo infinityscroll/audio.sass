@@ -1,0 +1,55 @@
+--- a/vox/online.py
++++ b/vox/online.py
+@@ -64,7 +64,13 @@
+     ):
+         if audio == "padded":
+             raise ValueError("fixed-width padding failed BF16 parity; use 'exact' or 'graph'")
+-        if decoder not in DECODERS or audio not in ("eager", "graph", "exact", "fused"):
++        if isinstance(audio, str) and audio.startswith("audio-sass:"):
++            from audio_sass.voxtral import parse
++
++            parse(audio)  # opt-in only; do not silently select a different backend
++        elif audio not in ("eager", "graph", "exact", "fused"):
++            raise ValueError("unrecognized audio or decoder backend")
++        if decoder not in DECODERS:
+             raise ValueError("unrecognized audio or decoder backend")
+         if frontend not in ("processor", "cached", "cuda") or profile not in ("none", "events", "trace"):
+             raise ValueError("unsupported frontend or instrumentation")
+--- a/vox/fill_graph.py
++++ b/vox/fill_graph.py
+@@ -146,4 +146,8 @@
+         from .fused_graph import FusedGraph
+
+         return FusedGraph(model, prefix=prefix)
++    if isinstance(kind, str) and kind.startswith("audio-sass:"):
++        from audio_sass.voxtral import VoxtralGraph
++
++        return VoxtralGraph(model, kind)
+     raise ValueError(f"unknown audio graph {kind}")
+--- a/bench/live_isolation.py
++++ b/bench/live_isolation.py
+@@ -15,7 +15,10 @@
+     tensors = [n.audio, n.ctrl, n.kv, n.scores, n.scratch, n.logits]
+     if backend.audio_graph is not None:
+         a = backend.audio_graph._state
+-        tensors.extend((a.kv, a.work, a.slots, a.positions, a.features, *a.padding.buffers.values()))
++        if hasattr(a, "mutable_tensors"):
++            tensors.extend(a.mutable_tensors())
++        else:
++            tensors.extend((a.kv, a.work, a.slots, a.positions, a.features, *a.padding.buffers.values()))
+     return sorted((x.data_ptr(), x.data_ptr() + x.nbytes) for x in tensors)
+
+
+--- a/bench/live_replay.py
++++ b/bench/live_replay.py
+@@ -219,7 +219,9 @@
+     ap.add_argument("--packet", type=int, default=320)
+     ap.add_argument("--burst", type=int, help="repeated debug audio, specified steady ticks")
+     ap.add_argument("--decoder", default="full")
+-    ap.add_argument("--audio", choices=["eager", "graph", "exact", "fused"], default="eager")
++    ap.add_argument(
++        "--audio", default="eager", help="eager, graph, exact, fused or opt-in audio-sass:BACKEND[:VARIANT]"
++    )
+     ap.add_argument("--frontend", choices=["processor", "cached", "cuda"], default="processor")
+     ap.add_argument("--delay-ms", type=int, default=480)
+     ap.add_argument("--profile", choices=["none", "events", "trace"], default="none")

@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+*.py[cod]
+.pytest_cache/
+.venv*/
+.build/
+build/
+dist/
+.runs/
+*.so
+*.cubin
+*.sqlite*
+*.nsys-rep
+*.ncu-rep
+.DS_Store

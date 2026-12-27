@@ -1,0 +1,63 @@
+# Local evidence · v1 development build
+
+**Decision: no accelerated release.** No RTX 5090 or new PRO 6000 run was authorized or performed here. There is no defensible fastest GPU implementation, incremental SASS speedup, paired GPU interval, graph-count proof, WER or real speech endpoint result. Keep the original Voxtral decoder, exact/fused controls and production configuration unchanged. The standalone default is conservative chronological PyTorch SDPA, not an unmeasured fast path.
+
+## What ran here
+
+- [Offline wheel install](results/install.json): Python 3.12.7, torch 2.9.1, NumPy 2.2.6, Darwin arm64. The local wheel `dist/audio_sass-1.0.0.dev1-py3-none-any.whl` installed into a fresh venv with no prior `audio_sass`, inheriting preinstalled dependencies. The standalone 32-layer demo, console benchmark and raw audit ran outside the checkout. This proves a clean package install, not dependency resolution from the Internet. The wheel contains CUDA/SASS **source**, not prebuilt machine images.
+- [Unit tests](results/tests.log): 20 passed, 2 explicitly CUDA-only skipped. Includes PyTorch `opcheck` (schema, fake tensor, autograd registration), physical masks over every initial alignment through 2,099 and late positions, 753-column saturation, ordered BF16 KV, reset/isolation, causal exclusion, strict refusal paths, paired bootstrap checks and CPU doubles of both paged APIs. These doubles are test-only, not timings or evidence about actual Flash kernels.
+- [Exact-width fallback](results/hf-cpu-exact.json): full BF16 equality for 352 continuations to row 1,564 against the pinned Hugging Face 5.27.1 DynamicCache encoder, including hidden, projected, conv tails and both layers' retained K,V. This uses a **random two-layer, width-32 CPU model** with real 32-head × 64-dimension projections, random mel features and no checkpoint, decoder or speech. It is not CUDA or production-model qualification.
+- [Physical layout](results/hf-cpu.json): **strict failure**, reproduced with `--strict` (exit 1). At decision 150, 15/128 final hidden elements and 22/32 projected elements differed. Hidden max absolute error 0.015625; relative L2 0.002460. First-layer K,V and both convolution tails stayed exact. Layer 1 (zero-based) K,V also began drifting at this decision.
+- [Virtual clock](results/virtual-clock.json): zero-valued PCM, scripted token source and synthetic timestamps exercised the pinned 480 ms `Session`, packet, callback and word-score logic for 2 s, 3 s and 900 s. The last case consumed 14,400,000 samples: 1 prefix, 11,242 live continuations and 17 drain decisions. **Not a 15-minute wall-paced speech run.**
+- [Handwritten SM120 source](src/audio_sass/kernels/ring_sm120.sass): [vocabulary screen](results/sm120-form-check.json) covered 378 instructions against the pinned public Cubit table. The [CPU interpreter](results/sm120-source-simulation.json) checked 32 sampled CTAs at eight boundary positions, including row 45,000, straddling slot 1,022 and the last legal four rows. Address/read/write sets, BF16 append and sampled outputs passed the functional model. No Cubit assembler, NVIDIA disassembler, compiler, hardware, sanitizer or PC-sampling claim follows from this.
+- `python3 -B tools/adapter_patch.py ../voxtral-megakernel` generated a fresh scratch extraction and successfully checked/applied [the patch](integration/voxtral.patch) there. A separate pinned scratch test verified all 47 source hashes and selection dispatch. No changes to the adjacent checkout.
+
+### Where CPU SDPA diverged
+
+Using **identical first-layer Q,K,V**, compare the left-aligned, exact-width chronological input, that same input with masked trailing padding to 768, and the physical 768-slot layout. Relative error means `||physical−exact||₂ / ||exact||₂` after BF16 output rounding. No tolerance substitutes for the bit gate.
+
+| Decision | Rows before update | First physical slot | Cyclic permutation? | Left-aligned 768* vs exact: differing elements | Physical vs exact: differing / 8,192 | Relative L2 |
+|---:|---:|---:|:---:|---:|---:|---:|
+| 149 | 748 | 0 | No | 0 | 0 | 0 |
+| 150 | 752 | 3 | No | 0 | 21 | 0.0001761 |
+| 151 | 756 | 7 | No | 0 | 49 | 0.0001361 |
+| 153 | 764 | 15 | No | 0 | 86 | 0.0002463 |
+| 154 | 768 | 19 | Yes | 0 | 114 | 0.0002450 |
+
+\* Left-aligned valid keys, **right** padding. The first failure coincided with shifting the earliest retained row from column 0 to column 3, **four decisions before** cyclic reordering. This isolates an offset-sensitive numerical difference in the CPU experiment, not a unique GPU mechanism. The previously observed first-continuation GPU padding failure in Voxtral is a separate result. Equivalent masks do not imply equivalent BF16 reductions.
+
+### Local CPU timing sanity check only
+
+[Plan, setup and numerical checkpoints](results/cpu-pilot/plan.json) · [all 200 raw tick times](results/cpu-pilot/ticks.jsonl) · [audited summary](results/cpu-pilot/summary.json). One unpaced CPU block, synthetic BF16 post-RoPE inputs, 32 distinct layer caches, eager physical SDPA with additive bias, `OMP_NUM_THREADS=1`. No external comparator or replicated confidence interval. There were **zero** GPU captures; logical ring size 192 MiB, setup including warmup 942.14 ms. These slow CPU times are not proposed for realtime service.
+
+| Slice | Ticks | p50 ms / 32 layers | p95 | p99 |
+|---|---:|---:|---:|---:|
+| Fill | 149 | 121.038 | 122.628 | 126.672 |
+| Full | 51 | 122.339 | 126.673 | 131.964 |
+| All | 200 | 121.106 | 124.535 | 127.969 |
+
+## Prior PRO 6000 evidence, not this package
+
+[Extracted prior profile](results/prior.json) · [read-only extractor](tools/prior.py). In two **pre-fusion** full-window encoder graph replays on board A, summed SDPA, gather and append durations averaged respectively 1.4431, 0.3502 and 0.1362 ms per 32-layer tick: 1.9296 ms or 32.45% of summed kernel durations. Counts were 32 attention, 32 gather and 64 append launches per replay. These sums are not wall latency, GPU union time or a prediction for a 5090. Nsight collection warnings are retained. On the separate board-B fused regression, 867 kernel nodes per replay were recorded versus 1,802 on the earlier board-A graph. The fused bank had 150 captures, not one. No cross-board speed claim.
+
+## Missing comparisons and next run
+
+| Path | Actual local coverage | Missing before any speed or release claim |
+|---|---|---|
+| Audio8-style physical SDPA | CPU screen; small HF strict failure | GPU BF16, graph, timing, isolation and speech |
+| FlashAttention | versioned source review, paged address tests and API double | build + real KV-cache kernel on matched GPU |
+| FlashInfer | versioned source review, mask/pack tests and API double | actual append, plan and paged prefill on matched GPU |
+| Specialized CUDA C++ | implementation and tests written | native build, device tests, sanitizers, PC/trace binding, timings |
+| Handwritten SM120 | static source forms and CPU functional model | actual assembly, legality/round-trip, loading, PC evidence, correctness, comparison to CUDA |
+
+No tuning or freezing on protected speakers occurred. No held-out speaker data was accessed. See [the Linux runbook](docs/linux.md) for the exact staged commands and eligibility gates. The raw historical SQLite is not redistributed.
+
+```bash
+# Run from the project with the installed wheel or PYTHONPATH=src.
+PYTHONPATH=src python3 -B tools/check_results.py
+PYTHONPATH=src python3 -B -m audio_sass.benchmark --audit --out results/cpu-pilot
+# New CPU diagnostic (not statistical evidence)
+OMP_NUM_THREADS=1 PYTHONPATH=src python3 -B -m audio_sass.benchmark --device cpu --layers 32 --ticks 200 --blocks 1 --out .runs/recheck
+# Historical aggregates only, with the authorized matching private trace
+python3 -B tools/prior.py ../voxtral-megakernel /path/to/board-a/audio.sqlite
+```
