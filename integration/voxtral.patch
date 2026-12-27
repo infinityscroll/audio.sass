@@ -40,6 +40,14 @@
      return sorted((x.data_ptr(), x.data_ptr() + x.nbytes) for x in tensors)
 
 
+@@ -79,6 +82,7 @@
+             s.append(stack.enter_context(engine.create_streaming_session()))
+             doc["memory"].append(memory())
+         first, second = map(spans, s)
++        doc["encoders"] = [stream.backend.audio_stats() for stream in s]
+         union = sorted(first + second)
+         require(all(a[1] <= b[0] for a, b in zip(union, union[1:])), "aliased writable storage")
+         require(s[0].backend.native.weights is s[1].backend.native.weights, "duplicated weight pack")
 --- a/bench/live_replay.py
 +++ b/bench/live_replay.py
 @@ -219,7 +219,9 @@

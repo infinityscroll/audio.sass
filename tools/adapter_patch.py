@@ -43,7 +43,12 @@ CHANGES = {
         else:
             tensors.extend((a.kv, a.work, a.slots, a.positions, a.features, *a.padding.buffers.values()))
 """,
-        )
+        ),
+        (
+            "        first, second = map(spans, s)\n",
+            '        first, second = map(spans, s)\n'
+            '        doc["encoders"] = [stream.backend.audio_stats() for stream in s]\n',
+        ),
     ],
     "bench/live_replay.py": [
         (
@@ -101,6 +106,7 @@ def verify(repo, write=False):
                 "live_replay",
                 "live_isolation",
                 "check_audio_graph",
+                "check_audio_ops",
                 "metrics",
                 "word_score",
                 "evidence",
@@ -113,6 +119,7 @@ def verify(repo, write=False):
                 "scripts/build.sh",
                 "scripts/audio-ops.sh",
                 "manifests/linux.lock",
+                "manifests/audio.json",
                 "manifests/study.json",
                 "manifests/live-study.json",
             ]

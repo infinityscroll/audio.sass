@@ -67,6 +67,13 @@ class _Module:
         self.root = Path(os.environ["AUDIO_SASS_BUILD"]).resolve()
         receipt, symbol, data = read_image(op, self.root, sm)
         self.driver = drv = CDLL("libcuda.so.1")
+        if op == "sass":
+            # Cubit defaults to CUDA 13 ELF identity. Older loaders may crash
+            # before cuModuleLoadData can return a CUDA error (Cubit A14).
+            version = c_int()
+            _check(drv.cuDriverGetVersion(byref(version)), "cuDriverGetVersion")
+            if version.value < 13000:
+                raise RuntimeError("SM120 Cubit images require a CUDA 13+ driver")
         self.module = mod = c_void_p()
         self.function = fn = c_void_p()
         self.image = image = create_string_buffer(data)

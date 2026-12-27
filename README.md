@@ -12,6 +12,8 @@ Four-row PyTorch attention for the **Voxtral Mini 4B Realtime 2602 audio encoder
 
 ## Install and run without a model
 
+The current local wheel is `dist/audio_sass-1.0.0.dev2-py3-none-any.whl`. Install that exact filename with `python -m pip install --no-index --no-deps dist/audio_sass-1.0.0.dev2-py3-none-any.whl` in an environment that already supplies the dependencies. The older dev1 is historical: its validation logic could admit mixed or incomplete evidence. Start a fresh study with dev2; do not reuse an earlier freeze or edit a failed receipt.
+
 Use Python 3.11+ with PyTorch and NumPy. The base install imports neither FlashAttention nor FlashInfer and never starts a compiler. From this directory in a fresh environment:
 
 ```bash

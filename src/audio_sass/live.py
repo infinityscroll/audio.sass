@@ -10,7 +10,7 @@ import time
 import torch
 from .evidence import dump, file_hash, load, required
 from .live_metrics import ARMS, measurements, report
-from .qualification import label_for, preflight
+from .qualification import encoder_binding, label_for, preflight
 from .statistics import balance
 
 REPEATS = 4
@@ -98,10 +98,19 @@ def _capture_counts(arm, label, stats, steps):
     )
 
 
+def check_binding(arm, setup, stats, proof):
+    label = proof["labels"][arm]
+    required(setup["label"] == stats["kind"] == label, "paced arm differs from freeze")
+    encoder_binding(arm, label, stats, proof["builds"], proof["audio_binary_sha256"])
+
+
 def audit(root):
     required(not (root / "failed.json").exists(), "failed or terminated run")
     plan = load(root / "plan.json")
     rows = [json.loads(line) for line in (root / "trials.jsonl").read_text().splitlines()]
+    for arm in ARMS:
+        setup = plan["setup"][arm]
+        check_binding(arm, setup, setup["audio"], plan["proof"])
     schedule = _schedule(plan["units"])
     required(
         schedule == plan["schedule"] and len(rows) == len(schedule) * len(ARMS), "unpaired execution"
@@ -121,6 +130,7 @@ def audit(root):
                 and all(0 < m["allocated"] <= m["reserved"] < 30 * 2**30 for m in r["memory"]),
                 "input identity, memory or order mismatch",
             )
+            check_binding(arm, plan["setup"][arm], r["audio"], plan["proof"])
             if plan["stage"] == "soak":
                 required(
                     r["samples"] == 14400000
@@ -153,6 +163,7 @@ def verify(root):
 def run(args):
     # Unseen input files are not read until all prerequisites have passed.
     proof, lock = preflight(args.root, args.frozen)
+    required(proof == load(args.root / "eligibility.json"), "changed or missing eligibility receipt")
     if args.stage == "soak":
         required(args.short is not None, "qualify short sessions before a 15-minute run")
         short = verify(args.short)
@@ -192,13 +203,19 @@ def run(args):
                 device_used_bytes=used,
                 extra_device_bytes=used - before,
             )
+            check_binding(arm, setup[arm], r["audio"], proof)
         # A real short, public debug-paced end-to-end probe precedes any new input.
         _, debug = next(cases("debug"))
         for arm in ARMS:
             c = clients[arm]
             c.reuse("paced")
             c.data["memory"] = []
-            c.paced(debug, packet_size=320)
+            r = c.paced(debug, packet_size=320)
+            check_binding(arm, setup[arm], r["audio"], proof)
+            _capture_counts(arm, setup[arm]["label"], r["audio"], len(r["ids"]) - 1)
+            if arm == "exact":
+                anchor = r["ids"]
+            required(r["ids"] == anchor, "paced debug output differs from exact encoder")
         units = corpus(args.manifest, args.stage, proof)
         schedule = _schedule(units)
         by_id = {u["unit"]: u for u in units}
@@ -236,6 +253,7 @@ def run(args):
                     required(
                         native.position == int(native.ctrl[1].item()) == 39 + steps, "text cursor drift"
                     )
+                    check_binding(arm, setup[arm], r["audio"], proof)
                     _capture_counts(arm, setup[arm]["label"], r["audio"], steps)
                     required(r["pcm_f32le_sha256"] == by_id[key]["pcm_f32le_sha256"], "PCM mismatch")
                     row = dict(

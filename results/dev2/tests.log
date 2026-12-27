@@ -1,0 +1,44 @@
+test_bf16_rope_keeps_both_multiply_roundings (test_cache.OperatorTests.test_bf16_rope_keeps_both_multiply_roundings) ... ok
+test_full_32_layer_tick_advances_once_and_rotates_buffers (test_cache.OperatorTests.test_full_32_layer_tick_advances_once_and_rotates_buffers) ... ok
+test_hf_prefix_fill_boundary_wrap_and_overwrite (test_cache.OperatorTests.test_hf_prefix_fill_boundary_wrap_and_overwrite) ... ok
+test_independent_sessions_reset_poison_and_causality (test_cache.OperatorTests.test_independent_sessions_reset_poison_and_causality) ... ok
+test_no_train_mode (test_cache.OperatorTests.test_no_train_mode) ... ok
+test_refuse_illegal_lifecycle_or_inputs (test_cache.OperatorTests.test_refuse_illegal_lifecycle_or_inputs) ... ok
+test_schema_and_standalone_positions (test_cache.OperatorTests.test_schema_and_standalone_positions) ... ok
+test_straddled_writes_and_absolute_position (test_cache.OperatorTests.test_straddled_writes_and_absolute_position) ... ok
+test_real_call_sites_against_cpu_api_doubles (test_controls.ControlTests.test_real_call_sites_against_cpu_api_doubles) ... ok
+test_bad_native_alignment_rejected_before_launch (test_device.DeviceTests.test_bad_native_alignment_rejected_before_launch) ... skipped 'authorized Linux NVIDIA run only'
+test_isolation_replay_reset_and_storage (test_device.DeviceTests.test_isolation_replay_reset_and_storage) ... skipped 'authorized Linux NVIDIA run only'
+test_elf_and_pc_words (test_evidence.MachineTests.test_elf_and_pc_words) ... ok
+test_no_waiving_static_or_sanitizer_errors (test_evidence.MachineTests.test_no_waiving_static_or_sanitizer_errors) ... ok
+test_source_functional_model_only (test_evidence.MachineTests.test_source_functional_model_only) ... ok
+test_block_bootstrap_matches_literal_samples (test_evidence.TimingTests.test_block_bootstrap_matches_literal_samples) ... ok
+test_duplicate_or_truncated_blocks_fail (test_evidence.TimingTests.test_duplicate_or_truncated_blocks_fail) ... ok
+test_fastest_control_reselected_and_pilot_no_interval (test_evidence.TimingTests.test_fastest_control_reselected_and_pilot_no_interval) ... ok
+test_locked_recipe_and_unauthorized_corpus_rejected (test_evidence.TimingTests.test_locked_recipe_and_unauthorized_corpus_rejected) ... ok
+test_replay_count_and_clock_fail_closed (test_evidence.TimingTests.test_replay_count_and_clock_fail_closed) ... ok
+test_matching_files_and_imports (test_flash_pins.FlashPinTests.test_matching_files_and_imports) ... ok
+test_missing_or_unlisted_file (test_flash_pins.FlashPinTests.test_missing_or_unlisted_file) ... ok
+test_same_version_wrong_bytes_rejected_before_dispatch (test_flash_pins.FlashPinTests.test_same_version_wrong_bytes_rejected_before_dispatch) ... ok
+test_shadow_import (test_flash_pins.FlashPinTests.test_shadow_import) ... ok
+test_wrong_version (test_flash_pins.FlashPinTests.test_wrong_version) ... ok
+test_every_fill_residue_and_multiple_wraps (test_layout.MaskTests.test_every_fill_residue_and_multiple_wraps) ... ok
+test_fifteen_minute_480ms_clock_is_not_a_performance_test (test_layout.MaskTests.test_fifteen_minute_480ms_clock_is_not_a_performance_test) ... ok
+test_logical_753_not_750 (test_layout.MaskTests.test_logical_753_not_750) ... ok
+test_cuda_13_driver_reaches_sass_load (test_loader_guards.LoaderTests.test_cuda_13_driver_reaches_sass_load) ... ok
+test_cuda_images_skip_cubit_version_gate (test_loader_guards.LoaderTests.test_cuda_images_skip_cubit_version_gate) ... ok
+test_old_driver_rejected_before_sass_load (test_loader_guards.LoaderTests.test_old_driver_rejected_before_sass_load) ... ok
+test_all_six_pointers (test_loader_guards.ParameterTests.test_all_six_pointers) ... ok
+test_invalid_parameter_offsets (test_loader_guards.ParameterTests.test_invalid_parameter_offsets) ... ok
+test_all_three_probes_even_if_unselected (test_proof_bindings.ProofBindings.test_all_three_probes_even_if_unselected) ... ok
+test_both_pre_feed_encoders_and_isolation_driver (test_proof_bindings.ProofBindings.test_both_pre_feed_encoders_and_isolation_driver) ... ok
+test_freeze_requires_every_declared_layout_and_mode (test_proof_bindings.ProofBindings.test_freeze_requires_every_declared_layout_and_mode) ... ok
+test_fused_primitive_sanitizer_must_pass_on_same_build (test_proof_bindings.ProofBindings.test_fused_primitive_sanitizer_must_pass_on_same_build) ... ok
+test_paced_audit_rejects_cuda_in_sass_slot (test_proof_bindings.ProofBindings.test_paced_audit_rejects_cuda_in_sass_slot) ... ok
+test_profiled_reference_must_be_same_variant (test_proof_bindings.ProofBindings.test_profiled_reference_must_be_same_variant) ... ok
+test_report_rechecks_raw_nonwinner_proof (test_proof_bindings.ProofBindings.test_report_rechecks_raw_nonwinner_proof) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 4.295s
+
+OK (skipped=2)

@@ -175,7 +175,10 @@ class CTA:
                 continue
             if op == "LDC.64":
                 offset = int(a[0].split("[")[-1][:-1], 0)
-                value = np.full(N, self.base[(offset - 0x380) // 8], dtype=np.uint64)
+                index, remainder = divmod(offset - 0x380, 8)
+                if remainder or not 0 <= index < len(self.base):
+                    raise AssertionError("invalid LDC.64 parameter offset")
+                value = np.full(N, self.base[index], dtype=np.uint64)
             elif op == "S2R":
                 value = TID if a[0] == "SR_TID.X" else np.full(N, self.block, np.uint32)
             elif op == "MOV":

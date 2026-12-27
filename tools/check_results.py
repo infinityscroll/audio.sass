@@ -9,10 +9,17 @@ RESULTS = ROOT / "results"
 
 
 def main():
-    pilot = RESULTS / "cpu-pilot"
+    old = load(RESULTS / "install.json")
+    first = RESULTS / "cpu-pilot"
+    historical = verify(first)
+    required(historical["role"] == "cpu-only" and not historical["release_qualified"] and
+             old["code_sha256"] == load(first / "plan.json")["identity"]["code_sha256"],
+             "earlier CPU run drifted")
+    current = RESULTS / "dev2"
+    pilot = current / "cpu-pilot"
     plan = load(pilot / "plan.json")
     summary = verify(pilot)
-    install = load(RESULTS / "install.json")
+    install = load(current / "install.json")
     required(
         install["status"] == "PASS"
         and install["code_sha256"] == plan["identity"]["code_sha256"] == code_hash(),
@@ -29,7 +36,7 @@ def main():
         and set(summary["missing"]) == {"flash_attn", "flashinfer", "cuda", "sass"},
         "not the CPU-only pilot",
     )
-    reference, physical = (load(RESULTS / p) for p in ("hf-cpu-exact.json", "hf-cpu.json"))
+    reference, physical = (load(current / p) for p in ("hf-cpu-exact.json", "hf-cpu.json"))
     required(
         physical["continuations"] == reference["continuations"] == 352
         and reference["strict_bits"] == "PASS"
@@ -48,14 +55,14 @@ def main():
         "lost layout diagnostic",
     )
     source = file_hash(ROOT / "src/audio_sass/kernels/ring_sm120.sass")
-    forms, sim = (load(RESULTS / p) for p in ("sm120-form-check.json", "sm120-source-simulation.json"))
+    forms, sim = (load(current / p) for p in ("sm120-form-check.json", "sm120-source-simulation.json"))
     required(
         source == sim["source_sha256"] == forms["source_sha256"]
         and sim["instructions"] == forms["instruction_count"] == 378
         and sum(row["ctas"] for row in sim["cases"]) == 32,
         "changed SASS source or simulated coverage",
     )
-    clock = load(RESULTS / "virtual-clock.json")["sessions"][-1]
+    clock = load(current / "virtual-clock.json")["sessions"][-1]
     required(
         clock == dict(samples=14400000, decisions=11260, live_ticks=11242, drain_ticks=17),
         "wrong virtual clock",

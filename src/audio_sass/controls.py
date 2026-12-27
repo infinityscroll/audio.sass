@@ -1,15 +1,58 @@
 """Matched paged controls. Their real APIs, not substitutions with generic SDPA."""
 
-from importlib.metadata import version
+from hashlib import sha256
+from importlib import import_module
+from importlib.metadata import distribution
+from pathlib import Path
+
 import torch
 from .layout import D, H, Q, PAST, RING, SCALE, FA_PAGE, FA_PAGES, FI_PAGE
 from .layout import fa_pages, physical, pack_mask
 
 
+# SHA-256 of raw upstream Python files, including FA's public re-export.
+# This checks frontend identity only, not native build provenance or execution.
+_SOURCE_SHA256 = {
+    # Dao-AILab/flash-attention @ 928cdea0aaa96ea99a366109cc64d4207a69b84d
+    "flash-attn": {
+        "flash_attn/__init__.py": "b26af89142495543726c13defd4913c43476accd46eb13f99375c96c9eb5e28c",
+        "flash_attn/flash_attn_interface.py": (
+            "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9"
+        ),
+    },
+    # flashinfer-ai/flashinfer @ v0.7.8
+    "flashinfer-python": {
+        "flashinfer/page.py": "a1463519e48276b9ec7babecd45a88160fb3c764b274797f3c5fdf961470a6d9",
+        "flashinfer/prefill.py": "a85b55b9020eab158b0d29b0500e65738ab3484bb884150980217a496ccd20e1",
+    },
+}
+
+
 def _require(package, pinned):
-    actual = version(package).split("+")[0]
+    """Check installed files once per control construction, outside capture."""
+    dist = distribution(package)
+    actual = dist.version.split("+")[0]
     if actual != pinned:
         raise RuntimeError(f"need {package}=={pinned}, found {actual}")
+    files = {str(path) for path in dist.files or ()}
+    sources = {}
+    for relative, expected in _SOURCE_SHA256[package].items():
+        if relative not in files:
+            raise RuntimeError(f"{package} does not list {relative}")
+        path = Path(dist.locate_file(relative))
+        try:
+            digest = sha256(path.read_bytes()).hexdigest()
+        except OSError as exc:
+            raise RuntimeError(f"cannot verify {package} source {path}") from exc
+        if digest != expected:
+            raise RuntimeError(f"{package} source mismatch for {relative}: SHA-256 {digest}")
+        name = relative.removesuffix(".py").replace("/", ".").removesuffix(".__init__")
+        sources[name] = path
+    # A different checkout on sys.path can shadow an intact installed distribution.
+    for name, path in sources.items():
+        origin = getattr(import_module(name), "__file__", None)
+        if not origin or Path(origin).resolve() != path.resolve():
+            raise RuntimeError(f"{name} imported from {origin}, expected {path}")
 
 
 class FlashAttention:

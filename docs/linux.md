@@ -52,9 +52,11 @@ git -C "$CUBIT_ROOT" checkout --detach 7fa5791cd3cb21692bc11bd4760c665c2ec3e371
 
 The pure PyTorch fallback needs none of the optional toolchains. On an authorized BF16 Linux CUDA host it can be checked separately with `audio-sass-demo --device cuda --backend exact`. For the portable fused C++ code alone, build into a **separate fresh directory** and invoke `python -m audio_sass.build cuda --out "$AUDIO_SASS_BUILD"` then `audio-sass-demo --device cuda --backend cuda`. It targets the installed device, SM80+, rather than promising a cross-architecture cubin.
 
+Version strings alone are not sufficient. Before dispatch the package now verifies four pinned Flash frontend source digests and their import origins. The C++/CUDA build provenance and runtime evidence are separate. The native preflight tests CUDA 13 driver support before loading a Cubit SASS image. Use the exact pinned NVIDIA stack and a new post-dev1 evidence directory. Do not ignore any recording warnings.
+
 ## 2. Profile, test and compare
 
-Each line is a separate step: inspect the output before scaling up. `scripts/linux.sh` checks the patched extraction, role and 47 pinned source digests. It does not download a model, select any old held-out speakers or tune a text decoder. The unchanged upstream qualification uses its original calibration/debug fixtures. `references` builds and validates the original decoder and graph, exact and fused regression banks, including their Nsight node-level traces. Inspect profile warnings and the baseline before proceeding. Distinct trial directories are never reused.
+Each line is a separate step: inspect the output before scaling up. `scripts/linux.sh` checks the patched extraction, role and 49 pinned source digests. It does not download a model, select any old held-out speakers or tune a text decoder. The unchanged upstream qualification uses its original calibration/debug fixtures. `references` builds and validates the original decoder and graph, exact and fused regression banks, including their Nsight node-level traces. Inspect profile warnings and the baseline before proceeding. Distinct trial directories are never reused.
 
 ```bash
 cd "$SASS_PROJECT"

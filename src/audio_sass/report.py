@@ -5,6 +5,8 @@ from pathlib import Path
 from . import benchmark, live
 from .evidence import dump, file_hash, load, required
 from .freeze import select, frozen
+from .qualification import label_for, proof_hashes
+from .live_metrics import ARMS
 
 
 def target(effect, goal):
@@ -29,9 +31,12 @@ def reconstruct(root):
         gate["status"] == "PASS"
         and gate["role"] == gate["identity"]["role"]
         and lock == select(root / "development")
+        and gate["labels"] == {arm: label_for(lock, arm) for arm in ARMS}
+        and gate["builds"] == lock["builds"]
         and gate["recipe_sha256"] == file_hash(recipe),
         "not a locked, preflighted comparison",
     )
+    required(gate["proof_sha256"] == proof_hashes(root), "changed or incomplete raw gate evidence")
     micro = benchmark.verify(root / "confirmation")
     required(
         micro["phase"] == "confirmation"
@@ -60,6 +65,8 @@ def reconstruct(root):
             repeats=r["repeats"],
         )
     return dict(
+        eligibility_sha256=file_hash(root / "eligibility.json"),
+        live_summary_sha256={stage: file_hash(root / stage / "summary.json") for stage in ("short", "soak")},
         role=gate["role"],
         eligible_hardware=gate["role"] == "primary",
         fastest_development_backend=lock["fastest_development_backend"],

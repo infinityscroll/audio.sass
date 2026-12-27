@@ -5,8 +5,18 @@ import os
 from pathlib import Path
 from .benchmark import verify, _config
 from .evidence import dump, file_hash, load, required, identity
-from .layout import BACKENDS, CONTROLS
+from .layout import BACKENDS, CONTROLS, VARIANTS
 import torch
+
+
+def full_sweep(plan):
+    declared = {
+        f"{backend}:{variant}:{mode}"
+        for backend in BACKENDS
+        for variant in VARIANTS[backend]
+        for mode in ("graph", "eager")
+    }
+    return set(plan["requested"]) == declared
 
 
 def select(root):
@@ -15,6 +25,7 @@ def select(root):
     required(
         summary["phase"] == "development"
         and summary["selection_slice"] == "full"
+        and full_sweep(plan)
         and (plan["layers"], plan["ticks"], plan["blocks"]) == (32, 480, 12)
         and plan["source"] == "vox-debug"
         and plan["parent_sha256"]

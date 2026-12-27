@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "Virtual time; zero PCM, scripted tokens. Exercises pinned packet, session, completion and callback/scorer contracts only. Not speech, pacing or ASR.",
+  "sessions": [
+    {
+      "samples": 32000,
+      "decisions": 35,
+      "live_ticks": 17,
+      "drain_ticks": 17
+    },
+    {
+      "samples": 48000,
+      "decisions": 48,
+      "live_ticks": 30,
+      "drain_ticks": 17
+    },
+    {
+      "samples": 14400000,
+      "decisions": 11260,
+      "live_ticks": 11242,
+      "drain_ticks": 17
+    }
+  ]
+}

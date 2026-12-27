@@ -14,7 +14,7 @@ if [[ $# -ne 0 ]]; then
     scratch=$(mktemp -d "${TMPDIR:-/tmp}/audio-sass-ref.XXXXXXXX")
     trap 'rm -rf -- "$scratch"' EXIT
     git -C "$repo" archive "$ref" vox bench cuda scripts/build.sh scripts/audio-ops.sh \
-        manifests/linux.lock manifests/study.json manifests/live-study.json | tar -x -C "$scratch"
+        manifests/linux.lock manifests/audio.json manifests/study.json manifests/live-study.json | tar -x -C "$scratch"
     printf '%s\n' "$ref" > "$scratch/.revision"
     (cd "$scratch"; git apply --no-index "$OLDPWD/integration/voxtral.patch")
     export PYTHONPATH="$PWD/src:$scratch"

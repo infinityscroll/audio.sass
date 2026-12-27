@@ -7,10 +7,89 @@ from .benchmark import verify as verify_timings
 from .build import SYMBOLS, text_section
 from .driver import read_image
 from .evidence import dump, file_hash, identity, load, required, pinned_vox
-from .freeze import frozen, select
+from .freeze import frozen, select, full_sweep
 from .layout import BACKENDS
 from .machine import sampled_words
 from .sanitize import CASES, TOOLS, check_log
+
+
+DECODER_MODES = ("full", "layerwise", "graph", "graph-layer", "graph-compact")
+FUSED_CHECKS = (
+    ("pilot", 32),
+    (".", 4096),
+    ("audio-ops-memcheck", 8),
+    ("audio-ops-synccheck", 8),
+    ("audio-ops-racecheck", 8),
+)
+NATIVE_VARIANTS = {"cuda": "cuda:unroll1", "cuda2": "cuda:unroll2", "sass": "sass:paired"}
+
+
+def proof_files():
+    """Only named proof inputs, never filenames from receipts or corpus directories."""
+    for stage in ("pilot", "development", "confirmation"):
+        for name in ("plan.json", "ticks.jsonl", "summary.json"):
+            yield f"{stage}/{name}"
+    for kind in ("cuda", "sass"):
+        for name in ("build.json", "ring.cubin", "cuobjdump.sass", "nvdisasm.sass"):
+            yield f"build/{kind}/{name}"
+    yield "build/sass/legality.jsonl"
+    yield "build/sass/roundtrip.json"
+    for op in NATIVE_VARIANTS:
+        for name in ("machine.json", "observed.cubin", "observed.sass"):
+            yield f"native/{op}/machine/{name}"
+        yield f"native/{op}/sanitizers/sanitizers.json"
+        for tool in TOOLS:
+            for ext in ("log", "json"):
+                yield f"native/{op}/sanitizers/{tool}.{ext}"
+    for arm in ("exact", "fused", *BACKENDS):
+        yield f"audio/{arm}/isolation.json"
+        if arm in BACKENDS:
+            for name in ("proof.json", "trace.json", "trace.sqlite", "trace.nsys-rep"):
+                yield f"audio/{arm}/{name}"
+    for arm in ("graph", "exact", "fused"):
+        for suffix in (".json", "-trace.json", "-profiled.json", "-profiled.sqlite", "-profiled.nsys-rep"):
+            yield f"reference/{arm}/audio-graph{suffix}"
+    for directory, trials in FUSED_CHECKS:
+        folder = Path("reference/fused") / directory
+        yield (folder / "audio-ops.json").as_posix()
+        if trials == 8:
+            yield (folder / "tool.log").as_posix()
+    base = "reference/qualification"
+    for item in (
+        "environment", "control-inventory", "cupti", "correctness", "demo/full", "ops", "device-smoke"
+    ):
+        yield f"{base}/{item}.json"
+    for tool in ("memcheck", "synccheck", "production-memcheck", "production-synccheck"):
+        yield f"{base}/{tool}.log"
+    for mode in DECODER_MODES:
+        yield f"{base}/trace-{mode}.json"
+        for ext in ("json", "sqlite", "nsys-rep"):
+            yield f"{base}/traces/{mode}.{ext}"
+
+
+def proof_hashes(root):
+    hashes = {}
+    for name in proof_files():
+        path = root / name
+        required(path.is_file() and path.stat().st_size > 0, "missing or empty evidence: " + name)
+        hashes[name] = file_hash(path)
+    return hashes
+
+
+def check_native_probes(root, host, pilot, development):
+    # A failed development variant may have no setup receipt. The complete pilot
+    # still identifies the exact image and function for all three probes.
+    for op, prefix in NATIVE_VARIANTS.items():
+        native = pilot[prefix + ":graph"]["native"]
+        required(native["symbol"] == SYMBOLS[op], "wrong native specialization")
+        for mode in ("graph", "eager"):
+            key = f"{prefix}:{mode}"
+            required(
+                pilot[key]["native"] == native
+                and (key not in development or development[key]["native"] == native),
+                "native build changed across modes or stages",
+            )
+        machine_check(root / "native" / op, op, host, native)
 
 
 def machine_check(root, op, host, native):
@@ -24,6 +103,8 @@ def machine_check(root, op, host, native):
         and record["identity"] == host
         and record["op"] == op
         and record["symbol"] == symbol == native["symbol"]
+        and native["source_sha256"] == build["source_sha256"]
+        and all(native[k] == v for k, v in build["functions"][symbol].items())
         and record["loaded_byte_identity"] is True
         and record["loaded_cubin_crc"] > 0
         and record["dropped"] == 0
@@ -79,7 +160,30 @@ def label_for(lock, backend):
     return f"audio-sass:{b}:{variant}"
 
 
-def session_evidence(root, backend, lock, meta, fused_sha):
+def encoder_binding(arm, label, stats, builds, fused_sha):
+    # Valid both before feeding the first packet and after a complete session.
+    count = 150 if arm in ("exact", "fused") else 1
+    required(
+        stats["kind"] == label
+        and stats["captures"] == stats["setup_replays"] == count
+        and stats["setup_device_cursor_check"] is True
+        and stats["failed"] is False,
+        "wrong encoder or graph setup",
+    )
+    if arm != "exact":
+        required(stats["audio_binary_sha256"] == fused_sha, "changed audio ops")
+    if arm in BACKENDS:
+        namespace, backend, variant = label.split(":")
+        required(
+            namespace == "audio-sass"
+            and backend == arm == stats["backend"]
+            and variant == stats["variant"]
+            and stats["native"] == builds[f"{arm}:{variant}:graph"],
+            "wrong live graph or native image",
+        )
+
+
+def session_evidence(root, backend, lock, meta, fused_sha, checkpoint):
     label = label_for(lock, backend)
     isolated = load(root / "isolation.json")
     required(
@@ -87,23 +191,28 @@ def session_evidence(root, backend, lock, meta, fused_sha):
         and isolated["audio"] == label
         and (isolated["decoder"], isolated["frontend"], isolated["delay_ms"])
         == ("full", "processor", 480)
-        and len(isolated["repeats"]) == 5
+        and isolated["driver_sha256"]
+        == load(Path(__file__).with_name("voxtral.lock.json"))["bench/live_isolation.py"]
+        and [(r["left"], r["right"]) for r in isolated["repeats"]]
+        == [(0, 1), (1, 0), (2, 3), (4, 0), (0, 1)]
+        and len(isolated.get("encoders", [])) == 2
         and all(isolated[k] == v for k, v in meta.items()),
         "missing interleaved session / cancellation / reset proof",
     )
+    for encoder in isolated["encoders"]:
+        encoder_binding(backend, label, encoder, lock["builds"], fused_sha)
     if backend in ("exact", "fused"):
         return
     p = load(root / "proof.json")
     trace = load(root / "trace.json")
     enc = p["encoder"]
-    native = lock["builds"][lock["settings"][backend]]
+    encoder_binding(backend, label, enc, lock["builds"], fused_sha)
     required(
         p["status"] == trace["status"] == "PASS"
         and p["identity"] == lock["identity"]
         and p["vox"] == meta
-        and p["audio"] == enc["kind"] == label
-        and enc["native"] == native
-        and enc["audio_binary_sha256"] == fused_sha
+        and p["checkpoint_sha256"] == checkpoint
+        and p["audio"] == label
         and p["stable_graph_executable"] is True
         and p["checked_continuations"] == enc["replays"] == 480
         and enc["captures"] == 1
@@ -114,7 +223,7 @@ def session_evidence(root, backend, lock, meta, fused_sha):
         and "first_mismatch" not in p
         and trace["graph_launches"] == 2
         and trace["kernel_nodes_per_replay"] > 1
-        and (not native or trace["native_per_replay"] == 32),
+        and (backend not in ("cuda", "sass") or trace["native_per_replay"] == 32),
         "strict graph or checkpoint proof missing",
     )
     for path, key in [
@@ -129,6 +238,44 @@ def session_evidence(root, backend, lock, meta, fused_sha):
     )
 
 
+def reference_check(folder, name, meta, fused_sha, checkpoint):
+    trace = load(folder / "audio-graph-trace.json")
+    required(not trace["warnings"], "upstream audio trace warnings")
+    for filename in ("audio-graph.json", "audio-graph-profiled.json"):
+        p = load(folder / filename)
+        enc = p["encoder"]
+        eager = 149 if name == "graph" else 0
+        required(
+            p["status"] == "PASS"
+            and p["variant"] == enc["kind"] == name
+            and all(p[k] == meta[k] for k in ("device", "revision", "model_revision"))
+            and p["checkpoint_sha256"] == checkpoint
+            and p["checked_continuations"] == 352
+            and not enc["failed"]
+            and enc["captures"] == enc["setup_replays"] == 150 - eager
+            and enc["eager_fill_ticks"] == eager
+            and enc["replays"] == 352 - eager
+            and (name != "fused" or enc["audio_binary_sha256"] == fused_sha),
+            "wrong upstream audio proof or profiled variant",
+        )
+    if name == "fused":
+        verifier = load(Path(__file__).with_name("voxtral.lock.json"))["bench/check_audio_ops.py"]
+        for subdir, trials in FUSED_CHECKS:
+            directory = folder / subdir
+            r = load(directory / "audio-ops.json")
+            required(
+                r["status"] == "PASS"
+                and r["revision"] == meta["revision"]
+                and r["verifier_sha256"] == verifier
+                and r["build"]["binary_sha256"] == fused_sha
+                and r["build"]["device"] == meta["device"]
+                and r["checked"] == r["trials"] == r["graph_replays"] == trials,
+                "missing or mixed fused primitive evidence",
+            )
+            if trials == 8:
+                check_log(subdir.removeprefix("audio-ops-"), (directory / "tool.log").read_text())
+
+
 def preflight(root, recipe):
     from vox import assets
     from vox.doctor import diagnose
@@ -141,9 +288,15 @@ def preflight(root, recipe):
     required(lock == select(root / "development"), "recipe differs from original selection")
     pilot, dev = root / "pilot", root / "development"
     verified_pilot = verify_timings(pilot)
+    screen = load(pilot / "plan.json")
     required(
         verified_pilot["phase"] == "pilot"
-        and load(pilot / "plan.json")["identity"] == host
+        and verified_pilot["status"] == "COMPLETE"
+        and full_sweep(screen)
+        and screen["source"] == lock["source"]
+        and (screen["layers"], screen["ticks"], screen["blocks"]) == (32, 8, 1)
+        and screen["identity"] == host
+        and all(screen["setup"][k]["native"] == v for k, v in lock["builds"].items())
         and load(dev / "plan.json")["parent_sha256"] == file_hash(pilot / "summary.json"),
         "missing or changed pilot",
     )
@@ -155,6 +308,8 @@ def preflight(root, recipe):
         and not result["missing"]
         and result["selected"] == lock["settings"]
         and plan["identity"] == host
+        and plan["source"] == lock["source"]
+        and set(plan["requested"]) == set(lock["settings"].values())
         and plan["fixture_sha256"] == lock["fixture_sha256"]
         and plan["parent_sha256"] == file_hash(recipe)
         and (plan["layers"], plan["ticks"], plan["blocks"]) == (32, 480, 12)
@@ -167,25 +322,37 @@ def preflight(root, recipe):
     required(doctor["binary_sha256"] == meta["binary_sha256"], "decoder identity changed")
     upstream = root / "reference"
     fused_sha = Ops().digest
+    inventory = load(upstream / "qualification/control-inventory.json")
+    required(
+        Path(os.environ["AUDIO_SASS_BUILD"]).resolve() == (root / "build").resolve(),
+        "use the build inside the evidence root",
+    )
+    hashes = proof_hashes(root)
+    for mode in DECODER_MODES:
+        item = inventory["modes"][mode]
+        required(not item["warnings"], "decoder trace warnings")
+        for ext, field in (
+            ("json", "token_sha256"), ("sqlite", "sqlite_sha256"), ("nsys-rep", "raw_sha256")
+        ):
+            required(
+                hashes[f"reference/qualification/traces/{mode}.{ext}"] == item[field],
+                "changed decoder trace: " + mode,
+            )
+    checkpoint = assets.FILES["model.safetensors"]
     for name in ("graph", "exact", "fused"):
         receipt = gate(upstream / "qualification", upstream / name)
-        proof = load(upstream / name / "audio-graph.json")
-        required(
-            receipt == dict(**meta, factor=3) and proof["variant"] == name,
-            "wrong upstream decoder/reference proof",
-        )
-        if name == "fused":
-            required(proof["encoder"]["audio_binary_sha256"] == fused_sha, "different fused primitives")
+        required(receipt == dict(**meta, factor=3), "wrong upstream decoder proof")
+        reference_check(upstream / name, name, meta, fused_sha, checkpoint)
     for name in ("exact", "fused", *BACKENDS):
-        session_evidence(root / "audio" / name, name, lock, meta, fused_sha)
-        if name in ("cuda", "sass"):
-            native = lock["builds"][lock["settings"][name]]
-            op = next(key for key, symbol in SYMBOLS.items() if symbol == native["symbol"])
-            machine_check(root / "native" / op, op, host, native)
+        session_evidence(root / "audio" / name, name, lock, meta, fused_sha, checkpoint)
+    check_native_probes(root, host, screen["setup"], load(dev / "plan.json")["setup"])
     return (
         dict(
+            proof_sha256=hashes,
             identity=host,
             vox=meta,
+            labels={arm: label_for(lock, arm) for arm in ("exact", "fused", *BACKENDS)},
+            builds=lock["builds"],
             recipe_sha256=file_hash(recipe),
             confirmation_sha256=file_hash(root / "confirmation/summary.json"),
             audio_binary_sha256=fused_sha,
