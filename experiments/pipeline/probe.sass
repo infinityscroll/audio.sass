@@ -21,16 +21,16 @@
     S2R R12, SR_TID.X ;
     S2R R13, SR_CTAID.X ;
     LDC.64 R2, c[0x0][0x388] ;
-    LDC.64 R8, c[0x0][0x3a0] ;
     LDG.E R18, [R10] ;
+    LDC.64 R8, c[0x0][0x3a0] ;
     SHF.R.U32.HI R14, RZ, 0x2, R13 ;
     LOP3.LUT R15, R13, 0x3, RZ, 0xc0, !PT ;
     LOP3.LUT R16, R12, 0x7, RZ, 0xc0, !PT ;
     SHF.R.U32.HI R17, RZ, 0x3, R12 ;
     SHF.L.U32 R16, R16, 0x4, RZ ;
     LDC.64 R4, c[0x0][0x390] ;
-    LDC.64 R6, c[0x0][0x398] ;
     IMAD R20, R14, 0x80, R16 ;
+    LDC.64 R6, c[0x0][0x398] ;
     IMAD R21, R14, 0x20000, R16 ;
     IMAD R22, R15, 0x1000, R20 ;
     IMAD.WIDE.U32 R24, R21, 0x1, R8 ;
@@ -284,7 +284,6 @@ pair_loop:
     LDS R67, [R75+0x780] ;
     FMNMX R84, R84, R85, !PT ;
     SHFL.BFLY PT, R85, R84, 0x2, 0x1f ;
-    ISETP.EQ.AND P0, PT, R72, RZ, PT ;
     FMNMX R84, R84, R85, !PT ;
     SHFL.BFLY PT, R85, R84, 0x1, 0x1f ;
     LDC.64 R0, c[0x0][0x380] ;
@@ -292,6 +291,7 @@ pair_loop:
     FADD R86, R68, -R84 ;
     IMAD R21, R73, 0x10, R22 ;
     MUFU.EX2 R86, R86 ;
+    ISETP.EQ.AND P0, PT, R72, RZ, PT ;
     IMAD.WIDE.U32 R90, R21, 0x1, R0 ;
     FMUL R69, R69, R86 ;
     FMUL R60, R60, R86 ;

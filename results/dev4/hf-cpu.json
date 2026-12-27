@@ -1,0 +1,256 @@
+{
+  "scope": "CPU diagnostic: random two-layer HF BF16 encoder, width 32, H32 D64; random mel features, no checkpoint, graph, decoder, transcript or GPU",
+  "implementation": "sdpa vs chronological HF DynamicCache SDPA",
+  "layer0_attention_same_operands": [
+    {
+      "decision": 1,
+      "seen_before": 156,
+      "first_visible_row": 0,
+      "logical_width": 160,
+      "first_slot": 0,
+      "cyclic_permutation": false,
+      "padded_left_vs_exact": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      },
+      "physical_vs_exact": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      },
+      "physical_vs_padded_left": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      }
+    },
+    {
+      "decision": 148,
+      "seen_before": 744,
+      "first_visible_row": 0,
+      "logical_width": 748,
+      "first_slot": 0,
+      "cyclic_permutation": false,
+      "padded_left_vs_exact": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      },
+      "physical_vs_exact": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      },
+      "physical_vs_padded_left": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      }
+    },
+    {
+      "decision": 149,
+      "seen_before": 748,
+      "first_visible_row": 0,
+      "logical_width": 752,
+      "first_slot": 0,
+      "cyclic_permutation": false,
+      "padded_left_vs_exact": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      },
+      "physical_vs_exact": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      },
+      "physical_vs_padded_left": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      }
+    },
+    {
+      "decision": 150,
+      "seen_before": 752,
+      "first_visible_row": 3,
+      "logical_width": 753,
+      "first_slot": 3,
+      "cyclic_permutation": false,
+      "padded_left_vs_exact": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      },
+      "physical_vs_exact": {
+        "bit_mismatches": 21,
+        "max_abs": 0.000244140625,
+        "rms": 5.453641733765835e-06,
+        "relative_l2": 0.0001761349152247628,
+        "elements": 8192
+      },
+      "physical_vs_padded_left": {
+        "bit_mismatches": 21,
+        "max_abs": 0.000244140625,
+        "rms": 5.453641733765835e-06,
+        "relative_l2": 0.0001761349152247628,
+        "elements": 8192
+      }
+    },
+    {
+      "decision": 151,
+      "seen_before": 756,
+      "first_visible_row": 7,
+      "logical_width": 753,
+      "first_slot": 7,
+      "cyclic_permutation": false,
+      "padded_left_vs_exact": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      },
+      "physical_vs_exact": {
+        "bit_mismatches": 49,
+        "max_abs": 0.000244140625,
+        "rms": 4.217351488478016e-06,
+        "relative_l2": 0.00013612520286039722,
+        "elements": 8192
+      },
+      "physical_vs_padded_left": {
+        "bit_mismatches": 49,
+        "max_abs": 0.000244140625,
+        "rms": 4.217351488478016e-06,
+        "relative_l2": 0.00013612520286039722,
+        "elements": 8192
+      }
+    },
+    {
+      "decision": 153,
+      "seen_before": 764,
+      "first_visible_row": 15,
+      "logical_width": 753,
+      "first_slot": 15,
+      "cyclic_permutation": false,
+      "padded_left_vs_exact": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      },
+      "physical_vs_exact": {
+        "bit_mismatches": 86,
+        "max_abs": 0.000244140625,
+        "rms": 7.634762368979864e-06,
+        "relative_l2": 0.00024634790629095743,
+        "elements": 8192
+      },
+      "physical_vs_padded_left": {
+        "bit_mismatches": 86,
+        "max_abs": 0.000244140625,
+        "rms": 7.634762368979864e-06,
+        "relative_l2": 0.00024634790629095743,
+        "elements": 8192
+      }
+    },
+    {
+      "decision": 154,
+      "seen_before": 768,
+      "first_visible_row": 19,
+      "logical_width": 753,
+      "first_slot": 19,
+      "cyclic_permutation": true,
+      "padded_left_vs_exact": {
+        "bit_mismatches": 0,
+        "max_abs": 0.0,
+        "rms": 0.0,
+        "relative_l2": 0.0,
+        "elements": 8192
+      },
+      "physical_vs_exact": {
+        "bit_mismatches": 114,
+        "max_abs": 0.000244140625,
+        "rms": 7.583446404169081e-06,
+        "relative_l2": 0.00024502653116795453,
+        "elements": 8192
+      },
+      "physical_vs_padded_left": {
+        "bit_mismatches": 114,
+        "max_abs": 0.000244140625,
+        "rms": 7.583446404169081e-06,
+        "relative_l2": 0.00024502653116795453,
+        "elements": 8192
+      }
+    }
+  ],
+  "relative_error": "L2(delta) / L2(reference)",
+  "transformers": "5.27.1",
+  "torch": "2.9.1",
+  "continuations": 352,
+  "encoder_rows": 1564,
+  "first_mismatches": {
+    "hidden": {
+      "decision": 150,
+      "bit_mismatches": 15,
+      "max_abs": 0.015625,
+      "rms": 0.00245893863029778,
+      "relative_l2": 0.0024599504658742834,
+      "elements": 128
+    },
+    "projection": {
+      "decision": 150,
+      "bit_mismatches": 22,
+      "max_abs": 0.000244140625,
+      "rms": 5.950084232608788e-05,
+      "relative_l2": 0.005186831754872957,
+      "elements": 32
+    },
+    "k1": {
+      "decision": 150,
+      "bit_mismatches": 837,
+      "max_abs": 0.001953125,
+      "rms": 1.1073372661485337e-05,
+      "relative_l2": 9.741339571077931e-05,
+      "elements": 1533952
+    },
+    "v1": {
+      "decision": 150,
+      "bit_mismatches": 901,
+      "max_abs": 0.001953125,
+      "rms": 1.016634087136481e-05,
+      "relative_l2": 8.894526820356493e-05,
+      "elements": 1533952
+    }
+  },
+  "max_abs": {
+    "hidden": 0.03125,
+    "projection": 0.000244140625,
+    "k1": 0.00390625,
+    "v1": 0.00390625
+  },
+  "strict_bits": "FAIL",
+  "release_qualification": false
+}

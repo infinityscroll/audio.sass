@@ -48,7 +48,15 @@ def read_image(op, root, sm):
             or sm != 120
         ):
             raise ValueError("unverified SM120 image")
-        legality(json.loads(report))
+        from .assembly import verify_roundtrip
+
+        analyzed = json.loads(report)
+        legality(analyzed)
+        actual = verify_roundtrip(directory, KERNELS / SOURCES[kind], data, section, symbol)
+        if actual["instructions"] != analyzed["instructions"] or any(
+            receipt.get(key) != value for key, value in actual.items()
+        ):
+            raise ValueError("changed Cubit semantic audit")
     return receipt, symbol, data
 
 

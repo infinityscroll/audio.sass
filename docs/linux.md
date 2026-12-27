@@ -2,6 +2,8 @@
 
 These commands are **not** a record of a GPU run. Use only an already-authorized idle host, a new evidence root and a fresh source extraction. They do not provision hardware. No personal recordings, historical validation/holdout data, LibriSpeech test-clean, reserved VoxPopuli speakers or reserved AMI soak are inputs to this project. Never point these commands at the active Voxtral checkout. Do not publish the local output directories.
 
+See [the CPU-only assembler preflight](assembly.md) for two actual assemblies and their limits. Do not reuse those images here.
+
 ## 1. Isolate the pinned reference and install
 
 For the matched study use Linux x86-64, **one** desktop NVIDIA GeForce RTX 5090 (SM120, driver 595.71.05), Python 3.12 with `torch==2.15.0+cu132`, cuDNN 9, CUDA Toolkit 13.2.86 including CUPTI development files, Compute Sanitizer, Nsight Systems 2025.6.3.541, C++20 compiler, `uv`, Git and Rust 1.87+. The pinned `vox.doctor` and decoder qualification still apply. Use `VOX_ROLE=development` and a completely separate evidence tree for RTX PRO 6000 Blackwell Server Edition. Neither PRO results nor another architecture can stand in for desktop results.
@@ -52,7 +54,7 @@ git -C "$CUBIT_ROOT" checkout --detach 7fa5791cd3cb21692bc11bd4760c665c2ec3e371
 
 The pure PyTorch fallback needs none of the optional toolchains. On an authorized BF16 Linux CUDA host it can be checked separately with `audio-sass-demo --device cuda --backend exact`. For the portable fused C++ code alone, build into a **separate fresh directory** and invoke `python -m audio_sass.build cuda --out "$AUDIO_SASS_BUILD"` then `audio-sass-demo --device cuda --backend cuda`. It targets the installed device, SM80+, rather than promising a cross-architecture cubin.
 
-Version strings alone are not sufficient. Before dispatch the package now verifies four pinned Flash frontend source digests and their import origins. The C++/CUDA build provenance and runtime evidence are separate. The native preflight tests CUDA 13 driver support before loading a Cubit SASS image. Use the exact pinned NVIDIA stack and a new post-dev1 evidence directory. Do not ignore any recording warnings.
+Version strings alone are not sufficient. Before dispatch the package now verifies four pinned Flash frontend source digests and their import origins. The C++/CUDA build provenance and runtime evidence are separate. The native preflight tests CUDA 13 driver support before loading a Cubit SASS image. Use the exact pinned NVIDIA stack and a new dev4 evidence directory. Do not ignore any recording warnings.
 
 ## 2. Profile, test and compare
 

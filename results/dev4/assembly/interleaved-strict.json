@@ -1,0 +1,36 @@
+[
+  {
+    "input": "ring.cubin",
+    "rebuilt_elf_byte_identical": true,
+    "report": {
+      "instructions": 378,
+      "kernels": [
+        {
+          "bytes": 6048,
+          "decode_errors": 0,
+          "encode_errors": 0,
+          "forbidden": 0,
+          "instructions": 378,
+          "matched": 378,
+          "mismatches": 0,
+          "parse_errors": 0,
+          "partial_tail_bytes": 0,
+          "passed": true,
+          "section": ".text.audio_sass_sm120",
+          "section_index": 13,
+          "source_name": "audio_sass_sm120",
+          "source_sha256": "92e11509ce41ee5ac651f37f03ec32ebded20197d03ab47c31582b5db9e23f3a",
+          "stream_errors": 0,
+          "stream_verified": true,
+          "text_index": 0
+        }
+      ],
+      "matched": 378,
+      "passed": true,
+      "sm": 120,
+      "table_sm": 120
+    },
+    "sha256": "47dbb3b01e0c73553650788b9b10283885f9fc2f1ffaac7c983f4e75e49acf8e",
+    "table_sha256": "99d1786494cd0c225a684682c8af91068625bd3b22a8c7a2579f423f4ecc2597"
+  }
+]

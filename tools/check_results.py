@@ -2,6 +2,8 @@
 """Audit the shipped local evidence without inferring GPU qualification."""
 from pathlib import Path
 from audio_sass.benchmark import verify
+from audio_sass.assembly import compare_instructions, CANONICAL_TABLE
+from audio_sass.build import legality, TABLE, CUBIT_REV
 from audio_sass.evidence import code_hash, file_hash, load, required
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,7 +11,7 @@ RESULTS = ROOT / "results"
 
 
 def main():
-    for previous in (RESULTS, RESULTS / "dev2"):
+    for previous in (RESULTS, RESULTS / "dev2", RESULTS / "dev3"):
         old = load(previous / "install.json")
         first = previous / "cpu-pilot"
         historical = verify(first)
@@ -19,7 +21,7 @@ def main():
             and old["code_sha256"] == load(first / "plan.json")["identity"]["code_sha256"],
             "earlier CPU run drifted",
         )
-    current = RESULTS / "dev3"
+    current = RESULTS / "dev4"
     pilot = current / "cpu-pilot"
     plan = load(pilot / "plan.json")
     summary = verify(pilot)
@@ -101,6 +103,39 @@ def main():
         and sum(row["ctas"] for row in sim["cases"]) == 32,
         "changed SASS source or simulated coverage",
     )
+    folder = current / "assembly"
+    evidence = load(folder / "evidence.json")
+    required(
+        evidence["status"] == "ASSEMBLED_NOT_EXECUTED" and not evidence["gpu_qualified"],
+        "wrong scope",
+    )
+    for label, filename in (
+        ("ring", "src/audio_sass/kernels/ring_sm120.sass"),
+        ("interleaved", "experiments/pipeline/probe.sass"),
+    ):
+        entry = evidence["programs"][label]
+        scheduled = folder / f"{label}-decoded.sass"
+        (strict,) = load(folder / f"{label}-strict.json")
+        (kernel,) = strict["report"]["kernels"]
+        log = folder / f"{label}-accepted.jsonl"
+        legality(load(log))
+        required(
+            file_hash(log) == entry["legality_sha256"]
+            and file_hash(folder / f"{label}-rejected.jsonl") == entry["prior_legality_sha256"]
+            and file_hash(ROOT / filename) == entry["source_sha256"]
+            and file_hash(scheduled) == entry["scheduled_sha256"] == kernel["source_sha256"]
+            and entry["cubit"] == CUBIT_REV
+            and entry["table_sha256"] == TABLE
+            and strict["table_sha256"] == CANONICAL_TABLE
+            and entry["image_sha256"] == strict["sha256"]
+            and entry["shared_section_bytes"] == 9600
+            and entry["constant0_bytes"] == 944
+            and strict["rebuilt_elf_byte_identical"] is True
+            and strict["report"]["passed"] is True
+            and kernel["matched"] == entry["instructions"] == 378
+            and compare_instructions((ROOT / filename).read_text(), scheduled.read_text()) == 378,
+            "source/encoding evidence drift",
+        )
     clock = load(current / "virtual-clock.json")["sessions"][-1]
     required(
         clock == dict(samples=14400000, decisions=11260, live_ticks=11242, drain_ticks=17),

@@ -1,0 +1,56 @@
+{
+  "scope": "CPU functional model of handwritten text only; no assembly, scheduling, or hardware",
+  "source_sha256": "7d78e40a3cd5c8b100795096bcf24cc49b3b1e5d96476d334f88fdbf02362477",
+  "instructions": 378,
+  "status": "PASS",
+  "cases": [
+    {
+      "seen": 0,
+      "ctas": 4,
+      "last_cta_steps": 378,
+      "max_abs_vs_fp64_to_bf16": 0.0
+    },
+    {
+      "seen": 31,
+      "ctas": 4,
+      "last_cta_steps": 378,
+      "max_abs_vs_fp64_to_bf16": 0.0
+    },
+    {
+      "seen": 156,
+      "ctas": 4,
+      "last_cta_steps": 660,
+      "max_abs_vs_fp64_to_bf16": 0.0
+    },
+    {
+      "seen": 748,
+      "ctas": 4,
+      "last_cta_steps": 1929,
+      "max_abs_vs_fp64_to_bf16": 0.0
+    },
+    {
+      "seen": 749,
+      "ctas": 4,
+      "last_cta_steps": 1929,
+      "max_abs_vs_fp64_to_bf16": 0.0
+    },
+    {
+      "seen": 1022,
+      "ctas": 4,
+      "last_cta_steps": 1929,
+      "max_abs_vs_fp64_to_bf16": 0.0
+    },
+    {
+      "seen": 45000,
+      "ctas": 4,
+      "last_cta_steps": 1929,
+      "max_abs_vs_fp64_to_bf16": 0.0
+    },
+    {
+      "seen": 524284,
+      "ctas": 4,
+      "last_cta_steps": 1929,
+      "max_abs_vs_fp64_to_bf16": 0.0
+    }
+  ]
+}

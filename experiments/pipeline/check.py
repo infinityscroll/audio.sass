@@ -18,7 +18,7 @@ if len(sys.argv) != 2:
 table = Path(sys.argv[1])
 assert (
     sha256(base.read_bytes()).hexdigest()
-    == "4e0adb4f9323f3081775facae9bf69eb79cff9fca4120f805551f158ad1b63dc"
+    == "7d78e40a3cd5c8b100795096bcf24cc49b3b1e5d96476d334f88fdbf02362477"
 )
 assert not sys.flags.optimize
 

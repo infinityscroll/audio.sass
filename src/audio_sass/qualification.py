@@ -34,6 +34,9 @@ def proof_files():
             yield f"build/{kind}/{name}"
     yield "build/sass/legality.jsonl"
     yield "build/sass/roundtrip.json"
+    # Pinned Cubit layout: one standalone entry with six pointers and static shared memory.
+    yield "build/sass/frozen/input_00000_section_00013.sass"
+    yield "build/sass/rebuilt/input_00000.cubin"
     for op in NATIVE_VARIANTS:
         for name in ("machine.json", "observed.cubin", "observed.sass"):
             yield f"native/{op}/machine/{name}"

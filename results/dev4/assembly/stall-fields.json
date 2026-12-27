@@ -1,0 +1,70 @@
+{
+  "scope": "CPU inspection of encoded S fields, not measured cycles or runtime. Full path uses 12 pairs of 32 age groups per warp.",
+  "rows": [
+    {
+      "shared_section_bytes": 9600,
+      "constant0_bytes": 944,
+      "elf_flags": "0x06007802",
+      "name": "corrected",
+      "image_sha256": "5ccc12d74e3c2f18f8ed5afff049792ef712f53c23eac30934dcc6b963d27190",
+      "text_sha256": "68d8c76687d63b17d6a24737255845d04c4a06488a94150cfe63d2f2bad7e9ba",
+      "scheduled_sha256": "075732e313fbe5172e8eb7aa026addef6ba71aeeb5ebf4285e3182055ac1d03f",
+      "instructions": 378,
+      "static_stall_field_sum": 2037,
+      "loop_field_sum": 801,
+      "full_path_field_sum": 10848,
+      "full_path_counts": {
+        "4": 200,
+        "5": 642,
+        "6": 943,
+        "14": 77,
+        "1": 62,
+        "8": 5
+      }
+    },
+    {
+      "shared_section_bytes": 9600,
+      "constant0_bytes": 944,
+      "elf_flags": "0x06007802",
+      "name": "interleaved",
+      "image_sha256": "47dbb3b01e0c73553650788b9b10283885f9fc2f1ffaac7c983f4e75e49acf8e",
+      "text_sha256": "4ccabaf1a7ed058bb4261db922e36101932fe118242669fe5a68d4e5de2ddeea",
+      "scheduled_sha256": "92e11509ce41ee5ac651f37f03ec32ebded20197d03ab47c31582b5db9e23f3a",
+      "instructions": 378,
+      "static_stall_field_sum": 2053,
+      "loop_field_sum": 801,
+      "full_path_field_sum": 10864,
+      "full_path_counts": {
+        "4": 196,
+        "8": 9,
+        "5": 642,
+        "6": 943,
+        "14": 77,
+        "1": 62
+      }
+    },
+    {
+      "shared_section_bytes": 9600,
+      "constant0_bytes": 944,
+      "elf_flags": "0x06007802",
+      "name": "consumer-stall trial",
+      "image_sha256": "068f00fe7312e8401b6c3a3d3fa993f83c04b865728929a1424322a8d80bab36",
+      "text_sha256": "cff36e013bf4320e0c8973f0c7879b7bc4bef8967233ef7a7300257789b8c706",
+      "scheduled_sha256": "f5b5a24b1397bf5cd09d6b089b87cea851f2748aec7cd8336eb8963fc9fffd7f",
+      "instructions": 378,
+      "static_stall_field_sum": 842,
+      "loop_field_sum": 263,
+      "full_path_field_sum": 3735,
+      "full_path_counts": {
+        "4": 307,
+        "1": 1345,
+        "3": 33,
+        "2": 78,
+        "8": 24,
+        "5": 140,
+        "9": 1,
+        "6": 1
+      }
+    }
+  ]
+}

@@ -2,7 +2,15 @@
 
 **Decision: no accelerated release.** No RTX 5090 or new PRO 6000 run was authorized or performed here. There is no defensible fastest GPU implementation, incremental SASS speedup, paired GPU interval, graph-count proof, WER or real speech endpoint result. Keep the original Voxtral decoder, exact/fused controls and production configuration unchanged. The standalone default is conservative chronological PyTorch SDPA, not an unmeasured fast path.
 
-## Current local package · 1.0.0.dev3
+## Current local package · 1.0.0.dev4
+
+**Handwritten SM120 source assembled successfully after a real rejection.** The [pinned assembler found three spacing problems](docs/assembly.md) that source-level checks did not model. Moving three independent instructions in each source fixed the two constant-load distances and the too-early scoreboard wait. No arithmetic or threshold changed. Both schedules now pass dependency, scoreboard, flow and store-path checks. The original failed reports and the scheduled texts are retained in [the CPU assembly records](results/dev4/assembly/). Cubit's semantic round-trip matched all 378 complete instruction words and produced identical rebuilt ELF bytes for both images, twice. This is not runtime or NVIDIA verification.
+
+`dist/audio_sass-1.0.0.dev4-py3-none-any.whl` · SHA-256 `7db3e6402aca326e082a2fcd433d0688b3022a5f4d15291521254f89f86de031`. [Clean install](results/dev4/install.json) from outside the checkout with the offline base stack. All 28 package, lock and kernel sources matched the wheel. No cuBIN, native library, audio or model in the distribution. [52 CPU tests passed; two CUDA tests skipped](results/dev4/tests.log). [One 200-tick 32-layer CPU pilot](results/dev4/cpu-pilot/summary.json) · [raw](results/dev4/cpu-pilot/ticks.jsonl): physical SDPA p50/p95/p99 79.418 / 80.981 / 82.233 ms, no graphs or GPU arms, not a speed comparison.
+
+The negative [physical SDPA](results/dev4/hf-cpu.json) and positive [variable chronological](results/dev4/hf-cpu-exact.json) BF16 diagnoses reproduced, along with the three independent compact-control runs ([817](results/dev4/compact-817.json), [818](results/dev4/compact-818.json), [819](results/dev4/compact-819.json)). The compact diagnostic remains outside the five-way protocol. The strict no-gather failure at continuation 150 has **not** been fixed by the scheduling work.
+
+## Earlier local package · 1.0.0.dev3 (historical)
 
 The offline install produced `dist/audio_sass-1.0.0.dev3-py3-none-any.whl` twice with SHA-256 `148aff498868b85955f49e234c5a1ff3141b6778f13b7440f55ffd4535c3b1b4`. All 27 packaged Python, kernel and lock sources matched the checkout. [Receipt](results/dev3/install.json) · [49 CPU tests passed, 2 CUDA skips](results/dev3/tests.log) · [200-tick CPU sanity check](results/dev3/cpu-pilot/summary.json) · [raw records](results/dev3/cpu-pilot/ticks.jsonl). No checkpoint, network or hardware qualification. One eager CPU SDPA block, 32 layers, p50/p95/p99 78.626 / 80.237 / 81.827 ms. The CPU runs are not a speed comparison; only one arm ran.
 
@@ -65,14 +73,14 @@ Using **identical first-layer Q,K,V**, compare the left-aligned, exact-width chr
 | FlashAttention | versioned source review, paged address tests and API double | build + real KV-cache kernel on matched GPU |
 | FlashInfer | versioned source review, mask/pack tests and API double | actual append, plan and paged prefill on matched GPU |
 | Specialized CUDA C++ | implementation and tests written | native build, device tests, sanitizers, PC/trace binding, timings |
-| Handwritten SM120 | static source forms and CPU functional model | actual assembly, legality/round-trip, loading, PC evidence, correctness, comparison to CUDA |
+| Handwritten SM120 | [Actual assembly, dependency checks and strict self-round-trip](docs/assembly.md) plus CPU functional model | NVIDIA disassembly, loading, executed PC evidence, sanitizers, GPU parity, comparison to CUDA |
 
 No tuning or freezing on protected speakers occurred. No held-out speaker data was accessed. See [the Linux runbook](docs/linux.md) for the exact staged commands and eligibility gates. The raw historical SQLite is not redistributed.
 
 ```bash
 # Run from the project with the installed wheel or PYTHONPATH=src.
 PYTHONPATH=src python3 -B tools/check_results.py
-PYTHONPATH=src python3 -B -m audio_sass.benchmark --audit --out results/cpu-pilot
+PYTHONPATH=src python3 -B -m audio_sass.benchmark --audit --out results/dev4/cpu-pilot
 # New CPU diagnostic (not statistical evidence)
 OMP_NUM_THREADS=1 PYTHONPATH=src python3 -B -m audio_sass.benchmark --device cpu --layers 32 --ticks 200 --blocks 1 --out .runs/recheck
 # Historical aggregates only, with the authorized matching private trace

@@ -150,7 +150,15 @@ def _assemble(source, image, repo):
         cwd=repo,
         env=env,
     )
+    from .assembly import verify_roundtrip
+
+    data = image.read_bytes()
+    symbol = SYMBOLS["sass"]
+    checked = verify_roundtrip(out, source, data, text_section(data, symbol), symbol)
+    if checked["instructions"] != record["instructions"]:
+        raise ValueError("legality and semantic audit instruction count differ")
     return dict(
+        **checked,
         cubit=CUBIT_REV,
         table_sha256=TABLE,
         assembler_sha256=digest(binary.read_bytes()),
