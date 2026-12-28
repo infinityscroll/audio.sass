@@ -1,0 +1,135 @@
+{
+  "effects": {
+    "compact": {
+      "faster_blocks": 12,
+      "mean_paired_95": [
+        0.18245628703530115,
+        0.18308799605213155
+      ],
+      "p95_service": {
+        "baseline_ms": 9.925652,
+        "candidate": "ordered4",
+        "candidate_ms": 8.177618,
+        "controls": [
+          "compact"
+        ],
+        "draws": 10000,
+        "fastest": "compact",
+        "paired_95": {
+          "reduction": [
+            0.17563977384597862,
+            0.17698357432597878
+          ],
+          "saving_ms": [
+            1.7420659999999994,
+            1.759461
+          ]
+        },
+        "percentile": 95,
+        "reduction": 0.17611276317162827,
+        "saving_ms": 1.7480339999999988,
+        "seed": 20261227,
+        "speedup": 1.2137583340283196,
+        "units": 12
+      },
+      "steady_mean_reduction": 0.18278590296502184
+    },
+    "fused": {
+      "faster_blocks": 12,
+      "mean_paired_95": [
+        0.1453232519712646,
+        0.14614882140134955
+      ],
+      "p95_service": {
+        "baseline_ms": 9.916719,
+        "candidate": "ordered4",
+        "candidate_ms": 8.177618,
+        "controls": [
+          "fused"
+        ],
+        "draws": 10000,
+        "fastest": "fused",
+        "paired_95": {
+          "reduction": [
+            0.1749849504347485,
+            0.175884836108415
+          ],
+          "saving_ms": [
+            1.7350650000000005,
+            1.7457209999999996
+          ]
+        },
+        "percentile": 95,
+        "reduction": 0.1753706039265608,
+        "saving_ms": 1.7391009999999998,
+        "seed": 20261227,
+        "speedup": 1.212665962142032,
+        "units": 12
+      },
+      "steady_mean_reduction": 0.1456876330905661
+    }
+  },
+  "labels": [
+    "fused",
+    "compact",
+    "ordered4"
+  ],
+  "pairs": 12,
+  "plan_sha256": "b9fff8193539056e8fff2cbb59624ea32a442db16cd67854e0412a1ceb26a137",
+  "raw_sha256": "49e76fa7861317ad79f86a35eb29508891f6b291ad7f673d4cebaa3df3fd6fc8",
+  "scope": "Unpaced cyclic dev-clean PCM. Per-tick service from processing start to client delivery, excluding prefill and drain. Wall includes both. Serial arms, one request at a time. Not scheduled or acoustic word delay, WER or a new speaker sample.",
+  "service": {
+    "compact": {
+      "max": 10.54616,
+      "mean": 9.792583242916667,
+      "n": 2400,
+      "p50": 9.777894,
+      "p95": 9.925652,
+      "p99": 9.985982
+    },
+    "fused": {
+      "max": 10.59387,
+      "mean": 9.36734312,
+      "n": 2400,
+      "p50": 9.447115,
+      "p95": 9.916719,
+      "p99": 9.963178
+    },
+    "ordered4": {
+      "max": 9.575634,
+      "mean": 8.0026370725,
+      "n": 2400,
+      "p50": 8.016079,
+      "p95": 8.177618,
+      "p99": 8.226491
+    }
+  },
+  "ticks_per_visit": 200,
+  "units": "ms",
+  "wall": {
+    "compact": {
+      "max": 2164.539342,
+      "mean": 2158.9688630000005,
+      "n": 12,
+      "p50": 2157.914701,
+      "p95": 2164.539342,
+      "p99": 2164.539342
+    },
+    "fused": {
+      "max": 2078.01807,
+      "mean": 2073.44991,
+      "n": 12,
+      "p50": 2072.584071,
+      "p95": 2078.01807,
+      "p99": 2078.01807
+    },
+    "ordered4": {
+      "max": 1775.111083,
+      "mean": 1771.3686756666666,
+      "n": 12,
+      "p50": 1770.719559,
+      "p95": 1775.111083,
+      "p99": 1775.111083
+    }
+  }
+}

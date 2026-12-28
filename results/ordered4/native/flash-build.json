@@ -1,0 +1,58 @@
+{
+  "build": {
+    "einops": "0.8.2",
+    "ninja": "1.13.2",
+    "packaging": "26.4",
+    "psutil": "7.2.2",
+    "setuptools": "84.2.1",
+    "torch": "2.15.0+cu132",
+    "wheel": "0.48.0"
+  },
+  "checks": [
+    "torch/FA import and native export restrictions",
+    "unmodified audio_sass.controls._require and CPU control construction",
+    "source manifest, build packages, ABI, settings, NVCC",
+    "archived kernel symbol, SM120 ELF bytes, cuobjdump 128-bit instruction bytes, text hashes and static opcode counts"
+  ],
+  "compared_kernels": {
+    "_ZN5flash24flash_fwd_splitkv_kernelI23Flash_fwd_kernel_traitsILi64ELi64ELi256ELi4ELb0ELb0EN7cutlass10bfloat16_tE19Flash_kernel_traitsILi64ELi64ELi256ELi4ES3_EELb0ELb1ELb0ELb0ELb1ELb0ELb1ELb1EEEvNS_16Flash_fwd_paramsE": {
+      "match": true,
+      "reference_text_sha256": "7a3f4b034b791af6f060bcbc386d9b811be9efdfb0f0db929b6a47edf58e7667",
+      "text_sha256": "7a3f4b034b791af6f060bcbc386d9b811be9efdfb0f0db929b6a47edf58e7667",
+      "words": 10400
+    },
+    "_ZN5flash32flash_fwd_splitkv_combine_kernelI23Flash_fwd_kernel_traitsILi64ELi64ELi256ELi4ELb0ELb0EN7cutlass10bfloat16_tE19Flash_kernel_traitsILi64ELi64ELi256ELi4ES3_EELi8ELi2ELb1EEEvNS_16Flash_fwd_paramsE": {
+      "match": true,
+      "reference_text_sha256": "5caa463b9630f2959cfaa129a2016340f98a45f0a6ccda65108e29cab8109e1b",
+      "text_sha256": "5caa463b9630f2959cfaa129a2016340f98a45f0a6ccda65108e29cab8109e1b",
+      "words": 1560
+    }
+  },
+  "compile_scheduling": "Unmodified recipe; flock serializes the two nvcc invocations only. No source, setup.py or compiler flag adjustments beyond the recipe.",
+  "distribution": "2.8.4+kv64.sm120.g928cdea0",
+  "extension": "flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so",
+  "extension_sha256": "f18f4b00edf66ebe49dd1899ed6fe508ba17ef5c1c3a2bd57e77dd760e7c20cc",
+  "frontend": {
+    "flash_attn/__init__.py": "b26af89142495543726c13defd4913c43476accd46eb13f99375c96c9eb5e28c",
+    "flash_attn/flash_attn_interface.py": "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9"
+  },
+  "historical_extension_match": false,
+  "historical_extension_sha256": "2e626fc7e74ca02d09a406f6a335dc376049eae713b02d67398559a14e1191a9",
+  "historical_python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "historical_trace_reference": "as/results/tile4/proof/trace.json",
+  "historical_trace_sha256": "f786c38237da95f0a8050a5a6d08635ada42057224c98f6f7857676ee82b56b6",
+  "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Fri_May_08_10:53:34_AM_PDT_2026\nCuda compilation tools, release 13.2, V13.2.86\nBuild cuda_13.2.r13.2/compiler.37953736_0",
+  "occurrences_of_unique_build_path_per_section": {
+    ".debug_line_str": 8,
+    ".rodata": 3
+  },
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "scope": "Rebuild and static comparison only; neither a CUDA launch nor a replay of the original experiment.",
+  "sm120_historical_text_and_static_opcode_match": true,
+  "sm120_text_sections": 34,
+  "source_manifest_match": true,
+  "source_manifest_reference": "as/results/pro6000/flash/sources.json",
+  "source_manifest_sha256": "ec64a703b032c63a718d03ba721596f5b2aa930b389431d4f38c7dffc6a6d213",
+  "wheel": "flash_attn-2.8.4+kv64.sm120.g928cdea0-cp312-cp312-linux_x86_64.whl",
+  "wheel_sha256": "c6fa0063c2d22f98ab6ac3779cf6983d50a65d93898cae5f875f6e8ba55f954e"
+}

@@ -1,0 +1,315 @@
+{
+  "dropped_samples": 0,
+  "finalization": {
+    "fused": {
+      "max": 173.008975,
+      "mean": 170.7475606666667,
+      "n": 6,
+      "p50": 170.375166,
+      "p95": 173.008975,
+      "p99": 173.008975
+    },
+    "ordered4": {
+      "max": 141.640753,
+      "mean": 141.07480966666665,
+      "n": 6,
+      "p50": 140.906314,
+      "p95": 141.640753,
+      "p99": 141.640753
+    }
+  },
+  "intervention": "Ordered4 v1 vs fused",
+  "metrics": {
+    "due_to_commit": {
+      "effect_p95": {
+        "baseline_ms": 19.155492,
+        "candidate": "ordered4",
+        "candidate_ms": 17.461823,
+        "controls": [
+          "fused"
+        ],
+        "draws": 10000,
+        "fastest": "fused",
+        "paired_95": {
+          "reduction": [
+            0.08192937781386989,
+            0.10040895233147418
+          ],
+          "saving_ms": [
+            1.5605590000000014,
+            1.928846
+          ]
+        },
+        "percentile": 95,
+        "reduction": 0.08841688848294782,
+        "saving_ms": 1.6936689999999999,
+        "seed": 20261227,
+        "speedup": 1.0969926794012286,
+        "units": 6
+      },
+      "fused": {
+        "max": 19.909761,
+        "mean": 18.204496190972222,
+        "n": 288,
+        "p50": 18.249119,
+        "p95": 19.155492,
+        "p99": 19.593326
+      },
+      "ordered4": {
+        "max": 17.971268,
+        "mean": 16.72431690277778,
+        "n": 288,
+        "p50": 16.716628,
+        "p95": 17.461823,
+        "p99": 17.753109
+      }
+    },
+    "input_jitter": {
+      "fused": {
+        "max": 4.017464,
+        "mean": 0.6641707830820771,
+        "n": 4776,
+        "p50": 0.660718,
+        "p95": 1.118565,
+        "p99": 1.196306
+      },
+      "ordered4": {
+        "max": 2.655104,
+        "mean": 0.6511436938860972,
+        "n": 4776,
+        "p50": 0.651564,
+        "p95": 1.106863,
+        "p99": 1.172342
+      }
+    },
+    "ready_to_commit": {
+      "effect_p95": {
+        "baseline_ms": 10.955424,
+        "candidate": "ordered4",
+        "candidate_ms": 9.040653,
+        "controls": [
+          "fused"
+        ],
+        "draws": 10000,
+        "fastest": "fused",
+        "paired_95": {
+          "reduction": [
+            0.1633797711228745,
+            0.18333427286646842
+          ],
+          "saving_ms": [
+            1.768383,
+            2.0131260000000015
+          ]
+        },
+        "percentile": 95,
+        "reduction": 0.17477835636484718,
+        "saving_ms": 1.914771,
+        "seed": 20261227,
+        "speedup": 1.211795652371571,
+        "units": 6
+      },
+      "fused": {
+        "max": 11.364538,
+        "mean": 10.03069548263889,
+        "n": 288,
+        "p50": 10.105578,
+        "p95": 10.955424,
+        "p99": 11.145795
+      },
+      "ordered4": {
+        "max": 9.352184,
+        "mean": 8.559720003472222,
+        "n": 288,
+        "p50": 8.53085,
+        "p95": 9.040653,
+        "p99": 9.293167
+      }
+    },
+    "ready_to_delivery": {
+      "effect_p95": {
+        "baseline_ms": 10.907734,
+        "candidate": "ordered4",
+        "candidate_ms": 9.033402,
+        "controls": [
+          "fused"
+        ],
+        "draws": 10000,
+        "fastest": "fused",
+        "paired_95": {
+          "reduction": [
+            0.16374365731136908,
+            0.18358724604937382
+          ],
+          "saving_ms": [
+            1.7737110000000005,
+            2.0140470000000015
+          ]
+        },
+        "percentile": 95,
+        "reduction": 0.17183514009417533,
+        "saving_ms": 1.874331999999999,
+        "seed": 20261227,
+        "speedup": 1.2074890500832354,
+        "units": 6
+      },
+      "fused": {
+        "max": 12.483312,
+        "mean": 9.976878608202442,
+        "n": 1146,
+        "p50": 10.017577,
+        "p95": 10.907734,
+        "p99": 11.104083
+      },
+      "ordered4": {
+        "max": 9.373105,
+        "mean": 8.552264008726002,
+        "n": 1146,
+        "p50": 8.526123,
+        "p95": 9.033402,
+        "p99": 9.224836
+      }
+    },
+    "ready_to_id": {
+      "effect_p95": {
+        "baseline_ms": 10.886312,
+        "candidate": "ordered4",
+        "candidate_ms": 9.007945,
+        "controls": [
+          "fused"
+        ],
+        "draws": 10000,
+        "fastest": "fused",
+        "paired_95": {
+          "reduction": [
+            0.1644179928765177,
+            0.18512579156842734
+          ],
+          "saving_ms": [
+            1.777056,
+            2.0260049999999996
+          ]
+        },
+        "percentile": 95,
+        "reduction": 0.17254392488475445,
+        "saving_ms": 1.8783670000000008,
+        "seed": 20261227,
+        "speedup": 1.2085233646519824,
+        "units": 6
+      },
+      "fused": {
+        "max": 12.438796,
+        "mean": 9.95520572425829,
+        "n": 1146,
+        "p50": 9.997017,
+        "p95": 10.886312,
+        "p99": 11.067219
+      },
+      "ordered4": {
+        "max": 9.33619,
+        "mean": 8.531101252181502,
+        "n": 1146,
+        "p50": 8.506574,
+        "p95": 9.007945,
+        "p99": 9.199077
+      }
+    },
+    "ready_to_text": {
+      "effect_p95": {
+        "baseline_ms": 10.91885,
+        "candidate": "ordered4",
+        "candidate_ms": 9.064028,
+        "controls": [
+          "fused"
+        ],
+        "draws": 10000,
+        "fastest": "fused",
+        "paired_95": {
+          "reduction": [
+            0.15704750854220184,
+            0.18333427286646842
+          ],
+          "saving_ms": [
+            1.6979799999999994,
+            2.0090310000000002
+          ]
+        },
+        "percentile": 95,
+        "reduction": 0.16987338410180564,
+        "saving_ms": 1.8548220000000004,
+        "seed": 20261227,
+        "speedup": 1.2046355108346973,
+        "units": 6
+      },
+      "fused": {
+        "max": 12.470553,
+        "mean": 10.01429792948718,
+        "n": 624,
+        "p50": 10.08043,
+        "p95": 10.91885,
+        "p99": 11.145795
+      },
+      "ordered4": {
+        "max": 9.368318,
+        "mean": 8.568735687499998,
+        "n": 624,
+        "p50": 8.538712,
+        "p95": 9.064028,
+        "p99": 9.28895
+      }
+    },
+    "scheduled_to_id": {
+      "effect_p95": {
+        "baseline_ms": 19.19574,
+        "candidate": "ordered4",
+        "candidate_ms": 17.363679,
+        "controls": [
+          "fused"
+        ],
+        "draws": 10000,
+        "fastest": "fused",
+        "paired_95": {
+          "reduction": [
+            0.08615274602598333,
+            0.10377061823020417
+          ],
+          "saving_ms": [
+            1.6447749999999992,
+            1.997088999999999
+          ]
+        },
+        "percentile": 95,
+        "reduction": 0.09544101972625174,
+        "saving_ms": 1.8320609999999995,
+        "seed": 20261227,
+        "speedup": 1.1055111074098984,
+        "units": 6
+      },
+      "fused": {
+        "max": 20.411834,
+        "mean": 18.113634930191974,
+        "n": 1146,
+        "p50": 18.110033,
+        "p95": 19.19574,
+        "p99": 19.54355
+      },
+      "ordered4": {
+        "max": 18.075234,
+        "mean": 16.682153430191974,
+        "n": 1146,
+        "p50": 16.673202,
+        "p95": 17.363679,
+        "p99": 17.701247
+      }
+    }
+  },
+  "misses_over_80ms": {
+    "fused": 0,
+    "ordered4": 0
+  },
+  "pairs": 6,
+  "plan_sha256": "aee5462ce6b51f792906f1175d1e6349e6471a13aa26c08854c7e6a8efa1a00f",
+  "scope": "Development: one repeated 15.92 s public clip, six paired visits. Milliseconds from the sender timestamp before enqueue. Not word-end or independent WER. 480 ms model delay, direct decoder and cached CPU frontend.",
+  "units": "ms",
+  "visits_sha256": "10d6a3ddf01e00c694edc04bdf228c0eab46352c17477174470b00c7ffdbe3be"
+}

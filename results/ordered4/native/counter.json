@@ -1,0 +1,37 @@
+{
+  "bridge_sha256": "8ff670f7f2adcdc7e512646d1fcd1fd9658690c605a525a073b58dc4fcac3073",
+  "bridge_source_sha256": "747b327834b624394469a8e43a95bac8b105d6a0001f1dc2f2c94822f1c14d06",
+  "extra_direct_kernel_rejected": true,
+  "first_prefix": 1564,
+  "image_sha256": "cf0a33aabd8154d2d12e7c672cc33bb9da7089da840a9459d45991efa0a8d2a7",
+  "proof_sha256": "f4572e6bcf97e1bc85210278cfb41f7969f842184234fb6fd5f5b346cc90e656",
+  "rows": [
+    {
+      "active_union_ns": 3079498,
+      "copies": 1,
+      "dropped": 0,
+      "graph_launches": 1,
+      "h2d": 2048,
+      "kernels": 801,
+      "score8": 32,
+      "uncorrelated": 0,
+      "value8": 32
+    },
+    {
+      "active_union_ns": 3084970,
+      "copies": 1,
+      "dropped": 0,
+      "graph_launches": 1,
+      "h2d": 2048,
+      "kernels": 801,
+      "score8": 32,
+      "uncorrelated": 0,
+      "value8": 32
+    }
+  ],
+  "same_node_sequence": true,
+  "scope": "Untimed direct CUPTI activity for two full installed encoder replays, strict state check after each; separate extra-kernel negative.",
+  "source_sha256": "b74eda9a7dbe5ad6d96496921cfb2225483853c66afa38fdbd95f1aeaeedc701",
+  "status": "PASS",
+  "through_row": 1576
+}

@@ -1,0 +1,26 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'pipe16' for 'sm_120'
+ptxas info    : Function properties for pipe16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 31488 bytes smem
+ptxas info    : Compile time = 51.470 ms
+ptxas info    : Compiling entry function 'value16' for 'sm_120'
+ptxas info    : Function properties for value16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, used 1 barriers, 31488 bytes smem
+ptxas info    : Compile time = 23.910 ms
+ptxas info    : Compiling entry function 'score16' for 'sm_120'
+ptxas info    : Function properties for score16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 46 registers, used 0 barriers, 9216 bytes smem
+ptxas info    : Compile time = 11.677 ms
+ptxas info    : Compiling entry function 'value8' for 'sm_120'
+ptxas info    : Function properties for value8
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 1 barriers, 31488 bytes smem
+ptxas info    : Compile time = 25.550 ms
+ptxas info    : Compiling entry function 'score8' for 'sm_120'
+ptxas info    : Function properties for score8
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 46 registers, used 0 barriers, 9216 bytes smem
+ptxas info    : Compile time = 11.949 ms

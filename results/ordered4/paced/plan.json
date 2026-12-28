@@ -1,0 +1,59 @@
+{
+  "clip": "1673-143396-0006",
+  "clip_sha256": "c505126094ba9bfc874b2a34994cf7426ff926e33681046a0eeaa27567dfad72",
+  "identity": {
+    "capability": [
+      12,
+      0
+    ],
+    "code_sha256": "ddcb70c5cdca828746f363f903079a15f4ec3cf5c9fd97a64c42a695fedbc66d",
+    "cuda": "13.2",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "620.70.10",
+    "external_sha256": {
+      "flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so": "f18f4b00edf66ebe49dd1899ed6fe508ba17ef5c1c3a2bd57e77dd760e7c20cc",
+      "flash_attn_interface.py": "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9"
+    },
+    "packages": {
+      "flash-attn": "2.8.4+kv64.sm120.g928cdea0",
+      "flashinfer-python": null,
+      "numpy": "2.2.6",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.3",
+    "role": "development",
+    "torch": "2.15.0+cu132"
+  },
+  "installed_sha256": "8c1416e1692e973614b03ea8aa9a5f0efffcb4426a9882f7e121c8b6ca0682b9",
+  "order": [
+    [
+      "fused",
+      "ordered4"
+    ],
+    [
+      "ordered4",
+      "fused"
+    ],
+    [
+      "ordered4",
+      "fused"
+    ],
+    [
+      "fused",
+      "ordered4"
+    ],
+    [
+      "ordered4",
+      "fused"
+    ],
+    [
+      "fused",
+      "ordered4"
+    ]
+  ],
+  "packet": 320,
+  "primary": "p95 ready_to_commit: release of the required PCM packet to the nonempty committed-text callback (non-drain).",
+  "samples": 254720,
+  "scope": "Development: one repeated 15.92 s public clip, six paired visits. Milliseconds from the sender timestamp before enqueue. Not word-end or independent WER. 480 ms model delay, direct decoder and cached CPU frontend.",
+  "source_sha256": "cfe91438721e960a8e602d7782df968a6d33fbcecaa6fe21965566ae6828050d"
+}

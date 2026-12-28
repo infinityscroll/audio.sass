@@ -1,6 +1,16 @@
 # Device and package evidence
 
-## Follow-up experiment · Tile4
+## Ordered4 · correct state, measured client
+
+[Methods, controls, limitations and install](experiments/ordered4/README.md) · [31 frozen receipts](results/ordered4/manifest.json) · [Strict model](results/ordered4/prove.json) · [Installed client](results/ordered4/installed/demo.json) · [Independent CUPTI count](results/ordered4/native/counter.json).
+
+New RTX PRO 6000 Blackwell Server Edition visit, 28 Dec 2026 UTC. The selected k8 program preserved all tested BF16 states through 480 + 48 continuations; both k16 alternatives were rejected. Full-window attention latency was 25.50% below the fastest of three FA2 splits but **30.41% above** this visit’s nonmatching Tile4. The separate cached-frontend client decreased mean burst service 14.57% and p95 PCM-packet-ready to committed text 17.48% versus the pinned fused encoder. One repeated debug clip for pacing, no WER or desktop qualification. The new companion does not change the base wheel or the historical experiments.
+
+```bash
+bash scripts/ordered4.sh --verify
+```
+
+## Earlier experiment · Tile4
 
 [Disassembly, source, run commands, matched timings and failure](experiments/tile4/README.md) · [raw index](results/tile4/manifest.json). Full-window median across all 32 layers: 238.976 µs vs 423.808 µs for FlashAttention auto (43.61% lower). These are from a new GPU comparison, not a correction of the frozen five-arm study below. The separate driver and live checks do not establish bit-exact model states or a 5090 result.
 

@@ -1,12 +1,26 @@
 # audio.sass
 
-**One reusable CUDA Graph for Voxtral Realtime's streaming encoder.** The chronological `compact` path matched the reference at every one of **480 real model continuations** through fill and two cache wraps. It reused the same graph after reset and committed six text updates before a 3.1-second recording ended.
+**One reusable CUDA Graph for Voxtral Realtime’s streaming encoder.** [Ordered4](experiments/ordered4/) keeps four-query reuse but follows the reference’s BF16 arithmetic. It eliminated [Tile4’s 4,213 mismatched hidden values](results/tile4/proof/voice/first-bit-check.json) on the first continuation. It matched **every tested state** across 480 continuations, two cache wraps, a reset and a second 48-step speech run. The text decoder did not change.
 
-The implementation that passed uses PyTorch SDPA with the keys in chronological order. **It is not the handwritten SASS kernel.** The five faster-path candidates produced the same short transcript, but none preserved every encoder value. Use `compact` to reproduce the one-graph experiment and the other implementations to investigate latency. No claim about GeForce RTX 5090, population WER or a production speedup.
+On one **RTX PRO 6000 Blackwell Server Edition**, 28 Dec 2026 UTC, batch one BF16 at 480 ms delay:
 
-[GPU results](docs/pro6000.md) · [Raw records](results/pro6000/) · [Operator API](docs/operator.md) · [Quickstart](QUICKSTART.md) · [Linux setup](docs/linux.md)
+| Development measurement | Control | Ordered4 | Time reduction |
+|---|---:|---:|---:|
+| [Full-window KV update + attention](results/ordered4/paired/summary.json), median across 32 layers | FlashAttention 2 split4 · 412.032 µs | 306.976 µs | **25.50%** |
+| [Resident burst](results/ordered4/burst/summary.json), mean service per steady tick | Fused graph bank · 9.367 ms | 8.003 ms | **14.57%** |
+| [Paced input](results/ordered4/paced/summary.json), p95 packet ready → committed text | Fused graph bank · 10.955 ms | 9.041 ms | **17.48%** |
 
-## New experiment: what changed after reading FlashAttention’s SASS?
+The paced test used six pairs on **one** 15.92 s clip. Starting instead at the required sample’s nominal time includes packet alignment and sender jitter: p95 fell **8.84%**. Neither clock measures acoustic word-end delay. This is an opt-in CUDA C++/inline PTX experiment, not handwritten SASS, a one-kernel encoder, a WER study or a GeForce RTX 5090 result.
+
+```bash
+bash scripts/ordered4.sh --verify  # CPU-only receipt audit, no model or recording
+```
+
+[Install and run the optional Ordered4 client](experiments/ordered4/README.md#try-it) · [Evidence and limits](experiments/ordered4/) · [Raw measurements](results/ordered4/) · [Original five-way results](docs/pro6000.md) · [Operator API](docs/operator.md) · [Linux setup](docs/linux.md)
+
+The base package remains independent. Its `compact` backend uses PyTorch SDPA with chronological keys and also passed the strict model checks. Use it to reproduce the original one-graph experiment without the SM120-specific companion.
+
+## Earlier experiment: what changed after reading FlashAttention’s SASS?
 
 [Tile4](experiments/tile4/) took **0.239 ms vs 0.424 ms** for the fastest tested FlashAttention split at full context (**43.61% lower, 1.77×**). The earlier scalar hand kernel lost. The new implementation uses CUDA C++ and inline PTX to stage K/V once for four queries, use BF16 Tensor Core products and combine FP32 partials in a second kernel. [Nsight graph nodes and verified instruction counts](results/tile4/proof/trace.json) · [40,320 raw timings](results/tile4/paired/ticks.jsonl).
 
