@@ -1,8 +1,12 @@
-# Local evidence · v1 development build
+# Device and package evidence
 
-**Decision: no accelerated release.** No RTX 5090 or new PRO 6000 run was authorized or performed here. There is no defensible fastest GPU implementation, incremental SASS speedup, paired GPU interval, graph-count proof, WER or real speech endpoint result. Keep the original Voxtral decoder, exact/fused controls and production configuration unchanged. The standalone default is conservative chronological PyTorch SDPA, not an unmeasured fast path.
+## Public development package · 1.0.0.dev5
 
-## Current local package · 1.0.0.dev4
+[Outside-checkout install](results/dev5/install.json) · [CPU operation pilot](results/dev5/cpu-pilot/summary.json) · [new fixed-width counterexample](results/dev5/cpu-width-negative.json). `CapturedAttention` exposes a graph session and `audio-sass-check` tests it explicitly. The conservative default stays chronological. Diagnostic layouts are not certified substitutes for the full encoder. No GeForce RTX 5090 result, WER or end-to-end latency claim.
+
+On torch 2.9.1 CPU at pre-append row 163, a single BF16 element out of 8,192 changed when the same 167-column problem ran with a fixed width of 753. Visible KV was identical. That negative is separate from the physical-ring counterexample at continuation 150. Three passing small random encoder traces do not establish universal bit equality.
+
+## Earlier local package · 1.0.0.dev4 (historical)
 
 **Handwritten SM120 source assembled successfully after a real rejection.** The [pinned assembler found three spacing problems](docs/assembly.md) that source-level checks did not model. Moving three independent instructions in each source fixed the two constant-load distances and the too-early scoreboard wait. No arithmetic or threshold changed. Both schedules now pass dependency, scoreboard, flow and store-path checks. The original failed reports and the scheduled texts are retained in [the CPU assembly records](results/dev4/assembly/). Cubit's semantic round-trip matched all 378 complete instruction words and produced identical rebuilt ELF bytes for both images, twice. This is not runtime or NVIDIA verification.
 
