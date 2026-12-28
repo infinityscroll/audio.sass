@@ -8,6 +8,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -16,4 +18,5 @@ jobs:
           python -m pip install 'setuptools>=68' wheel numpy==2.2.6
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1
       - run: bash scripts/cpu.sh
+      - run: PYTHONPATH=src:. python -B tools/check_results.py
       - run: bash scripts/clean-install.sh "$RUNNER_TEMP/audio-sass-install"

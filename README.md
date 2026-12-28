@@ -1,57 +1,94 @@
-# audio.sass v1 · local research preview
+# audio.sass
 
-Four-row PyTorch attention for the **Voxtral Mini 4B Realtime 2602 audio encoder**. Batch one, 32 layers × 32 heads × 64 dimensions, BF16 activations and FP32 reductions. This is an independent source package, not a replacement decoder.
+Streaming attention for the **Voxtral Mini 4B Realtime 2602 audio encoder**. A PyTorch cache accepts four new query, key and value rows per layer. A reusable CUDA Graph can run all 32 attention updates with one submission. The specialized kernels fuse KV append and sliding-window attention **within a layer**. A graph replay is not a single GPU kernel, and this package is not a speech recognizer.
 
-**No RTX 5090 result or release winner yet.** The local CPU fallback matched a small random Hugging Face encoder for 352 continuations. The physical SDPA experiment did **not**: first strict BF16 failure at decision 150, before the first cyclic permutation. All five comparison paths are opt-in. The two handwritten texts now [assemble and round-trip all 378 words on CPU](docs/assembly.md). CUDA compilation, independent NVIDIA decoding, real Flash libraries, graph replay, executed code, speech/WER and endpoint timing still require an authorized Linux/NVIDIA run. The 20% median reduction, 2× stretch, 10% p95 callback reduction and one reusable graph are targets, not results.
+## Try it without a checkpoint
 
-A separate [fixed-width CPU diagnostic](docs/compact.md) now matches at all 352 continuations for three model seeds through two ring wraps. It gathers into a left-aligned 753-slot workspace. The extra traffic (376.5 MiB per 32-layer tick, counting logical reads and writes) is substantial. It is **not** a pass for the no-gather path, an eligible sixth arm or a CUDA Graph result.
-
-- [Measured, simulated, failed and missing results](RESULTS.md)
-- [Cache API, implementation details and validity limits](docs/operator.md)
-- [Exact Linux build, profile, five-way comparison and paced replay commands](docs/linux.md)
-- [Experiment design and interpretation](docs/protocol.md)
-- [Opt-in adapter patch](integration/voxtral.patch) against `voxtral-megakernel` at `d6dbb708a17232048d2476b2d3917b0732c4cb13`
-
-## Install and run without a model
-
-The current local wheel is `dist/audio_sass-1.0.0.dev4-py3-none-any.whl`. Install that exact filename with `python -m pip install --no-index --no-deps dist/audio_sass-1.0.0.dev4-py3-none-any.whl` in an environment that already supplies the dependencies. The previous wheels are historical. Dev1 could admit mixed evidence; dev2 missed a teardown and cache guard; dev3 encoded but failed three static instruction-spacing checks. Start a fresh study with dev4; never reuse an earlier freeze or edit a failed receipt.
-
-Use Python 3.11+ with PyTorch and NumPy. The base install imports neither FlashAttention nor FlashInfer and never starts a compiler. From this directory in a fresh environment:
+Use Python 3.11+ with a working PyTorch and NumPy installation. From this checkout:
 
 ```bash
-python -m pip install .
+python -m pip install --no-deps .
 OMP_NUM_THREADS=1 audio-sass-demo
-OMP_NUM_THREADS=1 audio-sass-bench --out .runs/cpu
-# Rebuild the summary from the raw samples; each new run needs a fresh directory.
-audio-sass-bench --audit --out .runs/cpu
 ```
 
-The demo uses all 32 layers. The benchmark defaults to a small **CPU physical-SDPA pilot only**. With all device prerequisites installed, `audio-sass-bench --device cuda --out .runs/gpu-pilot` attempts all five implementations; missing arms are reported, never replaced. This short synthetic pilot cannot select a winner.
+On Linux with a BF16 NVIDIA device, the graph path below needs neither a compiler nor an external attention library. It checks an advancing cursor, both KV planes, independent caches, wraparound, reset and numerical error versus a chronological FP32 reference.
+
+```bash
+audio-sass-check --backend sdpa --ticks 480
+```
 
 ```python
 import torch
+from audio_sass import CapturedAttention
+
+with torch.inference_mode():
+    session = CapturedAttention(backend="sdpa")  # capture once per session
+    for _ in range(3):
+        # Substitute real per-layer Q/K/V after absolute-position RoPE.
+        x = torch.randn(32, 3, 4, 32, 64, device="cuda", dtype=torch.bfloat16)
+        y = session.step(x)                  # owned [32, 4, 32, 64]
+    session.reset()                          # reuse the graph, discard the history
+    session.input_buffer.copy_(x)
+    borrowed = session.replay()              # output views expire on the next replay
+```
+
+The stacked interface is for independent, already-projected operands, such as an operation benchmark. **In a real encoder, the next layer's Q/K/V depend on the preceding layer.** Use `AttentionCache.tick()` around that layer loop or the opt-in adapter below. The cache owns the cursor and advances it exactly once per complete tick.
+
+## Build the specialized operators
+
+Keep one cache per session, on its owning CUDA stream. Native builds are explicit, never performed during import. Run each build in a new output directory. Use a trusted local build; never load a cubin supplied by an untrusted source.
+
+```bash
+export AUDIO_SASS_BUILD="$(mktemp -d)"
+python -m audio_sass.build cuda --out "$AUDIO_SASS_BUILD"
+audio-sass-check --backend cuda
+audio-sass-check --backend cuda --variant unroll2
+# Handwritten SM120 only: build the pinned Cubit checkout first (docs/linux.md).
+python -m audio_sass.build sass --out "$AUDIO_SASS_BUILD" --cubit "$CUBIT_ROOT"
+audio-sass-check --backend sass
+```
+
+Only the handwritten path needs Cubit and a CUDA 13+ driver. CUDA C++ builds for the installed device. Neither a successful assembly nor numerical operator tolerances establish model-level parity. No implicit backend changes.
+
+## Use the layer interface
+
+```python
 from audio_sass import AttentionCache
 
 with torch.inference_mode():
-    cache = AttentionCache(device="cpu")  # conservative eager chronological fallback
-    qkv = torch.randn(32, 3, 4, 32, 64).bfloat16()  # stand-ins for post-RoPE operands
-    outputs = cache.run(qkv)
-    assert outputs[0].shape == (4, 32, 64)
+    cache = AttentionCache(device="cpu")  # eager chronological reference
+    x = torch.randn(32, 3, 4, 32, 64).bfloat16()
+    with cache.tick() as attend:
+        for i, (q, k, v) in enumerate(x):
+            z = attend(i, q, k, v)       # [4,32,64], immediately available to o_proj
     assert cache.positions.tolist() == [[4, 5, 6, 7]]
 ```
 
-A real encoder uses `with cache.tick() as step` around the layer loop, not one cache per layer. `step(i,q,k,v)` mutates only layer `i`; context exit advances the shared device clock once. The native C++ and handwritten SM120 implementations use the same ABI. The low-level operator is `torch.ops.audio_sass.attend`.
+`reset(prefix)` accepts one pair of BF16 `[1,32,n,64]` tensors per layer, 1–749 initial rows. At saturation each of the four queries sees exactly 750 rows across 753 chronological positions. `torch.ops.audio_sass.attend` is the lower-level operator. [Cache ownership, shapes and numerical limits](docs/operator.md).
 
-## Reproduce offline CPU checks
+## Reproduce measurements
 
 ```bash
-# Base Python already has torch, numpy, setuptools, pip and wheel. Fresh venv,
-# no index or dependency changes, from outside the checkout after installation.
-PYTHON=python3 bash scripts/clean-install.sh "$(mktemp -d)/install"
-bash scripts/cpu.sh
-# Optional: also use pinned HF 5.27.1 and the local neighboring Git objects.
-# This archives only into scratch and never patches or checks out the neighbor.
-PYTHON=/path/to/pinned/python bash scripts/cpu.sh ../voxtral-megakernel
+# Synthetic graph pilot, not a speed claim. Change the list only to name installed arms.
+out=$(mktemp -d)/trial
+audio-sass-bench --device cuda --backends sdpa cuda sass --ticks 480 --blocks 4 --out "$out"
+audio-sass-bench --audit --out "$out"
 ```
 
-The optional final diagnostic intentionally reports the physical layout's strict failure; its process success is not a parity certificate. For a failing exit on drift use `python -B tools/hf_cpu.py --backend sdpa --strict` with the pinned source on `PYTHONPATH`. No weights or audio are required by these CPU checks. No publication, data download or provisioning is part of the checks.
+[Results and failures](RESULTS.md) · [Five-backend protocol](docs/protocol.md) · [Linux recipes](docs/linux.md) · [Assembler checks](docs/assembly.md) · [Fixed-width diagnostic](docs/compact.md).
+
+The **default eager reference** stays chronological. Physical SDPA changes BF16 bits on a reproducible CPU case; a fixed 753-column gather is offered separately as `CompactCache` or `CapturedAttention(backend="compact")`, not assumed exact for all shapes. Fast paths are opt-in. An RTX PRO 6000 result is never a GeForce RTX 5090 result. Operator time excludes feature extraction, the rest of the model and text delivery.
+
+## Optional Voxtral adapter and tests
+
+The [small adapter patch](integration/voxtral.patch) targets the recorded [Voxtral revision](https://github.com/infinityscroll/voxtral-megakernel/tree/d6dbb708a17232048d2476b2d3917b0732c4cb13). It does not modify the text decoder. Use a separate scratch extraction, not the active checkout. The last command below reads Git objects and runs the local reference checks without modifying that checkout.
+
+```bash
+bash scripts/cpu.sh
+PYTHON=python3 bash scripts/clean-install.sh "$(mktemp -d)/install"
+git clone https://github.com/infinityscroll/voxtral-megakernel.git ../voxtral-megakernel
+# Extra dependency for the optional tiny random HF encoder: transformers 5.27.1
+bash scripts/cpu.sh ../voxtral-megakernel
+```
+
+No weights or recordings are included. The optional `flash-attn` and `flashinfer` controls require the exact frontends in [the runbook](docs/linux.md). A failed or missing arm is not silently replaced. For public development only, not a release qualification for a different GPU or corpus.

@@ -4,5 +4,19 @@ from .cache import AttentionCache
 from .ops import attend
 from .layout import BACKENDS, D, H, LAYERS, Q, WINDOW
 
-__version__ = "1.0.0.dev4"
-__all__ = ["AttentionCache", "attend", "BACKENDS", "D", "H", "LAYERS", "Q", "WINDOW"]
+from .graph import CapturedAttention
+from .compact import CompactCache
+
+__version__ = "1.0.0.dev5"
+__all__ = [
+    "AttentionCache",
+    "CapturedAttention",
+    "CompactCache",
+    "attend",
+    "BACKENDS",
+    "D",
+    "H",
+    "LAYERS",
+    "Q",
+    "WINDOW",
+]

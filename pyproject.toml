@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "audio-sass"
-version = "1.0.0.dev4"
+version = "1.0.0.dev5"
 description = "Four-row streaming Voxtral encoder attention: ring SDPA, matched controls and opt-in native kernels"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -17,6 +17,7 @@ flash-attn = ["flash-attn @ git+https://github.com/Dao-AILab/flash-attention.git
 
 [project.scripts]
 audio-sass-demo = "audio_sass.demo:main"
+audio-sass-check = "audio_sass.check:main"
 audio-sass-bench = "audio_sass.benchmark:main"
 
 [tool.setuptools]

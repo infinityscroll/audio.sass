@@ -11,7 +11,7 @@ RESULTS = ROOT / "results"
 
 
 def main():
-    for previous in (RESULTS, RESULTS / "dev2", RESULTS / "dev3"):
+    for previous in (RESULTS, RESULTS / "dev2", RESULTS / "dev3", RESULTS / "dev4"):
         old = load(previous / "install.json")
         first = previous / "cpu-pilot"
         historical = verify(first)
@@ -21,7 +21,7 @@ def main():
             and old["code_sha256"] == load(first / "plan.json")["identity"]["code_sha256"],
             "earlier CPU run drifted",
         )
-    current = RESULTS / "dev4"
+    current = RESULTS / "dev5"
     pilot = current / "cpu-pilot"
     plan = load(pilot / "plan.json")
     summary = verify(pilot)
@@ -42,6 +42,18 @@ def main():
         and set(summary["missing"]) == {"flash_attn", "flashinfer", "cuda", "sass"},
         "not the CPU-only pilot",
     )
+    fill = load(current / "cpu-width-negative.json")
+    required(
+        fill["seen"] == 163 and fill["fixed_bf16_kv_equal"] and not fill["tail_nonzeros"]
+        and fill["width167_exact"] != fill["width753_compact"],
+        "lost compact width counterexample",
+    )
+    # Preserve dev4 against its recorded source identity and raw receipt. The
+    # new wrapper is not evidence that the earlier build executed on a GPU.
+    current = RESULTS / "dev4"
+    required(load(current / "install.json")["code_sha256"] ==
+             "bb8047b8c52b7b398378af2bea17e584c03c3fe72460356f0542d3033da83ced",
+             "dev4 source receipt changed")
     reference, physical = (load(current / p) for p in ("hf-cpu-exact.json", "hf-cpu.json"))
     required(
         physical["continuations"] == reference["continuations"] == 352
