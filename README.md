@@ -6,6 +6,12 @@ The implementation that passed uses PyTorch SDPA with the keys in chronological 
 
 [GPU results](docs/pro6000.md) · [Raw records](results/pro6000/) · [Operator API](docs/operator.md) · [Quickstart](QUICKSTART.md) · [Linux setup](docs/linux.md)
 
+## New experiment: what changed after reading FlashAttention’s SASS?
+
+[Tile4](experiments/tile4/) took **0.239 ms vs 0.424 ms** for the fastest tested FlashAttention split at full context (**43.61% lower, 1.77×**). The earlier scalar hand kernel lost. The new implementation uses CUDA C++ and inline PTX to stage K/V once for four queries, use BF16 Tensor Core products and combine FP32 partials in a second kernel. [Nsight graph nodes and verified instruction counts](results/tile4/proof/trace.json) · [40,320 raw timings](results/tile4/paired/ticks.jsonl).
+
+This is a separate RTX PRO 6000 Blackwell Server Edition operation comparison on a real Voxtral input tape, not time to transcribe speech. Four sanitizer tools passed. On a single clip, Tile4 matched all 49 decisions but **failed strict hidden-state equality**. It is experimental checkout code, not enabled in the release wheel. For reference-state fidelity, use the compact path below.
+
 ## Install and try it
 
 Use Python 3.11+ with PyTorch and NumPy already installed for your platform. From this checkout:
@@ -49,7 +55,7 @@ VOX_ROLE=development bash scripts/compact-voxtral.sh --run
 
 The script runs the [state comparison](tools/compact_device.py) before the [paced demo](tools/compact_speech.py). It can install dependencies, but never rents a GPU or fetches a model or recording. The individual device programs were exercised on the PRO. The combined wrapper has a separate offline preparation check.
 
-## What did handwritten SASS buy?
+## Original frozen comparison: what did hand SASS buy?
 
 One RTX PRO 6000 Blackwell Server Edition, 28 Dec 2026 UTC. **Median µs for KV update + attention across all 32 layers**, four new rows per layer, BF16, 480 ms model delay, on projected operands from the real encoder. Lower is better. Twelve paired blocks per setting, 149 fill and 331 full-window ticks per block. These are not times to transcribe a file or deliver a word.
 

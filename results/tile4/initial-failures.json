@@ -1,0 +1,28 @@
+{
+  "filtered_attempts": {
+    "memcheck": {
+      "error": "Filter ill-formed: invalid filter key \"regex:^(part|finish)[48]$\"",
+      "exit": 1,
+      "kernel_checked": false,
+      "log_sha256": "dc1d053cd6e6961d00b109ab804af3ea7f266a9014d4cd3b64fe81c19a47c70b"
+    },
+    "racecheck": {
+      "error": "Filter ill-formed: invalid filter key \"regex:^(part|finish)[48]$\"",
+      "exit": 1,
+      "kernel_checked": false,
+      "log_sha256": "dc1d053cd6e6961d00b109ab804af3ea7f266a9014d4cd3b64fe81c19a47c70b"
+    },
+    "synccheck": {
+      "error": "Filter ill-formed: invalid filter key \"regex:^(part|finish)[48]$\"",
+      "exit": 1,
+      "kernel_checked": false,
+      "log_sha256": "dc1d053cd6e6961d00b109ab804af3ea7f266a9014d4cd3b64fe81c19a47c70b"
+    }
+  },
+  "initial_smoke": {
+    "error": "CUDA driver status 201: no current context for the driver module",
+    "fix": "Explicitly activate CUDA device 0 and materialize the PyTorch primary context before module load.",
+    "original_log_sha256": "3bc951eab82f04d8a9d38b4d75c6c796b8843632f770532efdf657077319ad44",
+    "outcome": "FAIL before kernel launch"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "error": "hidden: strict BF16 gate failed at row 160",
+  "first_mismatch": {
+    "bit_mismatches": 4213,
+    "decision": 1,
+    "elements": 5120,
+    "field": "hidden",
+    "max_abs": 0.0625,
+    "relative_l2": 0.0053925971130632635,
+    "rms": 0.0038442278746515512,
+    "seen": 160
+  },
+  "scope": "first continuation only",
+  "status": "FAIL"
+}

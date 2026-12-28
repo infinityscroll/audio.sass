@@ -1,0 +1,29 @@
+{
+  "flags": [
+    "-std=c++17",
+    "--cubin",
+    "-arch=sm_120",
+    "-O3",
+    "-Xptxas=-v"
+  ],
+  "functions": {
+    "finish4": {
+      "text_sha256": "c396422e026a9be3ba22f405b1a07dc747db518d3bf37bb3b39f8fd69cf421e3",
+      "words": 240
+    },
+    "finish8": {
+      "text_sha256": "6deea26daec61b1bd8e4467c0f366cc8db3407cfd8b45b9564b37159ed28f8bd",
+      "words": 168
+    },
+    "part4": {
+      "text_sha256": "5b735bc0fcbe9790207e34a2e7cbef2b2c1bc77e0436a28133cd9f36a87e7420",
+      "words": 512
+    },
+    "part8": {
+      "text_sha256": "9baad269878a3b92b5d2ee3c2a3d5b9419c6e8833a6912df1cdf98deb2ea62ff",
+      "words": 504
+    }
+  },
+  "image_sha256": "c3948b8f1b3d96bccf7b9505271bbae9a262a038e2ba241464e3ce1b27e90da9",
+  "source_sha256": "f233d658a999e8bef597d8e9dc0d31e8f9afbc2bbb992d6077cb3ad0843a6490"
+}

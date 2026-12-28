@@ -1,5 +1,9 @@
 # Device and package evidence
 
+## Follow-up experiment · Tile4
+
+[Disassembly, source, run commands, matched timings and failure](experiments/tile4/README.md) · [raw index](results/tile4/manifest.json). Full-window median across all 32 layers: 238.976 µs vs 423.808 µs for FlashAttention auto (43.61% lower). These are from a new GPU comparison, not a correction of the frozen five-arm study below. The separate driver and live checks do not establish bit-exact model states or a 5090 result.
+
 ## Real GPU evaluation · 1.0.0.dev6
 
 **[One graph matched the model. FlashAttention won full-window timing.](docs/pro6000.md)** All five named backends ran, as did both hand schedules and a separate control-field optimization. Only the separate compact layout passed the strict 480-step model diagnostic. This is one RTX PRO 6000, not a 5090. The public debug example is not WER evidence.

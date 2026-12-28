@@ -1,0 +1,64 @@
+{
+  "after": 764,
+  "before": 756,
+  "build": {
+    "flags": [
+      "-std=c++17",
+      "--cubin",
+      "-arch=sm_120",
+      "-O3",
+      "-Xptxas=-v"
+    ],
+    "functions": {
+      "finish4": {
+        "text_sha256": "c396422e026a9be3ba22f405b1a07dc747db518d3bf37bb3b39f8fd69cf421e3",
+        "words": 240
+      },
+      "finish8": {
+        "text_sha256": "6deea26daec61b1bd8e4467c0f366cc8db3407cfd8b45b9564b37159ed28f8bd",
+        "words": 168
+      },
+      "part4": {
+        "text_sha256": "5b735bc0fcbe9790207e34a2e7cbef2b2c1bc77e0436a28133cd9f36a87e7420",
+        "words": 512
+      },
+      "part8": {
+        "text_sha256": "9baad269878a3b92b5d2ee3c2a3d5b9419c6e8833a6912df1cdf98deb2ea62ff",
+        "words": 504
+      }
+    },
+    "image_sha256": "c3948b8f1b3d96bccf7b9505271bbae9a262a038e2ba241464e3ce1b27e90da9",
+    "source_sha256": "f233d658a999e8bef597d8e9dc0d31e8f9afbc2bbb992d6077cb3ad0843a6490"
+  },
+  "graph_replays_per_arm": 2,
+  "identity": {
+    "capability": [
+      12,
+      0
+    ],
+    "code_sha256": "ddcb70c5cdca828746f363f903079a15f4ec3cf5c9fd97a64c42a695fedbc66d",
+    "cuda": "13.2",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "620.70.10",
+    "external_sha256": {
+      "flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so": "2e626fc7e74ca02d09a406f6a335dc376049eae713b02d67398559a14e1191a9",
+      "flash_attn_interface.py": "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9"
+    },
+    "packages": {
+      "flash-attn": "2.8.4+kv64.sm120.g928cdea0",
+      "flashinfer-python": null,
+      "numpy": "2.2.6",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.3",
+    "role": "development",
+    "torch": "2.15.0+cu132"
+  },
+  "layers": 1,
+  "order": [
+    "flash_attn:auto:graph",
+    "tile4:warp4:graph",
+    "tile4:warp8:graph"
+  ],
+  "scope": "synthetic full window; untimed diagnostic on separate hardware"
+}
