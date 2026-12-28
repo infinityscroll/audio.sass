@@ -1,6 +1,17 @@
 # Device and package evidence
 
-## Public development package · 1.0.0.dev5
+## Real GPU evaluation · 1.0.0.dev6
+
+**[One graph matched the model. FlashAttention won full-window timing.](docs/pro6000.md)** All five named backends ran, as did both hand schedules and a separate control-field optimization. Only the separate compact layout passed the strict 480-step model diagnostic. This is one RTX PRO 6000, not a 5090. The public debug example is not WER evidence.
+
+[Raw 91-file index](results/pro6000/manifest.json) · [Frozen confirmation](results/pro6000/confirmation/summary.json) · [Strict compact pass](results/pro6000/compact-proof.json) · [Five strict failures](results/pro6000/strict/) · [Loaded machine-code proof](results/pro6000/native/sass/machine.json) · [Wheel and install](results/dev6/install.json).
+
+```bash
+PYTHONPATH=src:. python -B tools/verify_gpu.py
+PYTHONPATH=src:. python -B tools/check_results.py
+```
+
+## Earlier development package · 1.0.0.dev5
 
 [Outside-checkout install](results/dev5/install.json) · [CPU operation pilot](results/dev5/cpu-pilot/summary.json) · [new fixed-width counterexample](results/dev5/cpu-width-negative.json). `CapturedAttention` exposes a graph session and `audio-sass-check` tests it explicitly. The conservative default stays chronological. Diagnostic layouts are not certified substitutes for the full encoder. No GeForce RTX 5090 result, WER or end-to-end latency claim.
 
@@ -68,25 +79,3 @@ Using **identical first-layer Q,K,V**, compare the left-aligned, exact-width chr
 ## Prior PRO 6000 evidence, not this package
 
 [Extracted prior profile](results/prior.json) · [read-only extractor](tools/prior.py). In two **pre-fusion** full-window encoder graph replays on board A, summed SDPA, gather and append durations averaged respectively 1.4431, 0.3502 and 0.1362 ms per 32-layer tick: 1.9296 ms or 32.45% of summed kernel durations. Counts were 32 attention, 32 gather and 64 append launches per replay. These sums are not wall latency, GPU union time or a prediction for a 5090. Nsight collection warnings are retained. On the separate board-B fused regression, 867 kernel nodes per replay were recorded versus 1,802 on the earlier board-A graph. The fused bank had 150 captures, not one. No cross-board speed claim.
-
-## Missing comparisons and next run
-
-| Path | Actual local coverage | Missing before any speed or release claim |
-|---|---|---|
-| Audio8-style physical SDPA | CPU screen; small HF strict failure | GPU BF16, graph, timing, isolation and speech |
-| FlashAttention | versioned source review, paged address tests and API double | build + real KV-cache kernel on matched GPU |
-| FlashInfer | versioned source review, mask/pack tests and API double | actual append, plan and paged prefill on matched GPU |
-| Specialized CUDA C++ | implementation and tests written | native build, device tests, sanitizers, PC/trace binding, timings |
-| Handwritten SM120 | [Actual assembly, dependency checks and strict self-round-trip](docs/assembly.md) plus CPU functional model | NVIDIA disassembly, loading, executed PC evidence, sanitizers, GPU parity, comparison to CUDA |
-
-No tuning or freezing on protected speakers occurred. No held-out speaker data was accessed. See [the Linux runbook](docs/linux.md) for the exact staged commands and eligibility gates. The raw historical SQLite is not redistributed.
-
-```bash
-# Run from the project with the installed wheel or PYTHONPATH=src.
-PYTHONPATH=src python3 -B tools/check_results.py
-PYTHONPATH=src python3 -B -m audio_sass.benchmark --audit --out results/dev4/cpu-pilot
-# New CPU diagnostic (not statistical evidence)
-OMP_NUM_THREADS=1 PYTHONPATH=src python3 -B -m audio_sass.benchmark --device cpu --layers 32 --ticks 200 --blocks 1 --out .runs/recheck
-# Historical aggregates only, with the authorized matching private trace
-python3 -B tools/prior.py ../voxtral-megakernel /path/to/board-a/audio.sqlite
-```

@@ -7,7 +7,7 @@ from .layout import BACKENDS, D, H, LAYERS, Q, WINDOW
 from .graph import CapturedAttention
 from .compact import CompactCache
 
-__version__ = "1.0.0.dev5"
+__version__ = "1.0.0.dev6"
 __all__ = [
     "AttentionCache",
     "CapturedAttention",

@@ -50,29 +50,7 @@ void CUPTIAPI on_module(void *, CUpti_CallbackDomain domain, CUpti_CallbackId id
     return error.c_str(); } } while (0)
 } // namespace
 
-extern "C" const char *watch(const char *data, size_t n) {
-    if (cuCtxGetCurrent(&context) != CUDA_SUCCESS || !context) return "no current CUDA context";
-    expected.assign(data, data + n);
-    CHECK(cuptiSubscribe(&subscriber, on_module, nullptr));
-    subscribed = true;
-    CHECK(cuptiEnableCallback(1, subscriber, CUPTI_CB_DOMAIN_RESOURCE, CUPTI_CBID_RESOURCE_MODULE_LOADED));
-    return nullptr;
-}
-
-extern "C" const char *seal(uint64_t *out) {
-    CHECK(cuptiUnsubscribe(subscriber));
-    subscribed = false;
-    if (matched != 1) return "expected exactly one byte-identical loaded cubin in this context";
-    CUpti_GetCubinCrcParams hash{};
-    hash.size = CUpti_GetCubinCrcParamsSize;
-    hash.cubin = expected.data();
-    hash.cubinSize = expected.size();
-    CHECK(cuptiGetCubinCrc(&hash));
-    *out = crc = hash.cubinCrc;
-    return crc ? nullptr : "no CUPTI cubin CRC";
-}
-
-extern "C" const char *begin_range() {
+static const char *configure() {
     CUpti_PCSamplingEnableParams enable{CUpti_PCSamplingEnableParamsSize, nullptr, context};
     CHECK(cuptiPCSamplingEnable(&enable));
     enabled = true;
@@ -94,6 +72,35 @@ extern "C" const char *begin_range() {
                                                nullptr, context, 3, attrs};
     CHECK(cuptiPCSamplingSetConfigurationAttribute(&cfg));
     for (const auto &a : attrs) if (a.attributeStatus != CUPTI_SUCCESS) return "PC attribute error";
+    return nullptr;
+}
+
+extern "C" const char *watch(const char *data, size_t n) {
+    if (cuCtxGetCurrent(&context) != CUDA_SUCCESS || !context) return "no current CUDA context";
+    expected.assign(data, data + n);
+    CHECK(cuptiSubscribe(&subscriber, on_module, nullptr));
+    subscribed = true;
+    CHECK(cuptiEnableCallback(1, subscriber, CUPTI_CB_DOMAIN_RESOURCE, CUPTI_CBID_RESOURCE_MODULE_LOADED));
+    // Enable while tracking module loads, before the target cubin is loaded.
+    // Starting later can count samples without any resolvable target PCs.
+    // Start/stop control still excludes setup and validation from the range.
+    return configure();
+}
+
+extern "C" const char *seal(uint64_t *out) {
+    CHECK(cuptiUnsubscribe(subscriber));
+    subscribed = false;
+    if (matched != 1) return "expected exactly one byte-identical loaded cubin in this context";
+    CUpti_GetCubinCrcParams hash{};
+    hash.size = CUpti_GetCubinCrcParamsSize;
+    hash.cubin = expected.data();
+    hash.cubinSize = expected.size();
+    CHECK(cuptiGetCubinCrc(&hash));
+    *out = crc = hash.cubinCrc;
+    return crc ? nullptr : "no CUPTI cubin CRC";
+}
+
+extern "C" const char *begin_range() {
     CUpti_PCSamplingStartParams begin{CUpti_PCSamplingStartParamsSize, nullptr, context};
     CHECK(cuptiPCSamplingStart(&begin));
     started = true;

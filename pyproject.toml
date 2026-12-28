@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "audio-sass"
-version = "1.0.0.dev5"
+version = "1.0.0.dev6"
 description = "Four-row streaming Voxtral encoder attention: ring SDPA, matched controls and opt-in native kernels"
-readme = "README.md"
+readme = "QUICKSTART.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
 dependencies = ["torch>=2.6", "numpy>=1.26"]

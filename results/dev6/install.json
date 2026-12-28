@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "Fresh venv, no prior audio_sass; inherited installed Torch/NumPy and build tools, offline --no-deps wheel from outside checkout",
+  "python": "3.12.7",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "versions": {
+    "torch": "2.9.1",
+    "numpy": "2.2.6",
+    "audio-sass": "1.0.0.dev6",
+    "setuptools": "75.1.0",
+    "pip": "24.2",
+    "wheel": "0.44.0"
+  },
+  "wheel": "audio_sass-1.0.0.dev6-py3-none-any.whl",
+  "wheel_sha256": "304ab530dd51e0a9b6cb8462d91ce5fe209b9b66e3b28f6e013c7e46e2cf8154",
+  "code_sha256": "ddcb70c5cdca828746f363f903079a15f4ec3cf5c9fd97a64c42a695fedbc66d",
+  "full_shape_demo": {
+    "backend": "exact",
+    "device": "cpu",
+    "layers": 32,
+    "tick_rows": 4,
+    "operator": "audio_sass.attend.default",
+    "output_shape": [
+      4,
+      32,
+      64
+    ],
+    "layer_0_vs_fp32": {
+      "bit_mismatches": 1359,
+      "max_abs": 0.0078125,
+      "rms": 0.0008991989307105541,
+      "relative_l2": 0.0011188128635305958,
+      "elements": 8192
+    },
+    "kv_and_clock": "PASS"
+  },
+  "small_benchmark": "2 layers, 3 ticks, CPU SDPA; raw audit passed"
+}

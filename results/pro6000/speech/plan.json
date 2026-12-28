@@ -1,0 +1,49 @@
+{
+  "clip_sha256": "8c4d188dccb3672dc1af51e52c08c01c82349f182babd0c47dd983711247f40c",
+  "decoder": "full",
+  "delay_ms": 480,
+  "freeze_sha256": "761dab22e56fd7032bf7fa0fd9afca9e0e96bef5e3f1a60fac3304d7068b9aea",
+  "frontend": "processor",
+  "identity": {
+    "capability": [
+      12,
+      0
+    ],
+    "code_sha256": "ddcb70c5cdca828746f363f903079a15f4ec3cf5c9fd97a64c42a695fedbc66d",
+    "cuda": "13.2",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "620.70.10",
+    "external_sha256": {
+      "flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so": "2e626fc7e74ca02d09a406f6a335dc376049eae713b02d67398559a14e1191a9",
+      "flash_attn_interface.py": "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9",
+      "page.py": "a1463519e48276b9ec7babecd45a88160fb3c764b274797f3c5fdf961470a6d9",
+      "prefill.py": "a85b55b9020eab158b0d29b0500e65738ab3484bb884150980217a496ccd20e1"
+    },
+    "packages": {
+      "flash-attn": "2.8.4+kv64.sm120.g928cdea0",
+      "flashinfer-python": "0.7.8",
+      "numpy": "2.2.6",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.3",
+    "role": "development",
+    "torch": "2.15.0+cu132"
+  },
+  "input": "174-84280-0009",
+  "order": [
+    "exact",
+    "fused",
+    "sdpa",
+    "flash_attn",
+    "flashinfer",
+    "cuda",
+    "sass"
+  ],
+  "scope": "One warm paced public debug recording per encoder. Not a WER study or a latency comparison.",
+  "vox": {
+    "binary_sha256": "8a8b96c36bd80e429ec9795a33eecb4e3bb690e5e2a55e42c2d66f2b176af53e",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "model_revision": "8160ae27f7475eb76809dc4ac296817a05fc60e8",
+    "revision": "d6dbb708a17232048d2476b2d3917b0732c4cb13"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "audio": "compact:chronological",
+  "checked_continuations": 480,
+  "checkpoint_sha256": "e745e4902df6a4c48f29f2f8dc1f6d0fb4cc73c7156bc45923451a5bcdfcd1d6",
+  "encoder": {
+    "audio_binary_sha256": "43fde5487895e92c991f4269daeda77ba5dfbc132cef8b0596af51f5fe3a88e5",
+    "backend": "compact",
+    "blocking_h2d_continuations": 480,
+    "capture_ms": 11.2758,
+    "captures": 1,
+    "chronological_scratch_bytes": 6168576,
+    "cuda_cast_continuations": 0,
+    "eager_fill_ticks": 0,
+    "eager_prefills": 1,
+    "encoder_positions": 2076,
+    "failed": false,
+    "fill_replays": 149,
+    "gather_payload_bytes_per_layer_per_continuation": 6168576,
+    "kind": "diagnostic:compact:chronological",
+    "native": null,
+    "prefix_positions": 156,
+    "region": "one 8-mel encoder + projector graph, chronological 753-column gather",
+    "release_qualification": false,
+    "replays": 480,
+    "ring_bytes": 201326592,
+    "setup_device_cursor_check": true,
+    "setup_ms": 578.938151,
+    "setup_replays": 1,
+    "staged_continuations": 480,
+    "uncaptured": [
+      "processor, host BF16 staging and H2D",
+      "HF prefix, cache erase and seed",
+      "decoder staging, unchanged decoder, readback, callbacks"
+    ],
+    "variant": "chronological",
+    "warmup_forwards": 3
+  },
+  "gate": "Exact BF16 conv tails, hidden, adapter and every retained K and V per layer and step",
+  "identity": {
+    "capability": [
+      12,
+      0
+    ],
+    "code_sha256": "ddcb70c5cdca828746f363f903079a15f4ec3cf5c9fd97a64c42a695fedbc66d",
+    "cuda": "13.2",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "620.70.10",
+    "external_sha256": {
+      "flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so": "2e626fc7e74ca02d09a406f6a335dc376049eae713b02d67398559a14e1191a9",
+      "flash_attn_interface.py": "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9",
+      "page.py": "a1463519e48276b9ec7babecd45a88160fb3c764b274797f3c5fdf961470a6d9",
+      "prefill.py": "a85b55b9020eab158b0d29b0500e65738ab3484bb884150980217a496ccd20e1"
+    },
+    "packages": {
+      "flash-attn": "2.8.4+kv64.sm120.g928cdea0",
+      "flashinfer-python": "0.7.8",
+      "numpy": "2.2.6",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.3",
+    "role": "development",
+    "torch": "2.15.0+cu132"
+  },
+  "release_qualified": false,
+  "scope": "separate diagnostic on cyclic debug PCM, not a ranked arm",
+  "stable_graph_executable": true,
+  "status": "PASS",
+  "through_row": 2076,
+  "vox": {
+    "binary_sha256": "8a8b96c36bd80e429ec9795a33eecb4e3bb690e5e2a55e42c2d66f2b176af53e",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "model_revision": "8160ae27f7475eb76809dc4ac296817a05fc60e8",
+    "revision": "d6dbb708a17232048d2476b2d3917b0732c4cb13"
+  }
+}

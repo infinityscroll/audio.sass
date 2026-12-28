@@ -1,0 +1,13 @@
+{
+  "dependency_warnings": 0,
+  "exit": 0,
+  "raw_log_sha256": "26a709f6bb089e2fc7da680a842547acbeb43ddd9fc676c7b2caa8bf6e424421",
+  "summary": [
+    "Ran 1 test in 0.460s",
+    "",
+    "OK"
+  ],
+  "tests": [
+    "test_one_capture_vs_eager_compact (__main__.CompactTests.test_one_capture_vs_eager_compact)"
+  ]
+}

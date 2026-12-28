@@ -1,10 +1,12 @@
 # Fixed-width chronological attention (CPU diagnostic only)
 
+**Device update:** The [separate PRO check](pro6000.md) compared all 480 continuations on the real checkpoint. This page describes the earlier CPU diagnostic. A [separate fill counterexample](../results/dev5/cpu-width-negative.json) still prevents a universal bit-equality claim.
+
 `tools/hf_cpu.py --backend compact` tests whether changing the column offset of
-valid keys can explain BF16 drift. It is **not** a sixth contender, a packaged
-backend, a runtime fallback, or evidence about graph replay or performance.
-`sdpa` remains the default, including its strict failure on the pinned CPU
-trace. `exact` still uses variable-width chronological attention.
+valid keys can explain BF16 drift. It is **not** a sixth contender, a release
+gate, a runtime fallback, or evidence about graph replay or performance.
+`sdpa` is the physical-ring diagnostic, including its strict failure on the pinned CPU
+trace. The package default is `exact`. `exact` still uses variable-width chronological attention.
 
 ## Run offline
 

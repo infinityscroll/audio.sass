@@ -11,7 +11,7 @@ RESULTS = ROOT / "results"
 
 
 def main():
-    for previous in (RESULTS, RESULTS / "dev2", RESULTS / "dev3", RESULTS / "dev4"):
+    for previous in (RESULTS, RESULTS / "dev2", RESULTS / "dev3", RESULTS / "dev4", RESULTS / "dev5"):
         old = load(previous / "install.json")
         first = previous / "cpu-pilot"
         historical = verify(first)
@@ -21,7 +21,7 @@ def main():
             and old["code_sha256"] == load(first / "plan.json")["identity"]["code_sha256"],
             "earlier CPU run drifted",
         )
-    current = RESULTS / "dev5"
+    current = RESULTS / "dev6"
     pilot = current / "cpu-pilot"
     plan = load(pilot / "plan.json")
     summary = verify(pilot)
@@ -42,7 +42,7 @@ def main():
         and set(summary["missing"]) == {"flash_attn", "flashinfer", "cuda", "sass"},
         "not the CPU-only pilot",
     )
-    fill = load(current / "cpu-width-negative.json")
+    fill = load(RESULTS / "dev5" / "cpu-width-negative.json")
     required(
         fill["seen"] == 163 and fill["fixed_bf16_kv_equal"] and not fill["tail_nonzeros"]
         and fill["width167_exact"] != fill["width753_compact"],

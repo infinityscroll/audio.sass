@@ -1,0 +1,7 @@
+{
+  "diagnostics": [
+    "PC total samples 2093390 n=396 want=audio_sass_sm120 crc=b2695dbd dropped 0",
+    "PASS audio_sass_sm120 378 distinct sampled PCs"
+  ],
+  "source_sha256": "247eaa4616f7c6f26f63317272a86912408feeadd5f06fadd92ee4ecffb683d9"
+}

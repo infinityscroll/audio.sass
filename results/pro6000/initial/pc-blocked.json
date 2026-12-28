@@ -1,0 +1,4 @@
+{
+  "error": "RuntimeError: target function was not sampled",
+  "status": "BLOCKED"
+}

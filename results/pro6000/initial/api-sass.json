@@ -1,0 +1,77 @@
+{
+  "atol": 0.016,
+  "atol_observed": 0.00048828125,
+  "backend": "sass",
+  "bf16_differences": 87,
+  "captures_per_cache": 1,
+  "checked_layer_ticks": 40,
+  "checked_ticks": [
+    1,
+    2,
+    147,
+    148,
+    149,
+    150,
+    151,
+    153,
+    154,
+    155,
+    216,
+    217,
+    218,
+    345,
+    346,
+    347,
+    473,
+    474,
+    475,
+    480
+  ],
+  "elements": 327680,
+  "identity": {
+    "capability": [
+      12,
+      0
+    ],
+    "code_sha256": "d31749f5695f820096971dd2137a2ab71b2e8a881767a57a67962086310bcc79",
+    "cuda": "13.2",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "620.70.10",
+    "external_sha256": {
+      "page.py": "a1463519e48276b9ec7babecd45a88160fb3c764b274797f3c5fdf961470a6d9",
+      "prefill.py": "a85b55b9020eab158b0d29b0500e65738ab3484bb884150980217a496ccd20e1"
+    },
+    "packages": {
+      "flash-attn": null,
+      "flashinfer-python": "0.7.8",
+      "numpy": "2.2.6",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.3",
+    "role": "development",
+    "torch": "2.15.0+cu132"
+  },
+  "independent_caches": 2,
+  "input_sha256": "8c38ad99fd68e1950023f422ea767a47e1faf3eeb5df6564611a22534da031d0",
+  "layers": 2,
+  "native": {
+    "binary_version": 120,
+    "block_limit": 512,
+    "image_sha256": "5ccc12d74e3c2f18f8ed5afff049792ef712f53c23eac30934dcc6b963d27190",
+    "registers": 104,
+    "shared_bytes": 8576,
+    "source_sha256": "7d78e40a3cd5c8b100795096bcf24cc49b3b1e5d96476d334f88fdbf02362477",
+    "symbol": "audio_sass_sm120",
+    "text_sha256": "68d8c76687d63b17d6a24737255845d04c4a06488a94150cfe63d2f2bad7e9ba",
+    "words": 378
+  },
+  "ordered_kv": "bitwise",
+  "peak_reserved": 245366784,
+  "prefix": 156,
+  "rtol": 0.02,
+  "scope": "synthetic BF16 graph check; not checkpoint or speech parity",
+  "status": "PASS",
+  "terminal_rows": 2076,
+  "ticks": 480,
+  "variant": "paired"
+}

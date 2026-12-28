@@ -1,0 +1,2970 @@
+{
+  "dropped": 0,
+  "identity": {
+    "capability": [
+      12,
+      0
+    ],
+    "code_sha256": "ddcb70c5cdca828746f363f903079a15f4ec3cf5c9fd97a64c42a695fedbc66d",
+    "cuda": "13.2",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "620.70.10",
+    "external_sha256": {
+      "flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so": "2e626fc7e74ca02d09a406f6a335dc376049eae713b02d67398559a14e1191a9",
+      "flash_attn_interface.py": "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9",
+      "page.py": "a1463519e48276b9ec7babecd45a88160fb3c764b274797f3c5fdf961470a6d9",
+      "prefill.py": "a85b55b9020eab158b0d29b0500e65738ab3484bb884150980217a496ccd20e1"
+    },
+    "packages": {
+      "flash-attn": "2.8.4+kv64.sm120.g928cdea0",
+      "flashinfer-python": "0.7.8",
+      "numpy": "2.2.6",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.3",
+    "role": "development",
+    "torch": "2.15.0+cu132"
+  },
+  "listing_sha256": "b6fb23367cd45d2490b3e1a147766f4d406b9dd648837099c987d0cc302d231a",
+  "loaded_byte_identity": true,
+  "loaded_cubin_crc": 3040912850,
+  "observed_sha256": "86ca35612314175aed650b5635bd5483377cc832e775c3002806e5fed77cf6a8",
+  "op": "cuda2",
+  "operator_screen": {
+    "checkpoints": [
+      {
+        "bit_mismatches": 63,
+        "elements": 262144,
+        "layer_maxima": {
+          "max_abs": 0.001953125,
+          "relative_l2": 0.00016525413916028466,
+          "rms": 2.15791860682657e-05
+        },
+        "tick": 1
+      },
+      {
+        "bit_mismatches": 47,
+        "elements": 262144,
+        "layer_maxima": {
+          "max_abs": 0.00048828125,
+          "relative_l2": 4.3035672453815874e-05,
+          "rms": 5.394796517066425e-06
+        },
+        "tick": 2
+      },
+      {
+        "bit_mismatches": 32,
+        "elements": 262144,
+        "layer_maxima": {
+          "max_abs": 0.0009765625,
+          "relative_l2": 8.923208604688334e-05,
+          "rms": 1.1142083167214878e-05
+        },
+        "tick": 4
+      }
+    ],
+    "kv": "finite BF16 bit equality at checkpoints",
+    "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+    "positions": "device",
+    "status": "PASS"
+  },
+  "receipt": {
+    "flags": [
+      "-std=c++17",
+      "-O3",
+      "-lineinfo",
+      "-Xptxas=-v",
+      "--cubin",
+      "-arch=sm_120"
+    ],
+    "functions": {
+      "audio_sass_cuda": {
+        "text_sha256": "05410177ccfe4c27ad93d97db5fea2aaea010283e757f56b9d52131da794ca88",
+        "words": 376
+      },
+      "audio_sass_cuda2": {
+        "text_sha256": "f6f44e955170c454b62d099901a0e07b8a4c22b13aa41f422a8dfab768319afb",
+        "words": 488
+      }
+    },
+    "image_sha256": "86ca35612314175aed650b5635bd5483377cc832e775c3002806e5fed77cf6a8",
+    "kind": "cuda",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Fri_May_08_10:53:34_AM_PDT_2026\nCuda compilation tools, release 13.2, V13.2.86\nBuild cuda_13.2.r13.2/compiler.37953736_0",
+    "sm": 120,
+    "source_sha256": "aeb859be61cb5a09b10dfe7c52c90590804591a97d1e6be443928ec117598468"
+  },
+  "replays": 64,
+  "samples": [
+    {
+      "opcode": "LDC",
+      "pc": 0,
+      "samples": 3358,
+      "word_le": "827b01ff00df00000008000000e20f00"
+    },
+    {
+      "opcode": "S2R",
+      "pc": 16,
+      "samples": 78,
+      "word_le": "197919000000000000250000002e0e00"
+    },
+    {
+      "opcode": "LDC.64",
+      "pc": 32,
+      "samples": 835,
+      "word_le": "827b04ff00e20000000a000000620e00"
+    },
+    {
+      "opcode": "LDCU.64",
+      "pc": 48,
+      "samples": 55,
+      "word_le": "ac7708ff006b0000000a000800ae0e00"
+    },
+    {
+      "opcode": "LDC.64",
+      "pc": 64,
+      "samples": 1294,
+      "word_le": "827b08ff00ea0000000a000000a20e00"
+    },
+    {
+      "opcode": "S2R",
+      "pc": 80,
+      "samples": 55,
+      "word_le": "19791300000000000021000000e20e00"
+    },
+    {
+      "opcode": "LDG.E",
+      "pc": 96,
+      "samples": 16657,
+      "word_le": "817908080800000000191e0c00a24e00"
+    },
+    {
+      "opcode": "IMAD.SHL.U32",
+      "pc": 112,
+      "samples": 65,
+      "word_le": "2478001900010000ff008e0700e21f00"
+    },
+    {
+      "opcode": "SHF.R.U32.HI",
+      "pc": 128,
+      "samples": 55,
+      "word_le": "19780bff020000001916010000c80f00"
+    },
+    {
+      "opcode": "LOP3.LUT",
+      "pc": 144,
+      "samples": 461,
+      "word_le": "1278000000030000ffc08e0700ca0f00"
+    },
+    {
+      "opcode": "IMAD",
+      "pc": 160,
+      "samples": 490,
+      "word_le": "2478120b0800000000028e0700ca0f00"
+    },
+    {
+      "opcode": "LOP3.LUT",
+      "pc": 176,
+      "samples": 509,
+      "word_le": "127803120700000013f88e0700ca8f00"
+    },
+    {
+      "opcode": "IMAD.WIDE.U32",
+      "pc": 192,
+      "samples": 713,
+      "word_le": "257804031000000004008e0700e42f00"
+    },
+    {
+      "opcode": "LDC.64",
+      "pc": 208,
+      "samples": 310,
+      "word_le": "827b02ff00e80000000a000000280e00"
+    },
+    {
+      "opcode": "LDG.E.128",
+      "pc": 224,
+      "samples": 763,
+      "word_le": "8179040408000000001d1e0c00e20e00"
+    },
+    {
+      "opcode": "LOP3.LUT",
+      "pc": 240,
+      "samples": 78,
+      "word_le": "1278001307000000ffc08e0700e40f00"
+    },
+    {
+      "opcode": "LOP3.LUT",
+      "pc": 256,
+      "samples": 238,
+      "word_le": "1278191903000000ffc08e0700e40f00"
+    },
+    {
+      "opcode": "LEA",
+      "pc": 272,
+      "samples": 472,
+      "word_le": "11720a0b00000000ff688e0700e20f04"
+    },
+    {
+      "opcode": "HFMA2",
+      "pc": 288,
+      "samples": 64,
+      "word_le": "317418ff00000000ff01000000e20f00"
+    },
+    {
+      "opcode": "MOV",
+      "pc": 304,
+      "samples": 115,
+      "word_le": "02782800ffff7fff000f000000e20f00"
+    },
+    {
+      "opcode": "CS2R",
+      "pc": 320,
+      "samples": 52,
+      "word_le": "057814000000000000ff010000e20f00"
+    },
+    {
+      "opcode": "CS2R",
+      "pc": 336,
+      "samples": 50,
+      "word_le": "057816000000000000ff010000e20f00"
+    },
+    {
+      "opcode": "IMAD",
+      "pc": 352,
+      "samples": 70,
+      "word_le": "2478000b08e0ffff0a028e0700e20f00"
+    },
+    {
+      "opcode": "CS2R",
+      "pc": 368,
+      "samples": 66,
+      "word_le": "05781a000000000000ff010000e20f00"
+    },
+    {
+      "opcode": "CS2R",
+      "pc": 384,
+      "samples": 48,
+      "word_le": "05781c000000000000ff010000e20f00"
+    },
+    {
+      "opcode": "UMOV",
+      "pc": 400,
+      "samples": 58,
+      "word_le": "827c0400ff0000000000000800e20f00"
+    },
+    {
+      "opcode": "IMAD.WIDE.U32",
+      "pc": 416,
+      "samples": 939,
+      "word_le": "2578020a1000000002008e0700e21f00"
+    },
+    {
+      "opcode": "IADD",
+      "pc": 432,
+      "samples": 35370,
+      "word_le": "35721e190800000000008e0700e24f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 448,
+      "samples": 82659,
+      "word_le": "16782304327600002300000000c48f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 464,
+      "samples": 209,
+      "word_le": "16782506327600002500000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 480,
+      "samples": 165,
+      "word_le": "16782405327600002400000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 496,
+      "samples": 202,
+      "word_le": "16782607327600002600000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 512,
+      "samples": 68,
+      "word_le": "24781f0400000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 528,
+      "samples": 65,
+      "word_le": "1978200510000000ff06000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 544,
+      "samples": 57,
+      "word_le": "2478210600000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 560,
+      "samples": 56,
+      "word_le": "1978220710000000ff06000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 576,
+      "samples": 63,
+      "word_le": "2478232300000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 592,
+      "samples": 63,
+      "word_le": "1978242410000000ff06000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 608,
+      "samples": 62,
+      "word_le": "2478252500000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 624,
+      "samples": 71,
+      "word_le": "1978262610000000ff06000000ce0f00"
+    },
+    {
+      "opcode": "LEA.HI",
+      "pc": 640,
+      "samples": 8522,
+      "word_le": "117c291304000000ffe88f0f00e20f00"
+    },
+    {
+      "opcode": "BSSY.RECONVERGENT",
+      "pc": 656,
+      "samples": 723,
+      "word_le": "45790000d00400000002800300e20f00"
+    },
+    {
+      "opcode": "MOV",
+      "pc": 672,
+      "samples": 749,
+      "word_le": "027c270004000000000f000800c60f00"
+    },
+    {
+      "opcode": "ISETP.GE.U32.AND",
+      "pc": 688,
+      "samples": 3724,
+      "word_le": "0c720019290000007060f00300e20f08"
+    },
+    {
+      "opcode": "ISETP.GE.U32.AND",
+      "pc": 704,
+      "samples": 757,
+      "word_le": "0c72001e290000007060f20300e20f0c"
+    },
+    {
+      "opcode": "IADD",
+      "pc": 720,
+      "samples": 788,
+      "word_le": "3572101e2900008000008e0700c80f00"
+    },
+    {
+      "opcode": "ISETP.LT.U32.AND",
+      "pc": 736,
+      "samples": 5857,
+      "word_le": "0c780029ee0200007010f20000ce0f00"
+    },
+    {
+      "opcode": "BRA",
+      "pc": 752,
+      "samples": 9564,
+      "word_le": "47898000000000000000800300ec0f00"
+    },
+    {
+      "opcode": "LDC.64",
+      "pc": 768,
+      "samples": 6559,
+      "word_le": "827b08ff00e40000000a000000220e00"
+    },
+    {
+      "opcode": "IADD",
+      "pc": 784,
+      "samples": 5,
+      "word_le": "35720b192900008000008e0700ca0f00"
+    },
+    {
+      "opcode": "IMAD",
+      "pc": 800,
+      "samples": 73,
+      "word_le": "24780f0b0001000000028e0700e40f00"
+    },
+    {
+      "opcode": "LDC.64",
+      "pc": 816,
+      "samples": 29,
+      "word_le": "827b0cff00e60000000a000000640e00"
+    },
+    {
+      "opcode": "IMAD.WIDE.U32",
+      "pc": 832,
+      "samples": 296,
+      "word_le": "2578080f1000000008008e0700cc1f00"
+    },
+    {
+      "opcode": "LDG.E.128",
+      "pc": 848,
+      "samples": 98,
+      "word_le": "8179080808000000001d1e0c00a20e00"
+    },
+    {
+      "opcode": "IMAD.WIDE.U32",
+      "pc": 864,
+      "samples": 14,
+      "word_le": "25780c0f100000000c008e0700cc2f00"
+    },
+    {
+      "opcode": "LDG.E.128",
+      "pc": 880,
+      "samples": 107,
+      "word_le": "81790c0c08000000001d1e0c00e20e00"
+    },
+    {
+      "opcode": "ISETP.NE.U32.AND",
+      "pc": 896,
+      "samples": 13,
+      "word_le": "0c720029ff0000007050f00300e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 912,
+      "samples": 16681,
+      "word_le": "16782a08107600002a00000000e44f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 928,
+      "samples": 25,
+      "word_le": "16782b08327600002b00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 944,
+      "samples": 39,
+      "word_le": "16782c09107600002c00000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 960,
+      "samples": 31,
+      "word_le": "16782d09327600002d00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 976,
+      "samples": 16,
+      "word_le": "16782e0a107600002e00000000c40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 992,
+      "samples": 20,
+      "word_le": "16782f0a327600002f00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1008,
+      "samples": 23,
+      "word_le": "1678300b107600003000000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1024,
+      "samples": 23,
+      "word_le": "1678310b327600003100000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1040,
+      "samples": 1311,
+      "word_le": "1678320c107600003200000000e48f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1056,
+      "samples": 21,
+      "word_le": "1678330c327600003300000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1072,
+      "samples": 39,
+      "word_le": "1678390d107600003900000000c40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1088,
+      "samples": 20,
+      "word_le": "1678380d327600003800000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1104,
+      "samples": 30,
+      "word_le": "1678370e107600003700000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1120,
+      "samples": 13,
+      "word_le": "1678360e327600003600000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1136,
+      "samples": 17,
+      "word_le": "1678350f107600003500000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1152,
+      "samples": 18,
+      "word_le": "1678340f327600003400000000e20f00"
+    },
+    {
+      "opcode": "BRA",
+      "pc": 1168,
+      "samples": 9,
+      "word_le": "4709ac00000000000000800300ec0f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 1184,
+      "samples": 85,
+      "word_le": "1978101003000000ff06000000c80f00"
+    },
+    {
+      "opcode": "LOP3.LUT",
+      "pc": 1200,
+      "samples": 68,
+      "word_le": "12781110f81f0000ffc08e0700ca0f00"
+    },
+    {
+      "opcode": "IMAD.WIDE.U32",
+      "pc": 1216,
+      "samples": 63,
+      "word_le": "257810111000000002008e0700ca0f00"
+    },
+    {
+      "opcode": "STG.E.128",
+      "pc": 1232,
+      "samples": 130,
+      "word_le": "8679001008000000081d100c00e80100"
+    },
+    {
+      "opcode": "STG.E.128",
+      "pc": 1248,
+      "samples": 51,
+      "word_le": "867900100c000040081d100c00e20100"
+    },
+    {
+      "opcode": "BRA",
+      "pc": 1264,
+      "samples": 6,
+      "word_le": "47799400000000000000800300ea0f00"
+    },
+    {
+      "opcode": "IMAD.SHL.U32",
+      "pc": 1280,
+      "samples": 9162,
+      "word_le": "2418111008000000ff008e0700ca0f00"
+    },
+    {
+      "opcode": "LOP3.LUT",
+      "pc": 1296,
+      "samples": 7438,
+      "word_le": "12181111f81f0000ffe28e0700ca0f00"
+    },
+    {
+      "opcode": "IMAD.WIDE.U32",
+      "pc": 1312,
+      "samples": 7014,
+      "word_le": "251810111000000002008e0700ca0f00"
+    },
+    {
+      "opcode": "LDG.E.128",
+      "pc": 1328,
+      "samples": 12596,
+      "word_le": "81190c1008000000001d1e0c00a80e00"
+    },
+    {
+      "opcode": "LDG.E.128",
+      "pc": 1344,
+      "samples": 5100,
+      "word_le": "8119081008000040001d1e0c00e20e00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1360,
+      "samples": 765,
+      "word_le": "16782a04107600002a00000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1376,
+      "samples": 2575,
+      "word_le": "16782b04327600002b00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1392,
+      "samples": 2299,
+      "word_le": "16782c05107600002c00000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1408,
+      "samples": 2230,
+      "word_le": "16782d05327600002d00000000c40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1424,
+      "samples": 3536,
+      "word_le": "16782e06107600002e00000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1440,
+      "samples": 2466,
+      "word_le": "16782f06327600002f00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1456,
+      "samples": 2355,
+      "word_le": "16783007107600003000000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1472,
+      "samples": 2309,
+      "word_le": "16783107327600003100000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1488,
+      "samples": 2432,
+      "word_le": "16783204107600003200000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1504,
+      "samples": 2302,
+      "word_le": "16783304327600003300000000c40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1520,
+      "samples": 3800,
+      "word_le": "16783905107600003900000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1536,
+      "samples": 2303,
+      "word_le": "16783805327600003800000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1552,
+      "samples": 2262,
+      "word_le": "16783706107600003700000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1568,
+      "samples": 2324,
+      "word_le": "16783606327600003600000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1584,
+      "samples": 2801,
+      "word_le": "16783507107600003500000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1600,
+      "samples": 2336,
+      "word_le": "16783407327600003400000000c40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1616,
+      "samples": 1271220,
+      "word_le": "16182a0c107600002a00000000e44f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1632,
+      "samples": 2412,
+      "word_le": "16182b0c327600002b00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1648,
+      "samples": 2428,
+      "word_le": "16182c0d107600002c00000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1664,
+      "samples": 2364,
+      "word_le": "16182d0d327600002d00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1680,
+      "samples": 2228,
+      "word_le": "16182e0e107600002e00000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1696,
+      "samples": 2242,
+      "word_le": "16182f0e327600002f00000000c40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1712,
+      "samples": 2722,
+      "word_le": "1618300f107600003000000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1728,
+      "samples": 2206,
+      "word_le": "1618310f327600003100000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1744,
+      "samples": 60922,
+      "word_le": "16183208107600003200000000e48f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1760,
+      "samples": 2333,
+      "word_le": "16183308327600003300000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1776,
+      "samples": 2380,
+      "word_le": "16183909107600003900000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1792,
+      "samples": 2322,
+      "word_le": "16183809327600003800000000c40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1808,
+      "samples": 2991,
+      "word_le": "1618370a107600003700000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1824,
+      "samples": 2315,
+      "word_le": "1618360a327600003600000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1840,
+      "samples": 2483,
+      "word_le": "1618350b107600003500000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 1856,
+      "samples": 2350,
+      "word_le": "1618340b327600003400000000ce0f00"
+    },
+    {
+      "opcode": "NOP",
+      "pc": 1872,
+      "samples": 9619,
+      "word_le": "18790000000000000000000000e20f00"
+    },
+    {
+      "opcode": "BSYNC.RECONVERGENT",
+      "pc": 1888,
+      "samples": 748,
+      "word_le": "41790000000000000002800300ea0f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 1904,
+      "samples": 20148,
+      "word_le": "1978082b10000000ff06000000e21f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 1920,
+      "samples": 752,
+      "word_le": "24782f2f00000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 1936,
+      "samples": 780,
+      "word_le": "19782a2a10000000ff06000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 1952,
+      "samples": 712,
+      "word_le": "24782e2e00000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 1968,
+      "samples": 768,
+      "word_le": "1978092c10000000ff06000000e20f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 1984,
+      "samples": 758,
+      "word_le": "20720823080000000000400000e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 2000,
+      "samples": 754,
+      "word_le": "19782d2d10000000ff06000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 2016,
+      "samples": 795,
+      "word_le": "2478303000000100ff008e0700e40f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2032,
+      "samples": 2458,
+      "word_le": "20722a1f2a0000000000400000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 2048,
+      "samples": 840,
+      "word_le": "2478313100000100ff008e0700c40f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2064,
+      "samples": 2338,
+      "word_le": "20720920090000000000400000e20f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2080,
+      "samples": 731,
+      "word_le": "20722d242d0000000000400000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2096,
+      "samples": 741,
+      "word_le": "23722f252f0000000800000000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2112,
+      "samples": 772,
+      "word_le": "23722a212e0000002a00000000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2128,
+      "samples": 820,
+      "word_le": "23720922300000000900000000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2144,
+      "samples": 720,
+      "word_le": "23720826310000002d00000000e20f00"
+    },
+    {
+      "opcode": "PLOP3.LUT",
+      "pc": 2160,
+      "samples": 751,
+      "word_le": "1c7808000000000070f0f00300e20f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 2176,
+      "samples": 834,
+      "word_le": "21722a2a2f0000000000000000e20f00"
+    },
+    {
+      "opcode": "UIADD3",
+      "pc": 2192,
+      "samples": 881,
+      "word_le": "9078050420000000ffe0ff0f00e20f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 2208,
+      "samples": 1557,
+      "word_le": "21720909080000000000000000e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 2224,
+      "samples": 823,
+      "word_le": "19780f3210000000ff06000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 2240,
+      "samples": 745,
+      "word_le": "2478333300000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 2256,
+      "samples": 749,
+      "word_le": "1978393910000000ff06000000e20f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 2272,
+      "samples": 742,
+      "word_le": "2172092a090000000000000000e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 2288,
+      "samples": 823,
+      "word_le": "1978373710000000ff06000000c40f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 2304,
+      "samples": 3891,
+      "word_le": "1978353510000000ff06000000e40f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 2320,
+      "samples": 2556,
+      "word_le": "897f0809001f800c00000e0000240e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 2336,
+      "samples": 42389,
+      "word_le": "21720809080000000000000000ca1f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 2352,
+      "samples": 6999,
+      "word_le": "897f0b08001f400c00000e0000240e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 2368,
+      "samples": 42929,
+      "word_le": "21720b080b0000000000000000e21f00"
+    },
+    {
+      "opcode": "HFMA2",
+      "pc": 2384,
+      "samples": 2424,
+      "word_le": "317408ff00000000ff01000000c80f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 2400,
+      "samples": 5445,
+      "word_le": "897f0a0b001f200c00000e0000240e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 2416,
+      "samples": 42170,
+      "word_le": "21720a0b0a0000000000000000c81f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2432,
+      "samples": 5159,
+      "word_le": "20780a0a3baa383e0000400000ca0f00"
+    },
+    {
+      "opcode": "FSEL",
+      "pc": 2448,
+      "samples": 6559,
+      "word_le": "0878110affff7fff0000800000ca0f00"
+    },
+    {
+      "opcode": "FMNMX",
+      "pc": 2464,
+      "samples": 6911,
+      "word_le": "09721111280000000000800700ca0f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 2480,
+      "samples": 7030,
+      "word_le": "21120a0a110000800000000000e20f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 2496,
+      "samples": 780,
+      "word_le": "21720911280000000001000000c80f00"
+    },
+    {
+      "opcode": "FSETP.GEU.AND",
+      "pc": 2512,
+      "samples": 5339,
+      "word_le": "0b18000a0000fcc200e0f40300ca0f00"
+    },
+    {
+      "opcode": "PLOP3.LUT",
+      "pc": 2528,
+      "samples": 7344,
+      "word_le": "1c1808000000000070f0700100e20f00"
+    },
+    {
+      "opcode": "FSETP.GEU.AND",
+      "pc": 2544,
+      "samples": 785,
+      "word_le": "0b7800090000fcc200e0f40300d80f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2560,
+      "samples": 17067,
+      "word_le": "20880a0a0000003f0000400000e20f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2576,
+      "samples": 766,
+      "word_le": "20a809090000003f0000400000c60f00"
+    },
+    {
+      "opcode": "MUFU.EX2",
+      "pc": 2592,
+      "samples": 4008,
+      "word_le": "08130b000a0000000008000000220e00"
+    },
+    {
+      "opcode": "MUFU.EX2",
+      "pc": 2608,
+      "samples": 949,
+      "word_le": "08730d00090000000008000000a40200"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 2624,
+      "samples": 27443,
+      "word_le": "2478093800000100ff008e0700e42f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2640,
+      "samples": 2372,
+      "word_le": "20820b0b0b0000000000400000e21f00"
+    },
+    {
+      "opcode": "ISETP.LT.U32.AND",
+      "pc": 2656,
+      "samples": 771,
+      "word_le": "0c7c001e050000007010f00b00c80f00"
+    },
+    {
+      "opcode": "MOV",
+      "pc": 2672,
+      "samples": 5160,
+      "word_le": "021208000b000000000f000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 2688,
+      "samples": 2508,
+      "word_le": "24780b3600000100ff008e0700e40f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2704,
+      "samples": 2309,
+      "word_le": "20a20d0d0d0000000000400000c84f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2720,
+      "samples": 5324,
+      "word_le": "20721c0d1c0000000000400000e20f04"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2736,
+      "samples": 794,
+      "word_le": "20720a0d1b0000000000400000e20f04"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2752,
+      "samples": 800,
+      "word_le": "20721a0d1a0000000000400000e20f04"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2768,
+      "samples": 806,
+      "word_le": "2072180d180000000000400000e20f04"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2784,
+      "samples": 772,
+      "word_le": "20720c0d170000000000400000e20f04"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2800,
+      "samples": 723,
+      "word_le": "2072160d160000000000400000e20f04"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2816,
+      "samples": 767,
+      "word_le": "20720e0d150000000000400000e20f04"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 2832,
+      "samples": 777,
+      "word_le": "2072140d140000000000400000e20f04"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2848,
+      "samples": 768,
+      "word_le": "23721d0d1d0000000800000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 2864,
+      "samples": 773,
+      "word_le": "24780d3400000100ff008e0700e40f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2880,
+      "samples": 2153,
+      "word_le": "23721c0f080000001c00000000e20f08"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2896,
+      "samples": 787,
+      "word_le": "23721b33080000000a00000000e20f08"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2912,
+      "samples": 767,
+      "word_le": "23721a39080000001a00000000e20f08"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2928,
+      "samples": 751,
+      "word_le": "23721809080000001800000000e20f08"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2944,
+      "samples": 774,
+      "word_le": "23721737080000000c00000000e20f08"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2960,
+      "samples": 816,
+      "word_le": "2372160b080000001600000000e20f08"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2976,
+      "samples": 749,
+      "word_le": "23721535080000000e00000000e20f08"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 2992,
+      "samples": 832,
+      "word_le": "2372140d080000001400000000e20f00"
+    },
+    {
+      "opcode": "BRA",
+      "pc": 3008,
+      "samples": 748,
+      "word_le": "4709c800040000000000800300ec0f00"
+    },
+    {
+      "opcode": "IADD",
+      "pc": 3024,
+      "samples": 8074,
+      "word_le": "357829292000000000008e0700ca0f00"
+    },
+    {
+      "opcode": "ISETP.GE.U32.AND",
+      "pc": 3040,
+      "samples": 7010,
+      "word_le": "0c72001e290000007060f20300ca0f00"
+    },
+    {
+      "opcode": "ISETP.LT.U32.AND",
+      "pc": 3056,
+      "samples": 7136,
+      "word_le": "0c780029ee0200007010f20000da0f00"
+    },
+    {
+      "opcode": "IADD",
+      "pc": 3072,
+      "samples": 17970,
+      "word_le": "3512081e2900008000008e0700e20f00"
+    },
+    {
+      "opcode": "MOV",
+      "pc": 3088,
+      "samples": 772,
+      "word_le": "02122900ff000000000f000000c80f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 3104,
+      "samples": 5776,
+      "word_le": "1918080807000000ff06000000c80f00"
+    },
+    {
+      "opcode": "LOP3.LUT",
+      "pc": 3120,
+      "samples": 5705,
+      "word_le": "1218280880ff0100ffc08e0700ca0f00"
+    },
+    {
+      "opcode": "IADD.64",
+      "pc": 3136,
+      "samples": 7032,
+      "word_le": "351228022800000000028e0700cc0f00"
+    },
+    {
+      "opcode": "LDG.E.128",
+      "pc": 3152,
+      "samples": 8371,
+      "word_le": "81190c2808000000001d1e0c00a80e00"
+    },
+    {
+      "opcode": "LDG.E.128",
+      "pc": 3168,
+      "samples": 5211,
+      "word_le": "8119082808000040001d1e0c00e20e00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3184,
+      "samples": 794,
+      "word_le": "16782f04107600002f00000000e20f04"
+    },
+    {
+      "opcode": "UIADD3",
+      "pc": 3200,
+      "samples": 740,
+      "word_le": "9078040440000000ffe0ff0f00e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3216,
+      "samples": 768,
+      "word_le": "16782e04327600002e00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3232,
+      "samples": 2438,
+      "word_le": "16782d05107600002d00000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3248,
+      "samples": 2497,
+      "word_le": "16782c05327600002c00000000c40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3264,
+      "samples": 3223,
+      "word_le": "16782b06107600002b00000000e40f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3280,
+      "samples": 2478,
+      "word_le": "16782a06327600002a00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3296,
+      "samples": 2574,
+      "word_le": "16781007107600001000000000e40f00"
+    },
+    {
+      "opcode": "PLOP3.LUT",
+      "pc": 3312,
+      "samples": 2326,
+      "word_le": "1c7808000000000070f0f00300e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3328,
+      "samples": 1242969,
+      "word_le": "16182f0c107600002f00000000e44f04"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3344,
+      "samples": 2478,
+      "word_le": "16182e0c327600002e00000000c40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3360,
+      "samples": 2463,
+      "word_le": "16780c07327600000c00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3376,
+      "samples": 2436,
+      "word_le": "16182d0d107600002d00000000e20f04"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 3392,
+      "samples": 760,
+      "word_le": "24782e2e00000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3408,
+      "samples": 814,
+      "word_le": "16182c0d327600002c00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3424,
+      "samples": 2286,
+      "word_le": "16182b0e107600002b00000000e20f04"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 3440,
+      "samples": 761,
+      "word_le": "20722e232e0000000000400000e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3456,
+      "samples": 753,
+      "word_le": "16182a0e327600002a00000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 3472,
+      "samples": 756,
+      "word_le": "24780e2f00000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3488,
+      "samples": 753,
+      "word_le": "1618100f107600001000000000e20f04"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 3504,
+      "samples": 745,
+      "word_le": "24780d2c00000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3520,
+      "samples": 759,
+      "word_le": "16180c0f327600000c00000000e20f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 3536,
+      "samples": 723,
+      "word_le": "20720e1f0e0000000000400000e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 3552,
+      "samples": 794,
+      "word_le": "19782d2d10000000ff06000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 3568,
+      "samples": 810,
+      "word_le": "2478101000000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 3584,
+      "samples": 762,
+      "word_le": "19782b2b10000000ff06000000e20f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 3600,
+      "samples": 795,
+      "word_le": "20720f240d0000000000400000e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 3616,
+      "samples": 785,
+      "word_le": "19782a2a10000000ff06000000e20f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 3632,
+      "samples": 765,
+      "word_le": "20722d202d0000000000400000e20f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 3648,
+      "samples": 779,
+      "word_le": "19780c0c10000000ff06000000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 3664,
+      "samples": 758,
+      "word_le": "23720e212b0000000e00000000c40f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 3680,
+      "samples": 2146,
+      "word_le": "23720d252a0000002e00000000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 3696,
+      "samples": 810,
+      "word_le": "23721022100000002d00000000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 3712,
+      "samples": 859,
+      "word_le": "23720f260c0000000f00000000e20f00"
+    },
+    {
+      "opcode": "MOV",
+      "pc": 3728,
+      "samples": 752,
+      "word_le": "02722a00ff000000000f000000e20f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 3744,
+      "samples": 752,
+      "word_le": "21720d0e0d0000000000000000e40f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 3760,
+      "samples": 3673,
+      "word_le": "217210100f0000000000000000c80f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 3776,
+      "samples": 6223,
+      "word_le": "21720d0d100000000000000000e20f10"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3792,
+      "samples": 757,
+      "word_le": "16781004327600001000000000c80f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 3808,
+      "samples": 5682,
+      "word_le": "897f0c0d001f800c00000e0000220e00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 3824,
+      "samples": 40791,
+      "word_le": "16181008327600001000000000e28f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 3840,
+      "samples": 31331,
+      "word_le": "21720c0d0c0000000000000000ca1f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 3856,
+      "samples": 6628,
+      "word_le": "897f0f0c001f400c00000e0000240e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 3872,
+      "samples": 42176,
+      "word_le": "21720f0c0f0000000000000000ca1f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 3888,
+      "samples": 6651,
+      "word_le": "897f0e0f001f200c00000e0000240e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 3904,
+      "samples": 42188,
+      "word_le": "21720e0f0e0000000000000000c81f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 3920,
+      "samples": 5315,
+      "word_le": "2078290e3baa383e0000400000ca0f00"
+    },
+    {
+      "opcode": "FSEL",
+      "pc": 3936,
+      "samples": 6922,
+      "word_le": "08782829ffff7fff0000800000ca0f00"
+    },
+    {
+      "opcode": "FMNMX",
+      "pc": 3952,
+      "samples": 6865,
+      "word_le": "09722811280000000000800700ca0f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 3968,
+      "samples": 6609,
+      "word_le": "21120e28290000000001000000e20f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 3984,
+      "samples": 784,
+      "word_le": "21720d11280000800000000000e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4000,
+      "samples": 709,
+      "word_le": "16781104107600001100000000c60f00"
+    },
+    {
+      "opcode": "FSETP.GEU.AND",
+      "pc": 4016,
+      "samples": 3860,
+      "word_le": "0b18000e0000fcc200e0f40300e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4032,
+      "samples": 884,
+      "word_le": "16181108107600001100000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4048,
+      "samples": 2356,
+      "word_le": "16780807327600000800000000e40f00"
+    },
+    {
+      "opcode": "PLOP3.LUT",
+      "pc": 4064,
+      "samples": 2315,
+      "word_le": "1c1808000000000070f0700100e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 4080,
+      "samples": 804,
+      "word_le": "2478111100000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "FSETP.GEU.AND",
+      "pc": 4096,
+      "samples": 728,
+      "word_le": "0b78000d0000fcc200e0f40300e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4112,
+      "samples": 2387,
+      "word_le": "1618080b327600000800000000d40f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4128,
+      "samples": 14020,
+      "word_le": "20880e0e0000003f0000400000e40f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4144,
+      "samples": 2485,
+      "word_le": "20a80d0d0000003f0000400000e40f00"
+    },
+    {
+      "opcode": "MUFU.EX2",
+      "pc": 4160,
+      "samples": 2606,
+      "word_le": "08130c000e0000000008000000640000"
+    },
+    {
+      "opcode": "MUFU.EX2",
+      "pc": 4176,
+      "samples": 2402,
+      "word_le": "08730f000d0000000008000000e20400"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4192,
+      "samples": 14018,
+      "word_le": "16780e05327600000e00000000c81f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4208,
+      "samples": 6037,
+      "word_le": "16180e09327600000e00000000e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4224,
+      "samples": 5172,
+      "word_le": "16780d06107600000d00000000e24f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4240,
+      "samples": 760,
+      "word_le": "20820c0c0c0000000000400000e22f00"
+    },
+    {
+      "opcode": "ISETP.LT.U32.AND",
+      "pc": 4256,
+      "samples": 775,
+      "word_le": "0c7c001e040000007010f00b00e40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4272,
+      "samples": 2766,
+      "word_le": "16180d0a107600000d00000000e40f00"
+    },
+    {
+      "opcode": "MOV",
+      "pc": 4288,
+      "samples": 2405,
+      "word_le": "02122a000c000000000f000000e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4304,
+      "samples": 782,
+      "word_le": "16780c06327600000c00000000e20f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4320,
+      "samples": 790,
+      "word_le": "20a20f0f0f0000000000400000e28f00"
+    },
+    {
+      "opcode": "ISETP.LT.U32.AND",
+      "pc": 4336,
+      "samples": 824,
+      "word_le": "0c780027ae0200007010f40300c40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4352,
+      "samples": 2666,
+      "word_le": "16180c0a327600000c00000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 4368,
+      "samples": 769,
+      "word_le": "24780d0d00000100ff008e0700e40f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4384,
+      "samples": 2433,
+      "word_le": "20721c1c0f0000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4400,
+      "samples": 806,
+      "word_le": "20722c1b0f0000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4416,
+      "samples": 797,
+      "word_le": "20721a1a0f0000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4432,
+      "samples": 800,
+      "word_le": "207218180f0000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4448,
+      "samples": 776,
+      "word_le": "20722e170f0000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4464,
+      "samples": 725,
+      "word_le": "207216160f0000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4480,
+      "samples": 777,
+      "word_le": "207230150f0000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 4496,
+      "samples": 788,
+      "word_le": "207214140f0000000000400000e20f08"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 4512,
+      "samples": 789,
+      "word_le": "23721d1d0f0000002a00000000e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4528,
+      "samples": 782,
+      "word_le": "16780f05107600000f00000000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 4544,
+      "samples": 785,
+      "word_le": "23721c112a0000001c00000000e20f08"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 4560,
+      "samples": 805,
+      "word_le": "1978110810000000ff06000000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 4576,
+      "samples": 815,
+      "word_le": "2372170d2a0000002e00000000e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4592,
+      "samples": 758,
+      "word_le": "16180f09107600000f00000000c40f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4608,
+      "samples": 2581,
+      "word_le": "16780907107600000900000000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 4624,
+      "samples": 788,
+      "word_le": "237214112a0000001400000000e20f08"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 4640,
+      "samples": 766,
+      "word_le": "19781b1010000000ff06000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 4656,
+      "samples": 1449,
+      "word_le": "24780f0f00000100ff008e0700e20f00"
+    },
+    {
+      "opcode": "PRMT",
+      "pc": 4672,
+      "samples": 759,
+      "word_le": "1618090b107600000900000000e40f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 4688,
+      "samples": 2623,
+      "word_le": "19780b0e10000000ff06000000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 4704,
+      "samples": 732,
+      "word_le": "23721a0f2a0000001a00000000e20f08"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 4720,
+      "samples": 787,
+      "word_le": "19780f0c10000000ff06000000e20f00"
+    },
+    {
+      "opcode": "IMAD.U32",
+      "pc": 4736,
+      "samples": 1551,
+      "word_le": "2478090900000100ff008e0700e40f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 4752,
+      "samples": 2201,
+      "word_le": "23721b1b2a0000002c00000000e20f08"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 4768,
+      "samples": 797,
+      "word_le": "2372180b2a0000001800000000e20f00"
+    },
+    {
+      "opcode": "MOV",
+      "pc": 4784,
+      "samples": 794,
+      "word_le": "0272110028000000000f000000e20f00"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 4800,
+      "samples": 794,
+      "word_le": "2372160f2a0000001600000000e20f08"
+    },
+    {
+      "opcode": "FFMA",
+      "pc": 4816,
+      "samples": 784,
+      "word_le": "237215092a0000003000000000e20f00"
+    },
+    {
+      "opcode": "BRA",
+      "pc": 4832,
+      "samples": 779,
+      "word_le": "4789e400ecffffffffff030100ec0f00"
+    },
+    {
+      "opcode": "S2UR",
+      "pc": 4848,
+      "samples": 7967,
+      "word_le": "c3790600000000000088000000220e00"
+    },
+    {
+      "opcode": "LOP3.LUT",
+      "pc": 4864,
+      "samples": 57,
+      "word_le": "1278031307000000ffc08e0700e20f00"
+    },
+    {
+      "opcode": "UMOV",
+      "pc": 4880,
+      "samples": 73,
+      "word_le": "82780500000400000000000000e20f00"
+    },
+    {
+      "opcode": "SHF.R.U32.HI",
+      "pc": 4896,
+      "samples": 65,
+      "word_le": "197800ff030000001316010000c60f00"
+    },
+    {
+      "opcode": "ISETP.NE.U32.AND",
+      "pc": 4912,
+      "samples": 309,
+      "word_le": "0c720003ff0000007050f00300e40f04"
+    },
+    {
+      "opcode": "IMAD",
+      "pc": 4928,
+      "samples": 202,
+      "word_le": "247802030401000000028e0700e20f00"
+    },
+    {
+      "opcode": "ULEA",
+      "pc": 4944,
+      "samples": 3541,
+      "word_le": "9172050605000000ffc08e0f00d41f00"
+    },
+    {
+      "opcode": "LEA",
+      "pc": 4960,
+      "samples": 1181,
+      "word_le": "118c000005000000ff108e0f00e40f00"
+    },
+    {
+      "opcode": "LEA",
+      "pc": 4976,
+      "samples": 202,
+      "word_le": "117c030205000000ff108e0f00e40f00"
+    },
+    {
+      "opcode": "SHF.L.U32",
+      "pc": 4992,
+      "samples": 206,
+      "word_le": "1978021302000000ff06000000e20f00"
+    },
+    {
+      "opcode": "STS",
+      "pc": 5008,
+      "samples": 65,
+      "word_le": "88830000118020000008000000e60f00"
+    },
+    {
+      "opcode": "LOP3.LUT",
+      "pc": 5024,
+      "samples": 307,
+      "word_le": "127802027c000000ffc08e0700e20f00"
+    },
+    {
+      "opcode": "STS",
+      "pc": 5040,
+      "samples": 62,
+      "word_le": "888300001d0021000008000000e80f00"
+    },
+    {
+      "opcode": "STS",
+      "pc": 5056,
+      "samples": 434,
+      "word_le": "887300031c0000000008000000e80f00"
+    },
+    {
+      "opcode": "STS",
+      "pc": 5072,
+      "samples": 485,
+      "word_le": "887300031b8000000008000000e80f00"
+    },
+    {
+      "opcode": "STS",
+      "pc": 5088,
+      "samples": 452,
+      "word_le": "887300031a0001000008000000e80f00"
+    },
+    {
+      "opcode": "STS",
+      "pc": 5104,
+      "samples": 457,
+      "word_le": "88730003188001000008000000e80f00"
+    },
+    {
+      "opcode": "STS",
+      "pc": 5120,
+      "samples": 412,
+      "word_le": "88730003170002000008000000e80f00"
+    },
+    {
+      "opcode": "STS",
+      "pc": 5136,
+      "samples": 510,
+      "word_le": "88730003168002000008000000e80f00"
+    },
+    {
+      "opcode": "STS",
+      "pc": 5152,
+      "samples": 405,
+      "word_le": "88730003150003000008000000e80f00"
+    },
+    {
+      "opcode": "STS",
+      "pc": 5168,
+      "samples": 435,
+      "word_le": "88730003148003000008000000e20f00"
+    },
+    {
+      "opcode": "BAR.SYNC.DEFER_BLOCKING",
+      "pc": 5184,
+      "samples": 73,
+      "word_le": "1d7b0000000000000000010000ec0f00"
+    },
+    {
+      "opcode": "LDS",
+      "pc": 5200,
+      "samples": 85700,
+      "word_le": "84790002058020000008000800280e00"
+    },
+    {
+      "opcode": "LDS",
+      "pc": 5216,
+      "samples": 398,
+      "word_le": "84790902050021000008000800e80f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5232,
+      "samples": 3752,
+      "word_le": "897f0500001f000e00000e0000241e00"
+    },
+    {
+      "opcode": "FMNMX",
+      "pc": 5248,
+      "samples": 3923,
+      "word_le": "09720500050000000000800700ca1f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5264,
+      "samples": 521,
+      "word_le": "897f0405001f000d00000e0000240e00"
+    },
+    {
+      "opcode": "FMNMX",
+      "pc": 5280,
+      "samples": 3536,
+      "word_le": "09720405040000000000800700ca1f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5296,
+      "samples": 598,
+      "word_le": "897f0704001f800c00000e0000240e00"
+    },
+    {
+      "opcode": "FMNMX",
+      "pc": 5312,
+      "samples": 3278,
+      "word_le": "09720704070000000000800700ca1f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5328,
+      "samples": 563,
+      "word_le": "897f0607001f400c00000e0000240e00"
+    },
+    {
+      "opcode": "FMNMX",
+      "pc": 5344,
+      "samples": 3587,
+      "word_le": "09720607060000000000800700ca1f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5360,
+      "samples": 580,
+      "word_le": "897f0306001f200c00000e0000240e00"
+    },
+    {
+      "opcode": "FMNMX",
+      "pc": 5376,
+      "samples": 3542,
+      "word_le": "09720306030000000000800700ca1f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 5392,
+      "samples": 516,
+      "word_le": "21720800030000800000000000e20f00"
+    },
+    {
+      "opcode": "SHF.R.U32.HI",
+      "pc": 5408,
+      "samples": 69,
+      "word_le": "197803ff050000001316010000e20f00"
+    },
+    {
+      "opcode": "IADD",
+      "pc": 5424,
+      "samples": 67,
+      "word_le": "357c00020500000000008e0f00c60f00"
+    },
+    {
+      "opcode": "FSETP.GEU.AND",
+      "pc": 5440,
+      "samples": 270,
+      "word_le": "0b7800080000fcc200e0f00300e40f00"
+    },
+    {
+      "opcode": "IMAD",
+      "pc": 5456,
+      "samples": 195,
+      "word_le": "247800031004000000028e0700ca0f00"
+    },
+    {
+      "opcode": "LDS",
+      "pc": 5472,
+      "samples": 477,
+      "word_le": "84790500000000000008000000280e00"
+    },
+    {
+      "opcode": "LDS",
+      "pc": 5488,
+      "samples": 420,
+      "word_le": "84790700008000000008000000640e00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 5504,
+      "samples": 254,
+      "word_le": "208808080000003f0000400000e40f00"
+    },
+    {
+      "opcode": "LDS",
+      "pc": 5520,
+      "samples": 485,
+      "word_le": "84790b00000001000008000000a40e00"
+    },
+    {
+      "opcode": "MUFU.EX2",
+      "pc": 5536,
+      "samples": 157,
+      "word_le": "08730400080000000008000000e40e00"
+    },
+    {
+      "opcode": "LDS",
+      "pc": 5552,
+      "samples": 1104,
+      "word_le": "84790d00008001000008000000280f00"
+    },
+    {
+      "opcode": "LDS",
+      "pc": 5568,
+      "samples": 1285,
+      "word_le": "84790f00000002000008000000680f00"
+    },
+    {
+      "opcode": "LDS",
+      "pc": 5584,
+      "samples": 1408,
+      "word_le": "84791100008002000008000000e80f00"
+    },
+    {
+      "opcode": "LDS",
+      "pc": 5600,
+      "samples": 1440,
+      "word_le": "84791500000003000008000000e20f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 5616,
+      "samples": 66,
+      "word_le": "20820404040000000000400000c68f00"
+    },
+    {
+      "opcode": "LDS",
+      "pc": 5632,
+      "samples": 1622,
+      "word_le": "84791700008003000008000000e20f00"
+    },
+    {
+      "opcode": "LOP3.LUT",
+      "pc": 5648,
+      "samples": 75,
+      "word_le": "1278ff131f000000ffc0800700e20f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 5664,
+      "samples": 67,
+      "word_le": "20720904090000000000400000ca0f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5680,
+      "samples": 2414,
+      "word_le": "897f0209001f000e00000e0000e20e00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 5696,
+      "samples": 66,
+      "word_le": "20720504050000000000400000e21f04"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 5712,
+      "samples": 56,
+      "word_le": "20720704070000000000400000c82f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5728,
+      "samples": 1615,
+      "word_le": "897f0005001f000e00000e0000220e00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 5744,
+      "samples": 60,
+      "word_le": "20720b040b0000000000400000e24f04"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 5760,
+      "samples": 69,
+      "word_le": "20720d040d0000000000400000c80f01"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5776,
+      "samples": 1100,
+      "word_le": "897f060b001f000e00000e0000620e00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 5792,
+      "samples": 62,
+      "word_le": "20720f040f0000000000400000c60f02"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5808,
+      "samples": 1598,
+      "word_le": "897f080d001f000e00000e0000a20e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 5824,
+      "samples": 1755,
+      "word_le": "21720209020000000000000000e28f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 5840,
+      "samples": 74,
+      "word_le": "20721104110000000000400000e40f04"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5856,
+      "samples": 830,
+      "word_le": "897f0a0f001f000e00000e0000e20e00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 5872,
+      "samples": 63,
+      "word_le": "20721504150000000000400000c60f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5888,
+      "samples": 1330,
+      "word_le": "897f1902001f000d00000e0000220f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 5904,
+      "samples": 66,
+      "word_le": "20721704170000000000400000e20f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 5920,
+      "samples": 109,
+      "word_le": "21720005000000000000000000e41f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5936,
+      "samples": 1887,
+      "word_le": "897f0407001f000e00000e0000280e00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5952,
+      "samples": 1450,
+      "word_le": "897f0c11001f000e00000e0000620f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 5968,
+      "samples": 57,
+      "word_le": "2172060b060000000000000000c62f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 5984,
+      "samples": 1678,
+      "word_le": "897f0e15001f000e00000e0000620e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6000,
+      "samples": 52,
+      "word_le": "2172080d080000000000000000c64f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6016,
+      "samples": 1752,
+      "word_le": "897f1017001f000e00000e0000a20e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6032,
+      "samples": 69,
+      "word_le": "21720a0f0a0000000000000000c68f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6048,
+      "samples": 1929,
+      "word_le": "897f0500001f000d00000e0000e20e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6064,
+      "samples": 70,
+      "word_le": "21721902190000000000000000c60f01"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6080,
+      "samples": 1804,
+      "word_le": "897f0906001f000d00000e0000220f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6096,
+      "samples": 68,
+      "word_le": "21720407040000000000000000c61f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6112,
+      "samples": 1701,
+      "word_le": "897f0219001f800c00000e0000220e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6128,
+      "samples": 63,
+      "word_le": "21720c110c0000000000000000c60f02"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6144,
+      "samples": 1627,
+      "word_le": "897f0704001f000d00000e0000620f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6160,
+      "samples": 60,
+      "word_le": "21720e150e0000000000000000c62f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6176,
+      "samples": 1672,
+      "word_le": "897f0b08001f000d00000e0000620e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6192,
+      "samples": 61,
+      "word_le": "21721017100000000000000000c64f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6208,
+      "samples": 1758,
+      "word_le": "897f0d0a001f000d00000e0000a80e00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6224,
+      "samples": 1449,
+      "word_le": "897f0f0c001f000d00000e0000a20e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6240,
+      "samples": 57,
+      "word_le": "21720500050000000000000000c68f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6256,
+      "samples": 1854,
+      "word_le": "897f110e001f000d00000e0000e20e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6272,
+      "samples": 68,
+      "word_le": "21720906090000000000000000c60f01"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6288,
+      "samples": 1912,
+      "word_le": "897f1510001f000d00000e0000220f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6304,
+      "samples": 67,
+      "word_le": "21720219020000000000000000e21f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6320,
+      "samples": 63,
+      "word_le": "21720704070000000000000000e40f02"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6336,
+      "samples": 2093,
+      "word_le": "897f0005001f800c00000e0000220e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6352,
+      "samples": 65,
+      "word_le": "21720b080b0000000000000000c62f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6368,
+      "samples": 1694,
+      "word_le": "897f1702001f400c00000e0000620e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6384,
+      "samples": 71,
+      "word_le": "21720d0a0d0000000000000000c64f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6400,
+      "samples": 1648,
+      "word_le": "897f0407001f800c00000e0000a20e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6416,
+      "samples": 71,
+      "word_le": "21720f0c0f0000000000000000c60f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6432,
+      "samples": 1602,
+      "word_le": "897f0609001f800c00000e0000620f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6448,
+      "samples": 58,
+      "word_le": "2172110e110000000000000000c68f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6464,
+      "samples": 1974,
+      "word_le": "897f080b001f800c00000e0000e20e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6480,
+      "samples": 60,
+      "word_le": "21721510150000000000000000c60f01"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6496,
+      "samples": 1468,
+      "word_le": "897f0a0d001f800c00000e0000280f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6512,
+      "samples": 1487,
+      "word_le": "897f0c0f001f800c00000e0000220f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6528,
+      "samples": 63,
+      "word_le": "21720005000000000000000000c61f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6544,
+      "samples": 1444,
+      "word_le": "897f0e11001f800c00000e0000220e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6560,
+      "samples": 61,
+      "word_le": "21721702170000000000000000c62f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6576,
+      "samples": 1679,
+      "word_le": "897f1015001f800c00000e0000620e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6592,
+      "samples": 62,
+      "word_le": "21720407040000000000000000e24f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6608,
+      "samples": 62,
+      "word_le": "21720609060000000000000000e40f02"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6624,
+      "samples": 2225,
+      "word_le": "897f0217001f200c00000e0000a20e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6640,
+      "samples": 56,
+      "word_le": "2172080b080000000000000000c68f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6656,
+      "samples": 1744,
+      "word_le": "897f0500001f400c00000e0000e20e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6672,
+      "samples": 76,
+      "word_le": "21720a0d0a0000000000000000c60f01"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6688,
+      "samples": 1757,
+      "word_le": "897f0704001f400c00000e0000220f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6704,
+      "samples": 66,
+      "word_le": "21720c0f0c0000000000000000c60f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6720,
+      "samples": 1803,
+      "word_le": "897f0906001f400c00000e0000620f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6736,
+      "samples": 57,
+      "word_le": "21720e110e0000000000000000c61f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6752,
+      "samples": 1754,
+      "word_le": "897f0b08001f400c00000e0000220e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6768,
+      "samples": 77,
+      "word_le": "21721015100000000000000000c62f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6784,
+      "samples": 1672,
+      "word_le": "897f0d0a001f400c00000e0000680e00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6800,
+      "samples": 1714,
+      "word_le": "897f0f0c001f400c00000e0000620e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6816,
+      "samples": 71,
+      "word_le": "21721317020000000000000000c64f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6832,
+      "samples": 1672,
+      "word_le": "897f110e001f400c00000e0000a20e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6848,
+      "samples": 69,
+      "word_le": "21720200050000000000000000c68f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6864,
+      "samples": 1790,
+      "word_le": "897f1510001f400c00000e0000e20e00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6880,
+      "samples": 68,
+      "word_le": "21720704070000000000000000e20f01"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6896,
+      "samples": 51,
+      "word_le": "21720906090000000000000000e40f02"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6912,
+      "samples": 1852,
+      "word_le": "897f1702001f200c00000e0000220900"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6928,
+      "samples": 70,
+      "word_le": "21720b080b0000000000000000c61f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6944,
+      "samples": 1490,
+      "word_le": "897f0007001f200c00000e0000220000"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6960,
+      "samples": 156,
+      "word_le": "21720d0a0d0000000000000000c62f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 6976,
+      "samples": 1325,
+      "word_le": "897f0609001f200c00000e0000620200"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 6992,
+      "samples": 69,
+      "word_le": "21720f0c0f0000000000000000c60f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 7008,
+      "samples": 1293,
+      "word_le": "897f080b001f200c00000e0000220900"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 7024,
+      "samples": 133,
+      "word_le": "2172110e110000000000000000c64f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 7040,
+      "samples": 1157,
+      "word_le": "897f0a0d001f200c00000e0000a20400"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 7056,
+      "samples": 483,
+      "word_le": "21721510150000000000000000c68f00"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 7072,
+      "samples": 1135,
+      "word_le": "897f0c0f001f200c00000e0000280600"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 7088,
+      "samples": 1032,
+      "word_le": "897f0e11001f200c00000e0000680600"
+    },
+    {
+      "opcode": "SHFL.BFLY",
+      "pc": 7104,
+      "samples": 980,
+      "word_le": "897f1015001f200c00000e0000220700"
+    },
+    {
+      "opcode": "EXIT",
+      "pc": 7120,
+      "samples": 61,
+      "word_le": "4d090000000000000000800300ea0f00"
+    },
+    {
+      "opcode": "FSETP.GEU.AND",
+      "pc": 7136,
+      "samples": 1807,
+      "word_le": "0b7800130000800000e2f00300e20f00"
+    },
+    {
+      "opcode": "LDC.64",
+      "pc": 7152,
+      "samples": 61,
+      "word_le": "827b04ff00e00000000a000000620f00"
+    },
+    {
+      "opcode": "HFMA2",
+      "pc": 7168,
+      "samples": 66,
+      "word_le": "317414ff0000804bff01000000e40f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 7184,
+      "samples": 3936,
+      "word_le": "21721702170000000000000000e20f01"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 7200,
+      "samples": 79,
+      "word_le": "21720007000000000000000000e21f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 7216,
+      "samples": 68,
+      "word_le": "21720a0d0a0000000000000000e24f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 7232,
+      "samples": 57,
+      "word_le": "21720c0f0c0000000000000000e20f00"
+    },
+    {
+      "opcode": "FSEL",
+      "pc": 7248,
+      "samples": 74,
+      "word_le": "087802140000803f0000000400e20f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 7264,
+      "samples": 64,
+      "word_le": "21720609060000000000000000e22f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 7280,
+      "samples": 58,
+      "word_le": "2172080b080000000000000000e20f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 7296,
+      "samples": 78,
+      "word_le": "21720e110e0000000000000000e20f00"
+    },
+    {
+      "opcode": "FADD",
+      "pc": 7312,
+      "samples": 81,
+      "word_le": "21721015100000000000000000e20f00"
+    },
+    {
+      "opcode": "IADD",
+      "pc": 7328,
+      "samples": 67,
+      "word_le": "35720d120300000000008e0700e20f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 7344,
+      "samples": 65,
+      "word_le": "208813130000804b0000400000cc0f00"
+    },
+    {
+      "opcode": "MUFU.RCP",
+      "pc": 7360,
+      "samples": 662,
+      "word_le": "08731300130000000010000000220e00"
+    },
+    {
+      "opcode": "IMAD.WIDE.U32",
+      "pc": 7376,
+      "samples": 56,
+      "word_le": "2578040d1000000004008e0700c80f02"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 7392,
+      "samples": 2140,
+      "word_le": "20720713020000000000400000c81f00"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 7408,
+      "samples": 499,
+      "word_le": "20720a0a070000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 7424,
+      "samples": 86,
+      "word_le": "2072090c070000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 7440,
+      "samples": 57,
+      "word_le": "20721717070000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 7456,
+      "samples": 94,
+      "word_le": "20720606070000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 7472,
+      "samples": 75,
+      "word_le": "20720e0e070000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 7488,
+      "samples": 71,
+      "word_le": "20720b10070000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 7504,
+      "samples": 93,
+      "word_le": "20720308070000000000400000e20f08"
+    },
+    {
+      "opcode": "FMUL",
+      "pc": 7520,
+      "samples": 189,
+      "word_le": "20720000070000000000400000e20f00"
+    },
+    {
+      "opcode": "F2FP.BF16.F32.PACK_AB",
+      "pc": 7536,
+      "samples": 80,
+      "word_le": "3e720a090a000000ff10000000e40f00"
+    },
+    {
+      "opcode": "F2FP.BF16.F32.PACK_AB",
+      "pc": 7552,
+      "samples": 336,
+      "word_le": "3e720b0b0e000000ff10000000c40f00"
+    },
+    {
+      "opcode": "F2FP.BF16.F32.PACK_AB",
+      "pc": 7568,
+      "samples": 257,
+      "word_le": "3e72090306000000ff10000000e40f00"
+    },
+    {
+      "opcode": "F2FP.BF16.F32.PACK_AB",
+      "pc": 7584,
+      "samples": 282,
+      "word_le": "3e72080017000000ff10000000ca0f00"
+    },
+    {
+      "opcode": "STG.E.128",
+      "pc": 7600,
+      "samples": 697,
+      "word_le": "8679000408000000081d100c00e20f00"
+    },
+    {
+      "opcode": "EXIT",
+      "pc": 7616,
+      "samples": 85,
+      "word_le": "4d790000000000000000800300ea0f00"
+    },
+    {
+      "opcode": "BRA",
+      "pc": 7632,
+      "samples": 8929,
+      "word_le": "4779fc00fcffffffffff830300c00f00"
+    }
+  ],
+  "scope": "CUPTI MODULE_LOADED exact bytes + hardware sampled PCs during replay. Not an exhaustive instruction trace or a performance measurement.",
+  "status": "PASS",
+  "symbol": "audio_sass_cuda2"
+}

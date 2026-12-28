@@ -1,0 +1,1285 @@
+{
+  "blocks": 12,
+  "clock": "CUDA events on owner stream",
+  "failures": {},
+  "fixture_sha256": "033005ced6eb3d742f6dab457659d4552b209ee4f54c24372baefe0ac34863b6",
+  "identity": {
+    "capability": [
+      12,
+      0
+    ],
+    "code_sha256": "ddcb70c5cdca828746f363f903079a15f4ec3cf5c9fd97a64c42a695fedbc66d",
+    "cuda": "13.2",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "620.70.10",
+    "external_sha256": {
+      "flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so": "2e626fc7e74ca02d09a406f6a335dc376049eae713b02d67398559a14e1191a9",
+      "flash_attn_interface.py": "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9",
+      "page.py": "a1463519e48276b9ec7babecd45a88160fb3c764b274797f3c5fdf961470a6d9",
+      "prefill.py": "a85b55b9020eab158b0d29b0500e65738ab3484bb884150980217a496ccd20e1"
+    },
+    "packages": {
+      "flash-attn": "2.8.4+kv64.sm120.g928cdea0",
+      "flashinfer-python": "0.7.8",
+      "numpy": "2.2.6",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.3",
+    "role": "development",
+    "torch": "2.15.0+cu132"
+  },
+  "layers": 32,
+  "order": [
+    [
+      "sass:paired:graph",
+      "cuda:unroll2:graph",
+      "flash_attn:auto:graph",
+      "sdpa:bias:graph",
+      "flashinfer:page16:graph"
+    ],
+    [
+      "cuda:unroll2:graph",
+      "sdpa:bias:graph",
+      "sass:paired:graph",
+      "flashinfer:page16:graph",
+      "flash_attn:auto:graph"
+    ],
+    [
+      "sdpa:bias:graph",
+      "flashinfer:page16:graph",
+      "cuda:unroll2:graph",
+      "flash_attn:auto:graph",
+      "sass:paired:graph"
+    ],
+    [
+      "flashinfer:page16:graph",
+      "flash_attn:auto:graph",
+      "sdpa:bias:graph",
+      "sass:paired:graph",
+      "cuda:unroll2:graph"
+    ],
+    [
+      "sass:paired:graph",
+      "flash_attn:auto:graph",
+      "cuda:unroll2:graph",
+      "flashinfer:page16:graph",
+      "sdpa:bias:graph"
+    ],
+    [
+      "flashinfer:page16:graph",
+      "sdpa:bias:graph",
+      "flash_attn:auto:graph",
+      "cuda:unroll2:graph",
+      "sass:paired:graph"
+    ],
+    [
+      "flash_attn:auto:graph",
+      "sass:paired:graph",
+      "flashinfer:page16:graph",
+      "cuda:unroll2:graph",
+      "sdpa:bias:graph"
+    ],
+    [
+      "cuda:unroll2:graph",
+      "sass:paired:graph",
+      "sdpa:bias:graph",
+      "flash_attn:auto:graph",
+      "flashinfer:page16:graph"
+    ],
+    [
+      "sdpa:bias:graph",
+      "cuda:unroll2:graph",
+      "flashinfer:page16:graph",
+      "sass:paired:graph",
+      "flash_attn:auto:graph"
+    ],
+    [
+      "flash_attn:auto:graph",
+      "flashinfer:page16:graph",
+      "sass:paired:graph",
+      "sdpa:bias:graph",
+      "cuda:unroll2:graph"
+    ],
+    [
+      "flashinfer:page16:graph",
+      "sdpa:bias:graph",
+      "flash_attn:auto:graph",
+      "cuda:unroll2:graph",
+      "sass:paired:graph"
+    ],
+    [
+      "flash_attn:auto:graph",
+      "flashinfer:page16:graph",
+      "sass:paired:graph",
+      "sdpa:bias:graph",
+      "cuda:unroll2:graph"
+    ]
+  ],
+  "origin": "Voxtral fused, debug PCM, cyclic, 480 ms",
+  "parent_sha256": "761dab22e56fd7032bf7fa0fd9afca9e0e96bef5e3f1a60fac3304d7068b9aea",
+  "phase": "confirmation",
+  "preparation_ms": 17222.108523,
+  "requested": [
+    "cuda:unroll2:graph",
+    "flash_attn:auto:graph",
+    "flashinfer:page16:graph",
+    "sass:paired:graph",
+    "sdpa:bias:graph"
+  ],
+  "schema": 1,
+  "seed": 20261227,
+  "setup": {
+    "cuda:unroll2:graph": {
+      "backend": "cuda",
+      "bytes_after": {
+        "allocated": 1067450880,
+        "device_used": 10560602112,
+        "peak_allocated": 9935752192,
+        "peak_reserved": 9967763456,
+        "reserved": 9674162176
+      },
+      "bytes_before": {
+        "allocated": 796917760,
+        "device_used": 10780803072,
+        "peak_allocated": 9935752192,
+        "peak_reserved": 9965666304,
+        "reserved": 9965666304
+      },
+      "capacity": 1024,
+      "capture_ms": 5.96413,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 49,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 0.00011646199381113685,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 48,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 4.596834762080038e-05,
+              "rms": 6.217195732460823e-06
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 21,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 3.140960735230199e-05,
+              "rms": 5.439393135020509e-06
+            },
+            "tick": 148
+          },
+          {
+            "bit_mismatches": 35,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0009765625,
+              "relative_l2": 4.650820605183677e-05,
+              "rms": 1.0794859917950816e-05
+            },
+            "tick": 149
+          },
+          {
+            "bit_mismatches": 25,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 4.207443878481316e-05,
+              "rms": 5.394796517066425e-06
+            },
+            "tick": 150
+          },
+          {
+            "bit_mismatches": 30,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0001220703125,
+              "relative_l2": 2.1191633696837657e-05,
+              "rms": 1.5078915112098912e-06
+            },
+            "tick": 151
+          },
+          {
+            "bit_mismatches": 23,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.000244140625,
+              "relative_l2": 2.0880727895649215e-05,
+              "rms": 2.6973982585332124e-06
+            },
+            "tick": 153
+          },
+          {
+            "bit_mismatches": 29,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0009765625,
+              "relative_l2": 8.717978669328735e-05,
+              "rms": 1.1121657735202461e-05
+            },
+            "tick": 154
+          },
+          {
+            "bit_mismatches": 29,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00390625,
+              "relative_l2": 0.00017427170933657278,
+              "rms": 4.31583721365314e-05
+            },
+            "tick": 155
+          },
+          {
+            "bit_mismatches": 31,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0009765625,
+              "relative_l2": 6.205667956524448e-05,
+              "rms": 1.0789922271214891e-05
+            },
+            "tick": 217
+          },
+          {
+            "bit_mismatches": 38,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.000244140625,
+              "relative_l2": 0.000129710056855186,
+              "rms": 2.6973982585332124e-06
+            },
+            "tick": 218
+          },
+          {
+            "bit_mismatches": 26,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 7.48545617532225e-05,
+              "rms": 5.395454991230508e-06
+            },
+            "tick": 219
+          },
+          {
+            "bit_mismatches": 31,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.000244140625,
+              "relative_l2": 5.5260419584163186e-05,
+              "rms": 2.6987356704921694e-06
+            },
+            "tick": 345
+          },
+          {
+            "bit_mismatches": 22,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 2.510405695158466e-05,
+              "rms": 5.397429958975408e-06
+            },
+            "tick": 346
+          },
+          {
+            "bit_mismatches": 24,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0001220703125,
+              "relative_l2": 1.02264879460067e-05,
+              "rms": 1.3486991292666062e-06
+            },
+            "tick": 347
+          },
+          {
+            "bit_mismatches": 24,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.000244140625,
+              "relative_l2": 5.095844992708785e-05,
+              "rms": 2.698714979487704e-06
+            },
+            "tick": 473
+          },
+          {
+            "bit_mismatches": 19,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 2.8364855810690294e-05,
+              "rms": 5.394796517066425e-06
+            },
+            "tick": 474
+          },
+          {
+            "bit_mismatches": 29,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.000244140625,
+              "relative_l2": 6.022470873942862e-05,
+              "rms": 2.6973982585332124e-06
+            },
+            "tick": 475
+          },
+          {
+            "bit_mismatches": 22,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 7.066747639816706e-05,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 480
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": {
+        "binary_version": 120,
+        "block_limit": 256,
+        "image_sha256": "86ca35612314175aed650b5635bd5483377cc832e775c3002806e5fed77cf6a8",
+        "registers": 60,
+        "shared_bytes": 8576,
+        "source_sha256": "aeb859be61cb5a09b10dfe7c52c90590804591a97d1e6be443928ec117598468",
+        "symbol": "audio_sass_cuda2",
+        "text_sha256": "f6f44e955170c454b62d099901a0e07b8a4c22b13aa41f422a8dfab768319afb",
+        "words": 488
+      },
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 18.60335,
+      "setup_replays": 1,
+      "variant": "unroll2"
+    },
+    "flash_attn:auto:graph": {
+      "backend": "flash_attn",
+      "bytes_after": {
+        "allocated": 1337984512,
+        "device_used": 10562699264,
+        "peak_allocated": 9935752192,
+        "peak_reserved": 9967763456,
+        "reserved": 9676259328
+      },
+      "bytes_before": {
+        "allocated": 1067450880,
+        "device_used": 10562699264,
+        "peak_allocated": 9935752192,
+        "peak_reserved": 9967763456,
+        "reserved": 9676259328
+      },
+      "capacity": 1024,
+      "capture_ms": 2.12013,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 72009,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.002056557532166454,
+              "rms": 0.0004924721433781087
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 72073,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020894656618312977,
+              "rms": 0.00045109642087481916
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 46958,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.00244184061129064,
+              "rms": 0.000541088986210525
+            },
+            "tick": 148
+          },
+          {
+            "bit_mismatches": 46726,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0021035506355192328,
+              "rms": 0.0004371002141851932
+            },
+            "tick": 149
+          },
+          {
+            "bit_mismatches": 45998,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.002025999050183316,
+              "rms": 0.0004893757868558168
+            },
+            "tick": 150
+          },
+          {
+            "bit_mismatches": 46088,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0017132993937801376,
+              "rms": 0.0005053826607763767
+            },
+            "tick": 151
+          },
+          {
+            "bit_mismatches": 46128,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019968725675931637,
+              "rms": 0.0004485164536163211
+            },
+            "tick": 153
+          },
+          {
+            "bit_mismatches": 45552,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019025590759249062,
+              "rms": 0.0005353136220946908
+            },
+            "tick": 154
+          },
+          {
+            "bit_mismatches": 44899,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0018999962155048203,
+              "rms": 0.00034546764800325036
+            },
+            "tick": 155
+          },
+          {
+            "bit_mismatches": 44846,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0016067953811194874,
+              "rms": 0.00038359584868885577
+            },
+            "tick": 217
+          },
+          {
+            "bit_mismatches": 44357,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.001575120702859973,
+              "rms": 0.0003586084640119225
+            },
+            "tick": 218
+          },
+          {
+            "bit_mismatches": 43931,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0018125476855251346,
+              "rms": 0.0003425277827773243
+            },
+            "tick": 219
+          },
+          {
+            "bit_mismatches": 46335,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.001631141005753663,
+              "rms": 0.0003743322449736297
+            },
+            "tick": 345
+          },
+          {
+            "bit_mismatches": 46087,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.001652975768937318,
+              "rms": 0.00042861176189035177
+            },
+            "tick": 346
+          },
+          {
+            "bit_mismatches": 45852,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0016049646098478215,
+              "rms": 0.00040683645056560636
+            },
+            "tick": 347
+          },
+          {
+            "bit_mismatches": 43104,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.001688955012161982,
+              "rms": 0.0002859797968994826
+            },
+            "tick": 473
+          },
+          {
+            "bit_mismatches": 43438,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.001586817537609981,
+              "rms": 0.00034960752236656845
+            },
+            "tick": 474
+          },
+          {
+            "bit_mismatches": 45193,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0018454224237131921,
+              "rms": 0.0005369241698645055
+            },
+            "tick": 475
+          },
+          {
+            "bit_mismatches": 46830,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0018168895216988386,
+              "rms": 0.00044525304110720754
+            },
+            "tick": 480
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 80.05966,
+      "setup_replays": 1,
+      "variant": "auto"
+    },
+    "flashinfer:page16:graph": {
+      "backend": "flashinfer",
+      "bytes_after": {
+        "allocated": 1685205504,
+        "device_used": 10566893568,
+        "peak_allocated": 9935752192,
+        "peak_reserved": 9967763456,
+        "reserved": 9680453632
+      },
+      "bytes_before": {
+        "allocated": 1337984512,
+        "device_used": 10564796416,
+        "peak_allocated": 9935752192,
+        "peak_reserved": 9967763456,
+        "reserved": 9678356480
+      },
+      "capacity": 768,
+      "capture_ms": 2.22215,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 106291,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0030421895718143964,
+              "rms": 0.0007516578771173954
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 105506,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.00315231904760453,
+              "rms": 0.0007400481263175607
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 82692,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.002839032202998145,
+              "rms": 0.0006291029858402908
+            },
+            "tick": 148
+          },
+          {
+            "bit_mismatches": 82582,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.00277868498674528,
+              "rms": 0.0005977171822451055
+            },
+            "tick": 149
+          },
+          {
+            "bit_mismatches": 82078,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0027741163853886148,
+              "rms": 0.0005492737982422113
+            },
+            "tick": 150
+          },
+          {
+            "bit_mismatches": 82139,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0028870422479455285,
+              "rms": 0.0005113129736855626
+            },
+            "tick": 151
+          },
+          {
+            "bit_mismatches": 82164,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0030546536429335996,
+              "rms": 0.0005496056983247399
+            },
+            "tick": 153
+          },
+          {
+            "bit_mismatches": 82639,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.002845153919468537,
+              "rms": 0.000623414118308574
+            },
+            "tick": 154
+          },
+          {
+            "bit_mismatches": 82282,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0029081356274026316,
+              "rms": 0.0008482010453008115
+            },
+            "tick": 155
+          },
+          {
+            "bit_mismatches": 77145,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0031316673570693132,
+              "rms": 0.00044960720697417855
+            },
+            "tick": 217
+          },
+          {
+            "bit_mismatches": 77690,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0027774955490193556,
+              "rms": 0.0006768725579604506
+            },
+            "tick": 218
+          },
+          {
+            "bit_mismatches": 77490,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0028390861667698156,
+              "rms": 0.0007926938124001026
+            },
+            "tick": 219
+          },
+          {
+            "bit_mismatches": 82219,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0032312746536450835,
+              "rms": 0.00042706620297394693
+            },
+            "tick": 345
+          },
+          {
+            "bit_mismatches": 82563,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0028393524203527863,
+              "rms": 0.0005545658641494811
+            },
+            "tick": 346
+          },
+          {
+            "bit_mismatches": 83724,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0029358955958238954,
+              "rms": 0.0009241831721737981
+            },
+            "tick": 347
+          },
+          {
+            "bit_mismatches": 77974,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0027281742068847393,
+              "rms": 0.0004581694374792278
+            },
+            "tick": 473
+          },
+          {
+            "bit_mismatches": 79111,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.00282092227810294,
+              "rms": 0.0006112749688327312
+            },
+            "tick": 474
+          },
+          {
+            "bit_mismatches": 80866,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0028502550180966395,
+              "rms": 0.00065285136224702
+            },
+            "tick": 475
+          },
+          {
+            "bit_mismatches": 83098,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0030962124468461977,
+              "rms": 0.0008793292217887938
+            },
+            "tick": 480
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": null,
+      "one_time_plans": 1,
+      "recurring_host_plans": 0,
+      "ring_bytes": 201326592,
+      "setup_ms": 5221.744427,
+      "setup_replays": 1,
+      "variant": "page16"
+    },
+    "sass:paired:graph": {
+      "backend": "sass",
+      "bytes_after": {
+        "allocated": 1955738624,
+        "device_used": 10568990720,
+        "peak_allocated": 9935752192,
+        "peak_reserved": 9967763456,
+        "reserved": 9682550784
+      },
+      "bytes_before": {
+        "allocated": 1685205504,
+        "device_used": 10568990720,
+        "peak_allocated": 9935752192,
+        "peak_reserved": 9967763456,
+        "reserved": 9682550784
+      },
+      "capacity": 1024,
+      "capture_ms": 2.4295,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 49,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 0.00011646199381113685,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 48,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 4.596834762080038e-05,
+              "rms": 6.217195732460823e-06
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 21,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 3.140960735230199e-05,
+              "rms": 5.439393135020509e-06
+            },
+            "tick": 148
+          },
+          {
+            "bit_mismatches": 35,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0009765625,
+              "relative_l2": 4.650820605183677e-05,
+              "rms": 1.0794859917950816e-05
+            },
+            "tick": 149
+          },
+          {
+            "bit_mismatches": 25,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 4.207443878481316e-05,
+              "rms": 5.394796517066425e-06
+            },
+            "tick": 150
+          },
+          {
+            "bit_mismatches": 30,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0001220703125,
+              "relative_l2": 2.1191633696837657e-05,
+              "rms": 1.5078915112098912e-06
+            },
+            "tick": 151
+          },
+          {
+            "bit_mismatches": 23,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.000244140625,
+              "relative_l2": 2.0880727895649215e-05,
+              "rms": 2.6973982585332124e-06
+            },
+            "tick": 153
+          },
+          {
+            "bit_mismatches": 29,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0009765625,
+              "relative_l2": 8.717978669328735e-05,
+              "rms": 1.1121657735202461e-05
+            },
+            "tick": 154
+          },
+          {
+            "bit_mismatches": 29,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00390625,
+              "relative_l2": 0.00017427170933657278,
+              "rms": 4.31583721365314e-05
+            },
+            "tick": 155
+          },
+          {
+            "bit_mismatches": 31,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0009765625,
+              "relative_l2": 6.205667956524448e-05,
+              "rms": 1.0789922271214891e-05
+            },
+            "tick": 217
+          },
+          {
+            "bit_mismatches": 38,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.000244140625,
+              "relative_l2": 0.000129710056855186,
+              "rms": 2.6973982585332124e-06
+            },
+            "tick": 218
+          },
+          {
+            "bit_mismatches": 26,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 7.48545617532225e-05,
+              "rms": 5.395454991230508e-06
+            },
+            "tick": 219
+          },
+          {
+            "bit_mismatches": 31,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.000244140625,
+              "relative_l2": 5.5260419584163186e-05,
+              "rms": 2.6987356704921694e-06
+            },
+            "tick": 345
+          },
+          {
+            "bit_mismatches": 22,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 2.510405695158466e-05,
+              "rms": 5.397429958975408e-06
+            },
+            "tick": 346
+          },
+          {
+            "bit_mismatches": 24,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0001220703125,
+              "relative_l2": 1.02264879460067e-05,
+              "rms": 1.3486991292666062e-06
+            },
+            "tick": 347
+          },
+          {
+            "bit_mismatches": 24,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.000244140625,
+              "relative_l2": 5.095844992708785e-05,
+              "rms": 2.698714979487704e-06
+            },
+            "tick": 473
+          },
+          {
+            "bit_mismatches": 19,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 2.8364855810690294e-05,
+              "rms": 5.394796517066425e-06
+            },
+            "tick": 474
+          },
+          {
+            "bit_mismatches": 29,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.000244140625,
+              "relative_l2": 6.022470873942862e-05,
+              "rms": 2.6973982585332124e-06
+            },
+            "tick": 475
+          },
+          {
+            "bit_mismatches": 22,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 7.066747639816706e-05,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 480
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": {
+        "binary_version": 120,
+        "block_limit": 512,
+        "image_sha256": "5ccc12d74e3c2f18f8ed5afff049792ef712f53c23eac30934dcc6b963d27190",
+        "registers": 104,
+        "shared_bytes": 8576,
+        "source_sha256": "7d78e40a3cd5c8b100795096bcf24cc49b3b1e5d96476d334f88fdbf02362477",
+        "symbol": "audio_sass_sm120",
+        "text_sha256": "68d8c76687d63b17d6a24737255845d04c4a06488a94150cfe63d2f2bad7e9ba",
+        "words": 378
+      },
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 14.2916,
+      "setup_replays": 1,
+      "variant": "paired"
+    },
+    "sdpa:bias:graph": {
+      "backend": "sdpa",
+      "bytes_after": {
+        "allocated": 2159169024,
+        "device_used": 10571087872,
+        "peak_allocated": 9935752192,
+        "peak_reserved": 9967763456,
+        "reserved": 9684647936
+      },
+      "bytes_before": {
+        "allocated": 1955738624,
+        "device_used": 10571087872,
+        "peak_allocated": 9935752192,
+        "peak_reserved": 9967763456,
+        "reserved": 9684647936
+      },
+      "capacity": 768,
+      "capture_ms": 2.88864,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 71161,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.00202369664658368,
+              "rms": 0.0004967148415744305
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 71291,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020897576455108746,
+              "rms": 0.0004449778643902391
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 46928,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0024403557773554777,
+              "rms": 0.0005407599965110421
+            },
+            "tick": 148
+          },
+          {
+            "bit_mismatches": 46689,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.002103221837646808,
+              "rms": 0.00043785679736174643
+            },
+            "tick": 149
+          },
+          {
+            "bit_mismatches": 45857,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0020283512230917355,
+              "rms": 0.0004880664055235684
+            },
+            "tick": 150
+          },
+          {
+            "bit_mismatches": 45898,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0017110087507555306,
+              "rms": 0.0005095623200759292
+            },
+            "tick": 151
+          },
+          {
+            "bit_mismatches": 45743,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019557144054900702,
+              "rms": 0.00044495920883491635
+            },
+            "tick": 153
+          },
+          {
+            "bit_mismatches": 45684,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0018985617361385889,
+              "rms": 0.0005341889336705208
+            },
+            "tick": 154
+          },
+          {
+            "bit_mismatches": 45270,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019385037937056748,
+              "rms": 0.0003456714912317693
+            },
+            "tick": 155
+          },
+          {
+            "bit_mismatches": 44532,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.001570365635428632,
+              "rms": 0.0003777936799451709
+            },
+            "tick": 217
+          },
+          {
+            "bit_mismatches": 44601,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0017249228807449206,
+              "rms": 0.0003936273860745132
+            },
+            "tick": 218
+          },
+          {
+            "bit_mismatches": 44563,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0018378896887357443,
+              "rms": 0.0004198193200863898
+            },
+            "tick": 219
+          },
+          {
+            "bit_mismatches": 46039,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0016616379012773853,
+              "rms": 0.0003747083537746221
+            },
+            "tick": 345
+          },
+          {
+            "bit_mismatches": 46050,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0016860918329283199,
+              "rms": 0.00043771439231932163
+            },
+            "tick": 346
+          },
+          {
+            "bit_mismatches": 45982,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0016210496605415766,
+              "rms": 0.00045014964416623116
+            },
+            "tick": 347
+          },
+          {
+            "bit_mismatches": 43252,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0016898597248150413,
+              "rms": 0.00028634315822273493
+            },
+            "tick": 473
+          },
+          {
+            "bit_mismatches": 43734,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0016119290009054153,
+              "rms": 0.0003551401023287326
+            },
+            "tick": 474
+          },
+          {
+            "bit_mismatches": 45596,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0018494608158686702,
+              "rms": 0.0005380990915000439
+            },
+            "tick": 475
+          },
+          {
+            "bit_mismatches": 47072,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.001814794413828507,
+              "rms": 0.00044391126721166074
+            },
+            "tick": 480
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 201326592,
+      "setup_ms": 12.58611,
+      "setup_replays": 1,
+      "variant": "bias"
+    }
+  },
+  "source": "vox-debug",
+  "ticks": 480
+}

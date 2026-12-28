@@ -1,0 +1,25 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "packages": {
+    "torch": "2.15.0+cu132",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0",
+    "packaging": "26.4",
+    "ninja": "1.13.2",
+    "psutil": "7.2.2",
+    "einops": "0.8.2"
+  },
+  "torch_abi": true,
+  "settings": {
+    "FLASH_ATTENTION_FORCE_BUILD": "TRUE",
+    "FLASH_ATTENTION_SKIP_CUDA_BUILD": "FALSE",
+    "FLASH_ATTENTION_FORCE_CXX11_ABI": "FALSE",
+    "FLASH_ATTENTION_TRITON_AMD_ENABLE": "FALSE",
+    "FLASH_ATTN_CUDA_ARCHS": "120",
+    "FLASH_ATTENTION_DISABLE_DROPOUT": "TRUE",
+    "FLASH_ATTN_LOCAL_VERSION": "kv64.sm120.g928cdea0",
+    "MAX_JOBS": "3",
+    "NVCC_THREADS": "2",
+    "BUILD_TARGET": "cuda"
+  }
+}

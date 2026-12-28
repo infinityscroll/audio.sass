@@ -1,94 +1,72 @@
 # audio.sass
 
-Streaming attention for the **Voxtral Mini 4B Realtime 2602 audio encoder**. A PyTorch cache accepts four new query, key and value rows per layer. A reusable CUDA Graph can run all 32 attention updates with one submission. The specialized kernels fuse KV append and sliding-window attention **within a layer**. A graph replay is not a single GPU kernel, and this package is not a speech recognizer.
+**One reusable CUDA Graph for Voxtral Realtime's streaming encoder.** The chronological `compact` path matched the reference at every one of **480 real model continuations** through fill and two cache wraps. It reused the same graph after reset and committed six text updates before a 3.1-second recording ended.
 
-## Try it without a checkpoint
+The implementation that passed uses PyTorch SDPA with the keys in chronological order. **It is not the handwritten SASS kernel.** The five faster-path candidates produced the same short transcript, but none preserved every encoder value. Use `compact` to reproduce the one-graph experiment and the other implementations to investigate latency. No claim about GeForce RTX 5090, population WER or a production speedup.
 
-Use Python 3.11+ with a working PyTorch and NumPy installation. From this checkout:
+[GPU results](docs/pro6000.md) · [Raw records](results/pro6000/) · [Operator API](docs/operator.md) · [Quickstart](QUICKSTART.md) · [Linux setup](docs/linux.md)
+
+## Install and try it
+
+Use Python 3.11+ with PyTorch and NumPy already installed for your platform. From this checkout:
 
 ```bash
 python -m pip install --no-deps .
-OMP_NUM_THREADS=1 audio-sass-demo
+OMP_NUM_THREADS=1 audio-sass-demo                    # CPU; no checkpoint
+# Linux NVIDIA, BF16 capable:
+audio-sass-check --backend compact --ticks 480
 ```
 
-On Linux with a BF16 NVIDIA device, the graph path below needs neither a compiler nor an external attention library. It checks an advancing cursor, both KV planes, independent caches, wraparound, reset and numerical error versus a chronological FP32 reference.
-
-```bash
-audio-sass-check --backend sdpa --ticks 480
-```
+The [tested source wheel](https://github.com/infinityscroll/audio.sass/releases/tag/v1.0.0.dev6) is a development build. It ships no GPU binaries, external libraries, weights or audio. No compilation on import. A requested backend never silently becomes another one.
 
 ```python
 import torch
 from audio_sass import CapturedAttention
 
 with torch.inference_mode():
-    session = CapturedAttention(backend="sdpa")  # capture once per session
-    for _ in range(3):
-        # Substitute real per-layer Q/K/V after absolute-position RoPE.
-        x = torch.randn(32, 3, 4, 32, 64, device="cuda", dtype=torch.bfloat16)
-        y = session.step(x)                  # owned [32, 4, 32, 64]
-    session.reset()                          # reuse the graph, discard the history
-    session.input_buffer.copy_(x)
-    borrowed = session.replay()              # output views expire on the next replay
+    graph = CapturedAttention(backend="compact", layers=32)
+    # Independent, already projected Q/K/V with absolute RoPE on Q and K.
+    x = torch.randn(32, 3, 4, 32, 64, device="cuda", dtype=torch.bfloat16)
+    y = graph.step(x)   # [32, 4, 32, 64]; owned, survives the next replay
+    graph.reset()       # reset the cursor and erase history, no recapture
 ```
 
-The stacked interface is for independent, already-projected operands, such as an operation benchmark. **In a real encoder, the next layer's Q/K/V depend on the preceding layer.** Use `AttentionCache.tick()` around that layer loop or the opt-in adapter below. The cache owns the cursor and advances it exactly once per complete tick.
+This standalone interface benchmarks layer-distinct projected inputs. In an encoder, each layer needs the output of the previous one. The [actual adapter](src/audio_sass/compact.py) wraps the projections, attention, residual, MLP and adapter in the graph. First prefill and the text decoder stay separate.
 
-## Build the specialized operators
+## See words during speech
 
-Keep one cache per session, on its owning CUDA stream. Native builds are explicit, never performed during import. Run each build in a new output directory. Use a trusted local build; never load a cubin supplied by an untrusted source.
+Use [the pinned Linux stack](docs/linux.md) and a local checkout of [voxtral-megakernel](https://github.com/infinityscroll/voxtral-megakernel). This helper exports the exact tested revision into a new scratch directory. It leaves both source trees intact. The compact path needs **neither Cubit nor FlashAttention**.
 
 ```bash
-export AUDIO_SASS_BUILD="$(mktemp -d)"
-python -m audio_sass.build cuda --out "$AUDIO_SASS_BUILD"
-audio-sass-check --backend cuda
-audio-sass-check --backend cuda --variant unroll2
-# Handwritten SM120 only: build the pinned Cubit checkout first (docs/linux.md).
-python -m audio_sass.build sass --out "$AUDIO_SASS_BUILD" --cubit "$CUBIT_ROOT"
-audio-sass-check --backend sass
+export VOX_GIT=/absolute/path/to/voxtral-megakernel
+bash scripts/compact-voxtral.sh --prepare-only   # offline, verifies 49 pinned source hashes
+
+# On an authorized RTX PRO 6000 Blackwell Server Edition with verified public inputs:
+export VOX_BASE_PYTHON=/absolute/path/to/python3.12
+export VOX_DATA=/absolute/path/to/vox-cache      # model/ and the two debug FLACs in audio/
+VOX_ROLE=development bash scripts/compact-voxtral.sh --run
 ```
 
-Only the handwritten path needs Cubit and a CUDA 13+ driver. CUDA C++ builds for the installed device. Neither a successful assembly nor numerical operator tolerances establish model-level parity. No implicit backend changes.
+The script runs the [state comparison](tools/compact_device.py) before the [paced demo](tools/compact_speech.py). It can install dependencies, but never rents a GPU or fetches a model or recording. The individual device programs were exercised on the PRO. The combined wrapper has a separate offline preparation check.
 
-## Use the layer interface
+## What did handwritten SASS buy?
 
-```python
-from audio_sass import AttentionCache
+One RTX PRO 6000 Blackwell Server Edition, 28 Dec 2026 UTC. **Median µs for KV update + attention across all 32 layers**, four new rows per layer, BF16, 480 ms model delay, on projected operands from the real encoder. Lower is better. Twelve paired blocks per setting, 149 fill and 331 full-window ticks per block. These are not times to transcribe a file or deliver a word.
 
-with torch.inference_mode():
-    cache = AttentionCache(device="cpu")  # eager chronological reference
-    x = torch.randn(32, 3, 4, 32, 64).bfloat16()
-    with cache.tick() as attend:
-        for i, (q, k, v) in enumerate(x):
-            z = attend(i, q, k, v)       # [4,32,64], immediately available to o_proj
-    assert cache.positions.tolist() == [[4, 5, 6, 7]]
-```
+| Frozen graph configuration | Fill | Full window |
+|---|---:|---:|
+| FlashAttention 2, auto splits | 347.296 | **422.752** |
+| FlashInfer, 16-row pages | 481.152 | 481.056 |
+| Handwritten SM120 | **266.336** | 486.432 |
+| CUDA C++, unroll 2 | 275.776 | 489.600 |
+| Physical-ring PyTorch SDPA | 1,915.104 | 1,919.936 |
 
-`reset(prefix)` accepts one pair of BF16 `[1,32,n,64]` tensors per layer, 1–749 initial rows. At saturation each of the four queries sees exactly 750 rows across 753 chronological positions. `torch.ops.audio_sass.attend` is the lower-level operator. [Cache ownership, shapes and numerical limits](docs/operator.md).
+SASS was 0.65% faster than CUDA C++ but 15.06% slower than FlashAttention at saturation. A [separate scheduling experiment](docs/native-recipes.md) narrowed the deficit to 4.66%. It did not win the full-window comparison. `compact` is a separate correctness diagnostic, **not timed in this table**. It gathers KV and is not a no-copy solution.
 
-## Reproduce measurements
+Recheck the results on CPU with PyTorch and NumPy. No external model, compiler or network is needed:
 
 ```bash
-# Synthetic graph pilot, not a speed claim. Change the list only to name installed arms.
-out=$(mktemp -d)/trial
-audio-sass-bench --device cuda --backends sdpa cuda sass --ticks 480 --blocks 4 --out "$out"
-audio-sass-bench --audit --out "$out"
+PYTHONPATH=src:. python -B tools/verify_gpu.py
 ```
 
-[Results and failures](RESULTS.md) · [Five-backend protocol](docs/protocol.md) · [Linux recipes](docs/linux.md) · [Assembler checks](docs/assembly.md) · [Fixed-width diagnostic](docs/compact.md).
-
-The **default eager reference** stays chronological. Physical SDPA changes BF16 bits on a reproducible CPU case; a fixed 753-column gather is offered separately as `CompactCache` or `CapturedAttention(backend="compact")`, not assumed exact for all shapes. Fast paths are opt-in. An RTX PRO 6000 result is never a GeForce RTX 5090 result. Operator time excludes feature extraction, the rest of the model and text delivery.
-
-## Optional Voxtral adapter and tests
-
-The [small adapter patch](integration/voxtral.patch) targets the recorded [Voxtral revision](https://github.com/infinityscroll/voxtral-megakernel/tree/d6dbb708a17232048d2476b2d3917b0732c4cb13). It does not modify the text decoder. Use a separate scratch extraction, not the active checkout. The last command below reads Git objects and runs the local reference checks without modifying that checkout.
-
-```bash
-bash scripts/cpu.sh
-PYTHON=python3 bash scripts/clean-install.sh "$(mktemp -d)/install"
-git clone https://github.com/infinityscroll/voxtral-megakernel.git ../voxtral-megakernel
-# Extra dependency for the optional tiny random HF encoder: transformers 5.27.1
-bash scripts/cpu.sh ../voxtral-megakernel
-```
-
-No weights or recordings are included. The optional `flash-attn` and `flashinfer` controls require the exact frontends in [the runbook](docs/linux.md). A failed or missing arm is not silently replaced. For public development only, not a release qualification for a different GPU or corpus.
+For the [direct kernel build](QUICKSTART.md#build-the-specialized-operators), [five-way experiments](docs/protocol.md), [NVIDIA instruction evidence](docs/assembly.md), [strict failures and historical results](RESULTS.md), use the named routes. The optional kernels are research code; keep the chronological eager fallback for unsupported environments.

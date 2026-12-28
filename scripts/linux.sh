@@ -39,7 +39,7 @@ case ${1:-} in
     native)
         for op in cuda cuda2 sass; do
             dest=$run/native/$op
-            python -B -m audio_sass.sanitize --op "$op" --out "$dest/sanitizers"
+            python -B "$project/tools/run_sanitizer.py" --op "$op" --out "$dest/sanitizers"
             # Fresh process, no nested Nsight or Compute Sanitizer subscriber.
             python -B -m audio_sass.machine --op "$op" --out "$dest/machine"
         done

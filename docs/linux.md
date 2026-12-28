@@ -1,6 +1,6 @@
-# Linux/NVIDIA runbook · unexecuted here
+# Linux/NVIDIA runbook
 
-These commands are **not** a record of a GPU run. Use only an already-authorized idle host, a new evidence root and a fresh source extraction. They do not provision hardware. No personal recordings, historical validation/holdout data, LibriSpeech test-clean, reserved VoxPopuli speakers or reserved AMI soak are inputs to this project. Never point these commands at the active Voxtral checkout. Do not publish the local output directories.
+[What actually ran on the PRO](pro6000.md) includes a restricted FlashAttention build, one frozen timing comparison and separate diagnostics. This is the broader protocol, **not** a claim that every step passed. Use only an already-authorized idle host, a new evidence root and a fresh source extraction. They do not provision hardware. No personal recordings, historical validation/holdout data, LibriSpeech test-clean, reserved VoxPopuli speakers or reserved AMI soak are inputs to this project. Never point these commands at the active Voxtral checkout. Do not publish the local output directories.
 
 See [the CPU-only assembler preflight](assembly.md) for two actual assemblies and their limits. Do not reuse those images here.
 
@@ -54,7 +54,13 @@ git -C "$CUBIT_ROOT" checkout --detach 7fa5791cd3cb21692bc11bd4760c665c2ec3e371
 
 The pure PyTorch fallback needs none of the optional toolchains. On an authorized BF16 Linux CUDA host it can be checked separately with `audio-sass-demo --device cuda --backend exact`. For the portable fused C++ code alone, build into a **separate fresh directory** and invoke `python -m audio_sass.build cuda --out "$AUDIO_SASS_BUILD"` then `audio-sass-demo --device cuda --backend cuda`. It targets the installed device, SM80+, rather than promising a cross-architecture cubin.
 
-Version strings alone are not sufficient. Before dispatch the package now verifies four pinned Flash frontend source digests and their import origins. The C++/CUDA build provenance and runtime evidence are separate. The native preflight tests CUDA 13 driver support before loading a Cubit SASS image. Use the exact pinned NVIDIA stack and a new dev4 evidence directory. Do not ignore any recording warnings.
+Version strings alone are not sufficient. Before dispatch the package now verifies four pinned Flash frontend source digests and their import origins. The C++/CUDA build provenance and runtime evidence are separate. The native preflight tests CUDA 13 driver support before loading a Cubit SASS image. Use the exact pinned NVIDIA stack and a new dev6 evidence directory. Do not ignore any recording warnings.
+
+### Tested restricted FlashAttention control
+
+Instead of the full FlashAttention checkout/build above, [the measured control](../scripts/flash-kv.sh) builds the pinned specialization used in this comparison. Use `PY="$V/.venv/bin/python" WORK="$WORK" bash scripts/flash-kv.sh` from the project root. This recipe requires `curl` or the two verified source archives beside the script, plus `nm`, `tar` and the build prerequisites above. The effective dispatch is **paged KV append only**. Other FlashAttention APIs are deliberately unavailable. The changed host dispatch prunes unsupported shapes; the two BF16/64 forward device compilation units and Python interfaces are upstream. Use a dedicated venv, not an installation that other models share.
+
+The [native diagnostics](native-recipes.md) use unfiltered initcheck to include the PyTorch input-producing operations. The original filtered check reported uninitialized input and was stopped. Both outcomes are retained. Use the project driver instead of the dev6 wheel’s internal convenience launcher for initcheck.
 
 ## 2. Profile, test and compare
 
@@ -84,7 +90,7 @@ bash scripts/linux.sh gate
 Individual commands for focused diagnosis (use new directories, not evidence slots already occupied):
 
 ```bash
-"$V/scripts/dist-python.sh" -m audio_sass.sanitize --op sass --out "$R/sass-sanitizer-diagnostic"
+"$V/scripts/dist-python.sh" "$SASS_PROJECT/tools/run_sanitizer.py" --op sass --out "$R/sass-sanitizer-diagnostic"
 "$V/scripts/dist-python.sh" -m audio_sass.machine --op sass --out "$R/sass-pc-diagnostic"
 "$V/scripts/dist-python.sh" -m audio_sass.vox_check --audio audio-sass:cuda:unroll1 --out "$R/cuda-bit-check"
 "$V/scripts/dist-python.sh" -m bench.live_replay --audio audio-sass:sdpa:bias --decoder full \

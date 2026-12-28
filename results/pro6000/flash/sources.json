@@ -1,0 +1,39 @@
+{
+  "flash_attention": "928cdea0aaa96ea99a366109cc64d4207a69b84d",
+  "cutlass_gitlink": "7127592069c2fe01b041e174ba4345ef9b279671",
+  "frontend": {
+    "flash_attn/__init__.py": "b26af89142495543726c13defd4913c43476accd46eb13f99375c96c9eb5e28c",
+    "flash_attn/flash_attn_interface.py": "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9"
+  },
+  "units": [
+    "csrc/flash_attn/flash_api.cpp",
+    "csrc/flash_attn/src/flash_fwd_split_hdim64_bf16_sm80.cu",
+    "csrc/flash_attn/src/flash_fwd_split_align_hdim64_bf16_sm80.cu"
+  ],
+  "restricted_to": "SM120 BF16 contiguous B1 Q4 H32 D64 paged KV append 4x256 causal (749,0) scale .125 splits 0/1/4",
+  "files": {
+    "csrc/flash_attn/flash_api.cpp": "4a7474b23a17ed148575227478ef0c1007671e58e554b040f8e1fc3413381ea5",
+    "csrc/flash_attn/src/flash_fwd_split_hdim64_bf16_sm80.cu": "2a86f0efc23a37c9d1a07ea838cd6b57a4d1664333350acc05463df3edfb5a95",
+    "csrc/flash_attn/src/flash_fwd_split_align_hdim64_bf16_sm80.cu": "7f851c72c4a9002975fc1b4fd584f96eae331b789e2b424e6228722c93482556",
+    "setup.py": "ba698b574ec957ddd4979336616ee1a771ad4b106b46c64c5370cc8b5befd73a",
+    "../restriction.patch": "d31a79d4ff708d595f71764f05e7f6cfc9eccfd83fc35718b13076c72493dfdb",
+    "../recipe.sh": "5ba7be47e6706a85d324f119330a22d45f5495e43e9358331cc1a91d7c77935b",
+    "csrc/flash_attn/src/alibi.h": "ba61a17e2d3a22d81a27e6f69302d27c887f79f369b288ab1fa1c6ff8a02450d",
+    "csrc/flash_attn/src/block_info.h": "89cb30fd392372f0313db50cde8a93632ae8dc8c02a5902a245d985fc3fa609b",
+    "csrc/flash_attn/src/dropout.h": "a1d14c0c10227d67bfd36bada415565f4deefa604e6eb1863d7dcc0fd8f12098",
+    "csrc/flash_attn/src/flash.h": "44cf722b1913873b3e5cd0700ddfc3db4714e3e1c10039f21885fd17225c6b2a",
+    "csrc/flash_attn/src/flash_bwd_kernel.h": "714364bba263c6da3c5d7b7b62645789453f7822a1b49b9c38a04b3bbd5cc0e0",
+    "csrc/flash_attn/src/flash_bwd_launch_template.h": "2369366e77210f7705d58e1e8aea4559322ca2fb2263954ea636841f6a09cf4a",
+    "csrc/flash_attn/src/flash_bwd_preprocess_kernel.h": "d8d06195e923e2cbc6b709259452a3000059957b41e1e753102dc2e85b9e9ca3",
+    "csrc/flash_attn/src/flash_fwd_kernel.h": "31d5aeb6cf52bd5173ca2c41059f2c536fa4928708ef84585e3d5de06f201d50",
+    "csrc/flash_attn/src/flash_fwd_launch_template.h": "e17a63e06310fd4ba7ee9d2276d09514eadc6ed64b3e9870cbf94f3e62363f5d",
+    "csrc/flash_attn/src/hardware_info.h": "deef803b86266ec3f3c6f3f3a4c414ad91cc92d637ba9be02eec520db712cfe3",
+    "csrc/flash_attn/src/kernel_traits.h": "404f3dace7914f6431bb2b7ef2a1ffa7f77acea795379b6e278beb834bee9568",
+    "csrc/flash_attn/src/mask.h": "9535e22148088678e107781bf8d174cf674a557152ff029acc2d912afc7ece2b",
+    "csrc/flash_attn/src/namespace_config.h": "2f50a22748285224426a7d374715fc63123ad4b4153e1f46b455a87a8a07f4a5",
+    "csrc/flash_attn/src/rotary.h": "f000eba29dade79f629849ed5dbce654d475d61826142a0f94011506be3d2427",
+    "csrc/flash_attn/src/softmax.h": "77e70b8d0dbe72f459ced29199a554a0d1e0559cad2370a2e5b5f1fa5faf73f1",
+    "csrc/flash_attn/src/static_switch.h": "52da74dec74f8b9a26ef34bf4a311950c28c0c77b73eab8b9a169f8e65ae1616",
+    "csrc/flash_attn/src/utils.h": "abc6d4c73522af35f6c31be3938830b9474f620d7c8083168d80dab226a0fdc9"
+  }
+}

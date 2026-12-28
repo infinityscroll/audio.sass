@@ -1,4 +1,6 @@
-# Handwritten SM120: assembled, not executed
+# Handwritten SM120: assembly, scheduling and execution
+
+**[GPU update](pro6000.md#proof-and-limits):** both source schedules and the latency variant executed on SM120. The CPU experiment below is the earlier preflight.
 
 **Both sources now encode and round-trip.** This is a CPU assembler result on macOS arm64, not a CUDA test or a performance claim. The packaged [standalone kernel](../src/audio_sass/kernels/ring_sm120.sass) and [interleaved experiment](../experiments/pipeline/probe.sass) have different scheduled bytes. No PTX, compiler-generated kernel, NVIDIA disassembly, GPU execution, PC sample or transcript was used for this result.
 
@@ -64,6 +66,6 @@ src="$PWD/src/audio_sass/kernels/ring_sm120.sass"
 
 [Raw field counts](../results/dev4/assembly/stall-fields.json) · [Trial control words](../results/dev4/assembly/latency-trial.sass) · [Static findings](../results/dev4/assembly/latency-trial.jsonl). Full windows traverse 12 pairs of 32 age groups. Counts include predicated-off instructions. The strict scheduler raised 54 stalls by a total of 148 table units and priced five instruction pairs by default: FMUL→SHFL, IMAD.WIDE→SEL and SHF→FMUL/LDS/STS. Memory waits, cross-warp scheduling and scoreboard behavior are not determined by these fields. Do not convert this difference to a speedup.
 
-## Still required on an authorized Linux SM120 host
+## NVIDIA execution follow-up
 
-Follow the [hardware runbook](linux.md) in a new checkout and evidence root. In particular run NVIDIA `cuobjdump` and `nvdisasm`, inspect the six-pointer ABI and observed resources, check the bytes actually loaded via CUPTI and sampled PCs against the image, require zero missing records and an empty teardown buffer, and run sanitizers and model-level parity. The loader's callback data, PC offset semantics and observed performance remain unverified. The scheduled alternatives have not won any timing comparison. Neither alternate is built by the normal package command. Keep the assembly-only images out of the trusted hardware build directory.
+Follow the [hardware runbook](linux.md) in a new checkout and evidence root. In particular run NVIDIA `cuobjdump` and `nvdisasm`, inspect the six-pointer ABI and observed resources, check the bytes actually loaded via CUPTI and sampled PCs against the image, require zero missing records and an empty teardown buffer, and run sanitizers and model-level parity. The [PRO run](pro6000.md) subsequently captured all 378 SASS PCs and matched the loaded image for each tested hand schedule. Those device checks do not transfer to a 5090. The scheduled alternatives have not won any timing comparison. Neither alternate is built by the normal package command. Keep the assembly-only images out of the trusted hardware build directory.

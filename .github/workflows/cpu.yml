@@ -19,4 +19,5 @@ jobs:
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1
       - run: bash scripts/cpu.sh
       - run: PYTHONPATH=src:. python -B tools/check_results.py
+      - run: PYTHONPATH=src:. OMP_NUM_THREADS=1 python -B tools/verify_gpu.py
       - run: bash scripts/clean-install.sh "$RUNNER_TEMP/audio-sass-install"

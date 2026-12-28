@@ -1,0 +1,9 @@
+{
+  "distribution": "2.8.4+kv64.sm120.g928cdea0",
+  "sha256": {
+    "flash_attn/__init__.py": "b26af89142495543726c13defd4913c43476accd46eb13f99375c96c9eb5e28c",
+    "flash_attn/flash_attn_interface.py": "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9",
+    "flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so": "2e626fc7e74ca02d09a406f6a335dc376049eae713b02d67398559a14e1191a9"
+  },
+  "scope": "Restricted FlashAttention: SM120 BF16 paged local fwd_kvcache only"
+}

@@ -1,0 +1,1468 @@
+{
+  "blocks": 1,
+  "clock": "CUDA events on owner stream",
+  "failures": {},
+  "fixture_sha256": "5eff6fcdac4c00b73120eafc673425adada18ec020024fdfaa715e2bb92e784d",
+  "identity": {
+    "capability": [
+      12,
+      0
+    ],
+    "code_sha256": "ddcb70c5cdca828746f363f903079a15f4ec3cf5c9fd97a64c42a695fedbc66d",
+    "cuda": "13.2",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "620.70.10",
+    "external_sha256": {
+      "flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so": "2e626fc7e74ca02d09a406f6a335dc376049eae713b02d67398559a14e1191a9",
+      "flash_attn_interface.py": "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9",
+      "page.py": "a1463519e48276b9ec7babecd45a88160fb3c764b274797f3c5fdf961470a6d9",
+      "prefill.py": "a85b55b9020eab158b0d29b0500e65738ab3484bb884150980217a496ccd20e1"
+    },
+    "packages": {
+      "flash-attn": "2.8.4+kv64.sm120.g928cdea0",
+      "flashinfer-python": "0.7.8",
+      "numpy": "2.2.6",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.3",
+    "role": "development",
+    "torch": "2.15.0+cu132"
+  },
+  "layers": 32,
+  "order": [
+    [
+      "sdpa:bool:eager",
+      "sass:paired:graph",
+      "sdpa:bool:graph",
+      "cuda:unroll1:eager",
+      "flashinfer:page16:eager",
+      "sdpa:bias:graph",
+      "sass:paired:eager",
+      "flash_attn:split4:eager",
+      "flash_attn:split1:eager",
+      "flash_attn:auto:eager",
+      "flashinfer:page4:graph",
+      "flash_attn:split4:graph",
+      "flash_attn:auto:graph",
+      "flashinfer:page16:graph",
+      "flash_attn:split1:graph",
+      "cuda:unroll1:graph",
+      "flashinfer:page4:eager",
+      "cuda:unroll2:eager",
+      "sdpa:bias:eager",
+      "cuda:unroll2:graph"
+    ]
+  ],
+  "origin": "Voxtral fused, debug PCM, cyclic, 480 ms",
+  "parent_sha256": null,
+  "phase": "pilot",
+  "preparation_ms": 21413.037186,
+  "requested": [
+    "sdpa:bias:graph",
+    "sdpa:bias:eager",
+    "sdpa:bool:graph",
+    "sdpa:bool:eager",
+    "flash_attn:auto:graph",
+    "flash_attn:auto:eager",
+    "flash_attn:split1:graph",
+    "flash_attn:split1:eager",
+    "flash_attn:split4:graph",
+    "flash_attn:split4:eager",
+    "flashinfer:page16:graph",
+    "flashinfer:page16:eager",
+    "flashinfer:page4:graph",
+    "flashinfer:page4:eager",
+    "cuda:unroll1:graph",
+    "cuda:unroll1:eager",
+    "cuda:unroll2:graph",
+    "cuda:unroll2:eager",
+    "sass:paired:graph",
+    "sass:paired:eager"
+  ],
+  "schema": 1,
+  "seed": 20261227,
+  "setup": {
+    "cuda:unroll1:eager": {
+      "backend": "cuda",
+      "bytes_after": {
+        "allocated": 4413010432,
+        "device_used": 9858056192,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8971616256
+      },
+      "bytes_before": {
+        "allocated": 4143001600,
+        "device_used": 9858056192,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8971616256
+      },
+      "capacity": 1024,
+      "capture_ms": 0.0,
+      "captures": 0,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 49,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 0.00011646199381113685,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 48,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 4.596834762080038e-05,
+              "rms": 6.217195732460823e-06
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 37,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 9.957531710702976e-05,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "eager",
+      "native": {
+        "binary_version": 120,
+        "block_limit": 256,
+        "image_sha256": "86ca35612314175aed650b5635bd5483377cc832e775c3002806e5fed77cf6a8",
+        "registers": 59,
+        "shared_bytes": 8576,
+        "source_sha256": "aeb859be61cb5a09b10dfe7c52c90590804591a97d1e6be443928ec117598468",
+        "symbol": "audio_sass_cuda",
+        "text_sha256": "05410177ccfe4c27ad93d97db5fea2aaea010283e757f56b9d52131da794ca88",
+        "words": 376
+      },
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 5.20699,
+      "setup_replays": 0,
+      "variant": "unroll1"
+    },
+    "cuda:unroll1:graph": {
+      "backend": "cuda",
+      "bytes_after": {
+        "allocated": 4143001600,
+        "device_used": 9855959040,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8969519104
+      },
+      "bytes_before": {
+        "allocated": 3872468480,
+        "device_used": 9858056192,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8971616256
+      },
+      "capacity": 1024,
+      "capture_ms": 2.03714,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 49,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 0.00011646199381113685,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 48,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 4.596834762080038e-05,
+              "rms": 6.217195732460823e-06
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 37,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 9.957531710702976e-05,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": {
+        "binary_version": 120,
+        "block_limit": 256,
+        "image_sha256": "86ca35612314175aed650b5635bd5483377cc832e775c3002806e5fed77cf6a8",
+        "registers": 59,
+        "shared_bytes": 8576,
+        "source_sha256": "aeb859be61cb5a09b10dfe7c52c90590804591a97d1e6be443928ec117598468",
+        "symbol": "audio_sass_cuda",
+        "text_sha256": "05410177ccfe4c27ad93d97db5fea2aaea010283e757f56b9d52131da794ca88",
+        "words": 376
+      },
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 10.54761,
+      "setup_replays": 1,
+      "variant": "unroll1"
+    },
+    "cuda:unroll2:eager": {
+      "backend": "cuda",
+      "bytes_after": {
+        "allocated": 4953552384,
+        "device_used": 9862250496,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8973713408
+      },
+      "bytes_before": {
+        "allocated": 4683543552,
+        "device_used": 9862250496,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8973713408
+      },
+      "capacity": 1024,
+      "capture_ms": 0.0,
+      "captures": 0,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 49,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 0.00011646199381113685,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 48,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 4.596834762080038e-05,
+              "rms": 6.217195732460823e-06
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 37,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 9.957531710702976e-05,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "eager",
+      "native": {
+        "binary_version": 120,
+        "block_limit": 256,
+        "image_sha256": "86ca35612314175aed650b5635bd5483377cc832e775c3002806e5fed77cf6a8",
+        "registers": 60,
+        "shared_bytes": 8576,
+        "source_sha256": "aeb859be61cb5a09b10dfe7c52c90590804591a97d1e6be443928ec117598468",
+        "symbol": "audio_sass_cuda2",
+        "text_sha256": "f6f44e955170c454b62d099901a0e07b8a4c22b13aa41f422a8dfab768319afb",
+        "words": 488
+      },
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 5.11634,
+      "setup_replays": 0,
+      "variant": "unroll2"
+    },
+    "cuda:unroll2:graph": {
+      "backend": "cuda",
+      "bytes_after": {
+        "allocated": 4683543552,
+        "device_used": 9860153344,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8971616256
+      },
+      "bytes_before": {
+        "allocated": 4413010432,
+        "device_used": 9860153344,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8973713408
+      },
+      "capacity": 1024,
+      "capture_ms": 2.14969,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 49,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 0.00011646199381113685,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 48,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 4.596834762080038e-05,
+              "rms": 6.217195732460823e-06
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 37,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 9.957531710702976e-05,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": {
+        "binary_version": 120,
+        "block_limit": 256,
+        "image_sha256": "86ca35612314175aed650b5635bd5483377cc832e775c3002806e5fed77cf6a8",
+        "registers": 60,
+        "shared_bytes": 8576,
+        "source_sha256": "aeb859be61cb5a09b10dfe7c52c90590804591a97d1e6be443928ec117598468",
+        "symbol": "audio_sass_cuda2",
+        "text_sha256": "f6f44e955170c454b62d099901a0e07b8a4c22b13aa41f422a8dfab768319afb",
+        "words": 488
+      },
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 7.526529,
+      "setup_replays": 1,
+      "variant": "unroll2"
+    },
+    "flash_attn:auto:eager": {
+      "backend": "flash_attn",
+      "bytes_after": {
+        "allocated": 1407741952,
+        "device_used": 9845473280,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8959033344
+      },
+      "bytes_before": {
+        "allocated": 1137732608,
+        "device_used": 9845473280,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8959033344
+      },
+      "capacity": 1024,
+      "capture_ms": 0.0,
+      "captures": 0,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 72009,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.002056557532166454,
+              "rms": 0.0004924721433781087
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 72073,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020894656618312977,
+              "rms": 0.00045109642087481916
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 68095,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019867202952776426,
+              "rms": 0.0005233075353316963
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "eager",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 9.09524,
+      "setup_replays": 0,
+      "variant": "auto"
+    },
+    "flash_attn:auto:graph": {
+      "backend": "flash_attn",
+      "bytes_after": {
+        "allocated": 1137732608,
+        "device_used": 9843376128,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8956936192
+      },
+      "bytes_before": {
+        "allocated": 867198976,
+        "device_used": 9843376128,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8956936192
+      },
+      "capacity": 1024,
+      "capture_ms": 1.97043,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 72009,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.002056557532166454,
+              "rms": 0.0004924721433781087
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 72073,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020894656618312977,
+              "rms": 0.00045109642087481916
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 68095,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019867202952776426,
+              "rms": 0.0005233075353316963
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 71.546589,
+      "setup_replays": 1,
+      "variant": "auto"
+    },
+    "flash_attn:split1:eager": {
+      "backend": "flash_attn",
+      "bytes_after": {
+        "allocated": 1948284928,
+        "device_used": 9847570432,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8961130496
+      },
+      "bytes_before": {
+        "allocated": 1678275584,
+        "device_used": 9847570432,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8961130496
+      },
+      "capacity": 1024,
+      "capture_ms": 0.0,
+      "captures": 0,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 70222,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020626186990797255,
+              "rms": 0.00048631319077685475
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 70032,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020879802040703554,
+              "rms": 0.00043476009159348905
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 66672,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.001952186376688749,
+              "rms": 0.0005216817371547222
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "eager",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 7.83383,
+      "setup_replays": 0,
+      "variant": "split1"
+    },
+    "flash_attn:split1:graph": {
+      "backend": "flash_attn",
+      "bytes_after": {
+        "allocated": 1678275584,
+        "device_used": 9845473280,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8959033344
+      },
+      "bytes_before": {
+        "allocated": 1407741952,
+        "device_used": 9847570432,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8961130496
+      },
+      "capacity": 1024,
+      "capture_ms": 1.7965,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 70222,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020626186990797255,
+              "rms": 0.00048631319077685475
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 70032,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020879802040703554,
+              "rms": 0.00043476009159348905
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 66672,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.001952186376688749,
+              "rms": 0.0005216817371547222
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 9.99336,
+      "setup_replays": 1,
+      "variant": "split1"
+    },
+    "flash_attn:split4:eager": {
+      "backend": "flash_attn",
+      "bytes_after": {
+        "allocated": 2488827904,
+        "device_used": 9849667584,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8963227648
+      },
+      "bytes_before": {
+        "allocated": 2218818560,
+        "device_used": 9849667584,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8963227648
+      },
+      "capacity": 1024,
+      "capture_ms": 0.0,
+      "captures": 0,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 72009,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.002056557532166454,
+              "rms": 0.0004924721433781087
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 72073,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020894656618312977,
+              "rms": 0.00045109642087481916
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 68095,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019867202952776426,
+              "rms": 0.0005233075353316963
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "eager",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 9.076429,
+      "setup_replays": 0,
+      "variant": "split4"
+    },
+    "flash_attn:split4:graph": {
+      "backend": "flash_attn",
+      "bytes_after": {
+        "allocated": 2218818560,
+        "device_used": 9847570432,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8961130496
+      },
+      "bytes_before": {
+        "allocated": 1948284928,
+        "device_used": 9847570432,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8961130496
+      },
+      "capacity": 1024,
+      "capture_ms": 1.63423,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 72009,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.002056557532166454,
+              "rms": 0.0004924721433781087
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 72073,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020894656618312977,
+              "rms": 0.00045109642087481916
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 68095,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019867202952776426,
+              "rms": 0.0005233075353316963
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 9.480359,
+      "setup_replays": 1,
+      "variant": "split4"
+    },
+    "flashinfer:page16:eager": {
+      "backend": "flashinfer",
+      "bytes_after": {
+        "allocated": 3180647936,
+        "device_used": 9853861888,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8967421952
+      },
+      "bytes_before": {
+        "allocated": 2835000320,
+        "device_used": 9853861888,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8967421952
+      },
+      "capacity": 768,
+      "capture_ms": 0.0,
+      "captures": 0,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 106291,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0030421895718143964,
+              "rms": 0.0007516578771173954
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 105506,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.00315231904760453,
+              "rms": 0.0007400481263175607
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 103174,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0032297705071006053,
+              "rms": 0.0006797985988669097
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "eager",
+      "native": null,
+      "one_time_plans": 1,
+      "recurring_host_plans": 0,
+      "ring_bytes": 201326592,
+      "setup_ms": 276.939177,
+      "setup_replays": 0,
+      "variant": "page16"
+    },
+    "flashinfer:page16:graph": {
+      "backend": "flashinfer",
+      "bytes_after": {
+        "allocated": 2835000320,
+        "device_used": 9851764736,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8965324800
+      },
+      "bytes_before": {
+        "allocated": 2488827904,
+        "device_used": 9849667584,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8963227648
+      },
+      "capacity": 768,
+      "capture_ms": 3.65831,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 106291,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0030421895718143964,
+              "rms": 0.0007516578771173954
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 105506,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.00315231904760453,
+              "rms": 0.0007400481263175607
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 103174,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0032297705071006053,
+              "rms": 0.0006797985988669097
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": null,
+      "one_time_plans": 1,
+      "recurring_host_plans": 0,
+      "ring_bytes": 201326592,
+      "setup_ms": 4628.503751,
+      "setup_replays": 1,
+      "variant": "page16"
+    },
+    "flashinfer:page4:eager": {
+      "backend": "flashinfer",
+      "bytes_after": {
+        "allocated": 3872468480,
+        "device_used": 9855959040,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8969519104
+      },
+      "bytes_before": {
+        "allocated": 3526820352,
+        "device_used": 9855959040,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8969519104
+      },
+      "capacity": 768,
+      "capture_ms": 0.0,
+      "captures": 0,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 106291,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0030421895718143964,
+              "rms": 0.0007516578771173954
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 105506,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.00315231904760453,
+              "rms": 0.0007400481263175607
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 103174,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0032297705071006053,
+              "rms": 0.0006797985988669097
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "eager",
+      "native": null,
+      "one_time_plans": 1,
+      "recurring_host_plans": 0,
+      "ring_bytes": 201326592,
+      "setup_ms": 270.261057,
+      "setup_replays": 0,
+      "variant": "page4"
+    },
+    "flashinfer:page4:graph": {
+      "backend": "flashinfer",
+      "bytes_after": {
+        "allocated": 3526820352,
+        "device_used": 9853861888,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8967421952
+      },
+      "bytes_before": {
+        "allocated": 3180647936,
+        "device_used": 9855959040,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8969519104
+      },
+      "capacity": 768,
+      "capture_ms": 8.94956,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 106291,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0030421895718143964,
+              "rms": 0.0007516578771173954
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 105506,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.00315231904760453,
+              "rms": 0.0007400481263175607
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 103174,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0032297705071006053,
+              "rms": 0.0006797985988669097
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": null,
+      "one_time_plans": 1,
+      "recurring_host_plans": 0,
+      "ring_bytes": 201326592,
+      "setup_ms": 286.863946,
+      "setup_replays": 1,
+      "variant": "page4"
+    },
+    "sass:paired:eager": {
+      "backend": "sass",
+      "bytes_after": {
+        "allocated": 5494094336,
+        "device_used": 9864347648,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8975810560
+      },
+      "bytes_before": {
+        "allocated": 5224085504,
+        "device_used": 9864347648,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8975810560
+      },
+      "capacity": 1024,
+      "capture_ms": 0.0,
+      "captures": 0,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 49,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 0.00011646199381113685,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 48,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 4.596834762080038e-05,
+              "rms": 6.217195732460823e-06
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 37,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 9.957531710702976e-05,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "eager",
+      "native": {
+        "binary_version": 120,
+        "block_limit": 512,
+        "image_sha256": "5ccc12d74e3c2f18f8ed5afff049792ef712f53c23eac30934dcc6b963d27190",
+        "registers": 104,
+        "shared_bytes": 8576,
+        "source_sha256": "7d78e40a3cd5c8b100795096bcf24cc49b3b1e5d96476d334f88fdbf02362477",
+        "symbol": "audio_sass_sm120",
+        "text_sha256": "68d8c76687d63b17d6a24737255845d04c4a06488a94150cfe63d2f2bad7e9ba",
+        "words": 378
+      },
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 5.19304,
+      "setup_replays": 0,
+      "variant": "paired"
+    },
+    "sass:paired:graph": {
+      "backend": "sass",
+      "bytes_after": {
+        "allocated": 5224085504,
+        "device_used": 9862250496,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8973713408
+      },
+      "bytes_before": {
+        "allocated": 4953552384,
+        "device_used": 9864347648,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8975810560
+      },
+      "capacity": 1024,
+      "capture_ms": 1.9893,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 49,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 0.00011646199381113685,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 48,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.00048828125,
+              "relative_l2": 4.596834762080038e-05,
+              "rms": 6.217195732460823e-06
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 37,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.001953125,
+              "relative_l2": 9.957531710702976e-05,
+              "rms": 2.15791860682657e-05
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": {
+        "binary_version": 120,
+        "block_limit": 512,
+        "image_sha256": "5ccc12d74e3c2f18f8ed5afff049792ef712f53c23eac30934dcc6b963d27190",
+        "registers": 104,
+        "shared_bytes": 8576,
+        "source_sha256": "7d78e40a3cd5c8b100795096bcf24cc49b3b1e5d96476d334f88fdbf02362477",
+        "symbol": "audio_sass_sm120",
+        "text_sha256": "68d8c76687d63b17d6a24737255845d04c4a06488a94150cfe63d2f2bad7e9ba",
+        "words": 378
+      },
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 268435456,
+      "setup_ms": 9.47386,
+      "setup_replays": 1,
+      "variant": "paired"
+    },
+    "sdpa:bias:eager": {
+      "backend": "sdpa",
+      "bytes_after": {
+        "allocated": 460862464,
+        "device_used": 9841278976,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8954839040
+      },
+      "bytes_before": {
+        "allocated": 257956352,
+        "device_used": 9841278976,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8954839040
+      },
+      "capacity": 768,
+      "capture_ms": 0.0,
+      "captures": 0,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 71161,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.00202369664658368,
+              "rms": 0.0004967148415744305
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 71291,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020897576455108746,
+              "rms": 0.0004449778643902391
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 67516,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019699506855594237,
+              "rms": 0.0005233234260231256
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "eager",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 201326592,
+      "setup_ms": 8.80539,
+      "setup_replays": 0,
+      "variant": "bias"
+    },
+    "sdpa:bias:graph": {
+      "backend": "sdpa",
+      "bytes_after": {
+        "allocated": 257956352,
+        "device_used": 9839181824,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8952741888
+      },
+      "bytes_before": {
+        "allocated": 54525952,
+        "device_used": 10025828352,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9210691584,
+        "reserved": 9210691584
+      },
+      "capacity": 768,
+      "capture_ms": 7.10039,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 71161,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.00202369664658368,
+              "rms": 0.0004967148415744305
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 71291,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020897576455108746,
+              "rms": 0.0004449778643902391
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 67516,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019699506855594237,
+              "rms": 0.0005233234260231256
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 201326592,
+      "setup_ms": 30.176599,
+      "setup_replays": 1,
+      "variant": "bias"
+    },
+    "sdpa:bool:eager": {
+      "backend": "sdpa",
+      "bytes_after": {
+        "allocated": 867198976,
+        "device_used": 9843376128,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8956936192
+      },
+      "bytes_before": {
+        "allocated": 664292864,
+        "device_used": 9843376128,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8956936192
+      },
+      "capacity": 768,
+      "capture_ms": 0.0,
+      "captures": 0,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 71161,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.00202369664658368,
+              "rms": 0.0004967148415744305
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 71291,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020897576455108746,
+              "rms": 0.0004449778643902391
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 67516,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019699506855594237,
+              "rms": 0.0005233234260231256
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "eager",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 201326592,
+      "setup_ms": 9.32709,
+      "setup_replays": 0,
+      "variant": "bool"
+    },
+    "sdpa:bool:graph": {
+      "backend": "sdpa",
+      "bytes_after": {
+        "allocated": 664292864,
+        "device_used": 9841278976,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8954839040
+      },
+      "bytes_before": {
+        "allocated": 460862464,
+        "device_used": 9841278976,
+        "peak_allocated": 9193360384,
+        "peak_reserved": 9212788736,
+        "reserved": 8954839040
+      },
+      "capacity": 768,
+      "capture_ms": 2.98107,
+      "captures": 1,
+      "gate": {
+        "checkpoints": [
+          {
+            "bit_mismatches": 71161,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.00202369664658368,
+              "rms": 0.0004967148415744305
+            },
+            "tick": 1
+          },
+          {
+            "bit_mismatches": 71291,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.0078125,
+              "relative_l2": 0.0020897576455108746,
+              "rms": 0.0004449778643902391
+            },
+            "tick": 2
+          },
+          {
+            "bit_mismatches": 67516,
+            "elements": 262144,
+            "layer_maxima": {
+              "max_abs": 0.015625,
+              "relative_l2": 0.0019699506855594237,
+              "rms": 0.0005233234260231256
+            },
+            "tick": 8
+          }
+        ],
+        "kv": "finite BF16 bit equality at checkpoints",
+        "numerical": "vs explicit FP32 then BF16; atol=.016 rtol=.02; operator screening only",
+        "positions": "device",
+        "status": "PASS"
+      },
+      "mode": "graph",
+      "native": null,
+      "one_time_plans": 0,
+      "recurring_host_plans": 0,
+      "ring_bytes": 201326592,
+      "setup_ms": 22.844609,
+      "setup_replays": 1,
+      "variant": "bool"
+    }
+  },
+  "source": "vox-debug",
+  "ticks": 8
+}

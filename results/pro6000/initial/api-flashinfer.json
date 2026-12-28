@@ -1,0 +1,69 @@
+{
+  "atol": 0.016,
+  "atol_observed": 0.00390625,
+  "backend": "flashinfer",
+  "bf16_differences": 152730,
+  "captures_per_cache": 1,
+  "checked_layer_ticks": 40,
+  "checked_ticks": [
+    1,
+    2,
+    147,
+    148,
+    149,
+    150,
+    151,
+    153,
+    154,
+    155,
+    216,
+    217,
+    218,
+    345,
+    346,
+    347,
+    473,
+    474,
+    475,
+    480
+  ],
+  "elements": 327680,
+  "identity": {
+    "capability": [
+      12,
+      0
+    ],
+    "code_sha256": "d31749f5695f820096971dd2137a2ab71b2e8a881767a57a67962086310bcc79",
+    "cuda": "13.2",
+    "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "driver": "620.70.10",
+    "external_sha256": {
+      "flash_attn_2_cuda.cpython-312-x86_64-linux-gnu.so": "2e626fc7e74ca02d09a406f6a335dc376049eae713b02d67398559a14e1191a9",
+      "flash_attn_interface.py": "b34bea722e031533e917e527d317f55ba75095657a139c0cf0335520a7b39bb9",
+      "page.py": "a1463519e48276b9ec7babecd45a88160fb3c764b274797f3c5fdf961470a6d9",
+      "prefill.py": "a85b55b9020eab158b0d29b0500e65738ab3484bb884150980217a496ccd20e1"
+    },
+    "packages": {
+      "flash-attn": "2.8.4+kv64.sm120.g928cdea0",
+      "flashinfer-python": "0.7.8",
+      "numpy": "2.2.6",
+      "transformers": "5.27.1"
+    },
+    "python": "3.12.3",
+    "role": "development",
+    "torch": "2.15.0+cu132"
+  },
+  "independent_caches": 2,
+  "input_sha256": "8c38ad99fd68e1950023f422ea767a47e1faf3eeb5df6564611a22534da031d0",
+  "layers": 2,
+  "native": null,
+  "ordered_kv": "bitwise",
+  "peak_reserved": 482344960,
+  "prefix": 156,
+  "rtol": 0.02,
+  "scope": "synthetic BF16 graph check; not checkpoint or speech parity",
+  "status": "PASS",
+  "terminal_rows": 2076,
+  "ticks": 480,
+  "variant": "page16"
+}

@@ -1,0 +1,9 @@
+{
+  "first_event": "Uninitialized access on access by cudaMemcpy source",
+  "memory_addresses_removed": true,
+  "original_log_sha256": "b3f55c588ce237f99b726bf503104b063fe930d1b4d8f18a8b87bbfaaf4f433a",
+  "scope": "First initcheck invoked with a kernel-name filter. No complete summary. Stopped after reported errors; repeated all three ops with unfiltered initcheck, so framework initializers were visible.",
+  "status": "STOPPED",
+  "uninitialized_global_reads": 99,
+  "uninitialized_host_copy_reports": 1
+}

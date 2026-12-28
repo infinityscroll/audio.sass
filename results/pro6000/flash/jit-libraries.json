@@ -1,0 +1,5 @@
+{
+  "batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_64_head_dim_vo_64_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False_kv_stride_equal.so": "5cfb5b2972dafe2308317e1b83841adb88148c972679117c9a8cea5407ed82f7",
+  "page.so": "cf0e81728479a6935d862e331fd89c0f061383576c5327e0861908e1f9ef2686",
+  "quantization.so": "9659523a410e97e054b77491dbea8f0d451c3c5055df8b4f2d35580384937567"
+}
