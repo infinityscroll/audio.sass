@@ -1,0 +1,120 @@
+--- a/ordered.cu
++++ b/ordered.cu
+@@ -4,6 +4,7 @@
+ // The consumer sees the appended ring after the producer kernel completes.
+ // Q/K/V/output: [4,32,64]. KV: [2,32,1024,64]. All vectors 16-byte aligned.
+ // Scores: [32,12,4,32,2] FP32. Ignore tiles beyond ceil((min(n,749)+4)/64).
++#include <type_traits>
+ namespace ordered4 {
+ using U = unsigned;
+ using BF = unsigned short;
+@@ -106,18 +107,32 @@
+     logits[((h*T+b)*4+w)*32+lane]=make_float2(score(s.x,col,past+t),score(s.z,col+1,past+t));
+ }
+
++// k8 only: rotate the second 8-channel V slice by four rows in shared.
++// Eight adjacent copy lanes (four rows x two slices) now use all 32 banks.
++// LDSM uses the same permutation within each eight-row matrix.
++template<bool Wide> __device__ __forceinline__ int vrow(int slice, int row) {
++    if constexpr (Wide) return row;
++    return row ^ (slice<<2);
++}
++// k8 stores four packed P pairs per lane in one uint4. Fold bit 3 into
++// bit 1 so stride-four reads of four distinct vectors use distinct banks.
++__device__ __forceinline__ int pslot(int lane) {
++    return lane ^ ((lane>>2)&2);
++}
++
+ // One 16-channel slice of a head. Parallelize the 12 independent row maxima
+ // and prefix-max search, NOT the rounded running denominator or value sum.
+-struct Shared {
+-    uint4 value[T][8][2][8]; // [tile][k/8][channel/8][k%8]
+-    U prob[T][4][32];        // BF16 pairs in the score-producer layout
++template<bool Wide> struct Shared {
++    uint4 value[T][8][2][8]; // [tile][k/8][channel/8][vrow(channel/8,k%8)]
++    std::conditional_t<Wide,U[T][4][32],uint4[T][32]> prob;
+     float peak[T][4];
+     float factor[T][4];
+     float half[T][2][4];
+ };
++static_assert(sizeof(Shared<false>)==31488);
+
+ template<bool Wide,int Unroll> __device__ __forceinline__ void accumulate(
+-    const Shared &a,BF *z,int blocks,int len,int lane,int t,int g) {
++    const Shared<Wide> &a,BF *z,int blocks,int len,int lane,int t,int g) {
+     float sum=0.f;
+     Acc c{};
+     #pragma unroll Unroll
+@@ -132,9 +147,20 @@
+         #pragma unroll
+         for(int j=0;j<8;j+=2) {
+             if(Unroll==T || j<4 || b*64+32<len) {
+-                int col=16*(j>>2)+4*t+(g>>1);
+-                U p0=a.prob[b][j&3][col], p1=a.prob[b][(j&3)+1][col];
+-                Fragment v=matrix<true>(&a.value[b][j+(lane>>4)][(lane>>3)&1][lane&7]);
++                U p0,p1;
++                if constexpr (Wide) {
++                    int col=16*(j>>2)+4*t+(g>>1);
++                    p0=a.prob[b][j&3][col];
++                    p1=a.prob[b][(j&3)+1][col];
++                } else {
++                    // pslot leaves bit 4 (the 32-key half) untouched.
++                    uint4 u=a.prob[b][16*(j>>2)+pslot(4*t+(g>>1))];
++                    p0=(j&2)?u.z:u.x;
++                    p1=(j&2)?u.w:u.y;
++                }
++                int slice=(lane>>3)&1;
++                int row=vrow<Wide>(slice,lane&7);
++                Fragment v=matrix<true>(&a.value[b][j+(lane>>4)][slice][row]);
+                 step<Wide>(c,v,p0,p1);
+             }
+         }
+@@ -145,7 +171,7 @@
+
+ template<bool Wide,bool Pipeline=false> __device__ __forceinline__ void values(
+     BF *out, const float2 *logits, const uint4 *kv, const long long *clock) {
+-    __shared__ Shared a;
++    __shared__ Shared<Wide> a;
+     const int lane=threadIdx.x&31, w=threadIdx.x>>5, g=lane>>2, t=lane&3;
+     const int h=blockIdx.x/4, d=blockIdx.x%4, n=int(clock[0]);
+     const int m=min(n,749), first=n-m, len=m+4;
+@@ -158,7 +184,8 @@
+         for(int i=0;i<4;i++) {
+             int col=64*w+i*16+(lane>>1);
+             int slot=(first+col)&(R-1);
+-            copy(&a.value[w][i*2+(lane>>4)][lane&1][(lane>>1)&7],
++            int row=vrow<Wide>(lane&1,(lane>>1)&7);
++            copy(&a.value[w][i*2+(lane>>4)][lane&1][row],
+                  kv+((H+h)*R+slot)*8+2*d+(lane&1),col<len?16:0);
+         }
+         commit();
+@@ -182,12 +209,15 @@
+         // The 32-column half is summed in the original lane order. Pack only
+         // the PV operand; the mass and the previous-tile rescale stay FP32.
+         float s=0.f;
++        U u[4];
+         #pragma unroll
+         for(int j=0;j<4;j++) {
+             float x=exp2f(p[j].x-peak), y=exp2f(p[j].y-peak);
+             s=__fadd_rn(__fadd_rn(s,x),y);
+-            a.prob[w][j][lane]=pair(x,y);
++            if constexpr (Wide) a.prob[w][j][lane]=pair(x,y);
++            else u[j]=pair(x,y);
+         }
++        if constexpr (!Wide) a.prob[w][pslot(lane)]=make_uint4(u[0],u[1],u[2],u[3]);
+         s=__fadd_rn(s,__shfl_xor_sync(Mask,s,4));
+         s=__fadd_rn(s,__shfl_xor_sync(Mask,s,8));
+         if((g&3)==0) a.half[w][g>>2][t]=s;
+@@ -198,9 +228,9 @@
+     // One warp carries the actual FP32 accumulators through all tiles. The
+     // transposed product V^T @ P^T feeds C into each MMA (not a split sum).
+     BF *dst=out+(t*H+h)*D+d*16+g;
+-    if constexpr (Pipeline) {
+-        // Specialize the saturated case: all 12 physical tiles include a
+-        // second V half. Expose independent shared loads to the scheduler.
++    if constexpr (Pipeline || !Wide) {
++        // 737..753 columns: every tile has its second physical half. Expose
++        // independent shared loads. value8 still has 96 chronological k8 steps.
+         if(len>736) {
+             accumulate<Wide,T>(a,dst,blocks,len,lane,t,g);
+             return;
