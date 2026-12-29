@@ -4,6 +4,10 @@
 [patch](ordered.patch) changes only `value8` in the compiled image. The measured
 [Ordered4 source](../ordered4/ordered.cu), release checks and receipts are untouched.
 
+[Results: full context improved, fill regressed](RESULTS.md) · [Raw records](../../results/ordered_next/) · [Replicate with trusted, locally rebuilt dependencies](replicate.md)
+
+Offline check from the checkout root with CPU PyTorch and NumPy 2.2.6: `PYTHONPATH=src:. OMP_NUM_THREADS=1 python -B -m experiments.ordered_next.verify`. This rechecks the exact archived experiment, not a fresh run.
+
 ## Why this path
 
 In the separate v1 Nsight encoder proof (two 801-kernel full-window replays),

@@ -1,0 +1,33 @@
+{
+  "flags": [
+    "-std=c++17",
+    "--cubin",
+    "-arch=sm_120",
+    "-O3",
+    "-Xptxas=-v"
+  ],
+  "functions": {
+    "pipe16": {
+      "text_sha256": "f3f761109bad088501329923988d7a15ffeecdf9416edf3f510aa8ae216203d8",
+      "words": 800
+    },
+    "score16": {
+      "text_sha256": "a897d0be0f4999791897892e4eb1b8e38ab51d9f209e7890cd2fc9e3a8b9abc8",
+      "words": 200
+    },
+    "score8": {
+      "text_sha256": "d0b585c787b3fd77f8c8a57c3a1a657acdd2087dfcb32c5ed65e019fbace0bcf",
+      "words": 208
+    },
+    "value16": {
+      "text_sha256": "f41121187229b4d66df8f4892af4e30c2b8e7208b56721cfaf34c0ea13e342f9",
+      "words": 440
+    },
+    "value8": {
+      "text_sha256": "ded8de2e3b30e9aafc9ff81e44f039afda41c0747134f491307d6b963ca6763b",
+      "words": 448
+    }
+  },
+  "image_sha256": "cf0a33aabd8154d2d12e7c672cc33bb9da7089da840a9459d45991efa0a8d2a7",
+  "source_sha256": "ea2af1a061a3bd85b2ee07f5a15a1c5268e88251adecd3d26819c94a7b39580e"
+}

@@ -1,0 +1,94 @@
+{
+  "next": {
+    "full_consumer": {
+      "branches": 2,
+      "hmma_k8": 96,
+      "ldmatrix_x4": 48,
+      "lds128": 24,
+      "path_slots": 485,
+      "scalar_lds": 36,
+      "v_lookahead_slots": [
+        6,
+        6,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        16
+      ]
+    },
+    "resources": {
+      "score8": {
+        "registers": 46,
+        "spill_bytes": 0,
+        "static_shared_bytes": 9216,
+        "text_sha256": "d0b585c787b3fd77f8c8a57c3a1a657acdd2087dfcb32c5ed65e019fbace0bcf",
+        "words": 208
+      },
+      "value8": {
+        "registers": 52,
+        "spill_bytes": 0,
+        "static_shared_bytes": 31488,
+        "text_sha256": "d63464a727231930846b37c54c4798c20c0aae99f918075be7b41d69f57cb5e6",
+        "words": 936
+      }
+    }
+  },
+  "patch_sha256": "63e4b2d1df90f574619831feca7ff1537b380920014ee64e8a2d17f687791e04",
+  "scope": "Off-device codegen only. Full consumer: warp 0 after producer exit, normal reciprocal.",
+  "separate_v1_trace": {
+    "score8": {
+      "count": 64,
+      "median_ns": 3488.0,
+      "total_ns": 226112
+    },
+    "value8": {
+      "count": 64,
+      "median_ns": 5120.0,
+      "total_ns": 333250
+    }
+  },
+  "v1": {
+    "full_consumer": {
+      "branches": 26,
+      "hmma_k8": 96,
+      "ldmatrix_x4": 48,
+      "lds128": 0,
+      "path_slots": 714,
+      "scalar_lds": 132,
+      "v_lookahead_slots": [
+        -13,
+        -13,
+        -13,
+        -13,
+        -13,
+        -13,
+        -13,
+        -13,
+        -13,
+        -13,
+        -13
+      ]
+    },
+    "resources": {
+      "score8": {
+        "registers": 46,
+        "spill_bytes": 0,
+        "static_shared_bytes": 9216,
+        "text_sha256": "d0b585c787b3fd77f8c8a57c3a1a657acdd2087dfcb32c5ed65e019fbace0bcf",
+        "words": 208
+      },
+      "value8": {
+        "registers": 35,
+        "spill_bytes": 0,
+        "static_shared_bytes": 31488,
+        "text_sha256": "ded8de2e3b30e9aafc9ff81e44f039afda41c0747134f491307d6b963ca6763b",
+        "words": 448
+      }
+    }
+  }
+}

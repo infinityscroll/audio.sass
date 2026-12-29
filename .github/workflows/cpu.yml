@@ -23,4 +23,12 @@ jobs:
       - run: python -BS -m unittest discover -s experiments/tile4 -p 'test_tile4_cpu.py'
       - run: PYTHONPATH=src:. OMP_NUM_THREADS=1 python -B -m experiments.tile4.verify
       - run: bash scripts/ordered4.sh --verify
+      - name: Verify Ordered Next gates and paired timings
+        env:
+          PYTHONPATH: src:.
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          python -B -m unittest discover -v -s experiments/ordered_next -p 'test_*.py'
+          python -B -m experiments.ordered_next.verify
       - run: bash scripts/clean-install.sh "$RUNNER_TEMP/audio-sass-install"

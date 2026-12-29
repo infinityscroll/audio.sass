@@ -2,6 +2,8 @@
 
 **One reusable CUDA Graph for Voxtral Realtime’s streaming encoder.** [Ordered4](experiments/ordered4/) keeps four-query reuse but follows the reference’s BF16 arithmetic. It eliminated [Tile4’s 4,213 mismatched hidden values](results/tile4/proof/voice/first-bit-check.json) on the first continuation. It matched **every tested state** across 480 continuations, two cache wraps, a reset and a second 48-step speech run. The text decoder did not change.
 
+**[29 Dec update: keep v1](experiments/ordered_next/RESULTS.md).** A new value schedule cut full-window median time by 1.68% vs v1 on an RTX PRO 6000 Server Edition, but cost more during fill and did not improve the 480-tick mean. The experiment is separate from the wheel and from the earlier results below.
+
 On one **RTX PRO 6000 Blackwell Server Edition**, 28 Dec 2026 UTC, batch one BF16 at 480 ms delay:
 
 | Development measurement | Control | Ordered4 | Time reduction |
